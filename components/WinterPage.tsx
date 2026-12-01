@@ -13,7 +13,7 @@ export default async function WinterPage() {
 
   return (
     <main className="bg-white pb-20 text-black sm:pb-24 lg:pb-28">
-      <div className="relative h-[46svh] min-h-[300px] w-full sm:h-[54svh]">
+      <div className="relative h-[32svh] min-h-[210px] w-full sm:h-[54svh] sm:min-h-[320px]">
         <Image
           src="/winter2.png"
           alt={copy.title}
@@ -26,7 +26,7 @@ export default async function WinterPage() {
           className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20"
           aria-hidden
         />
-        <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-4xl px-4 pb-8 sm:px-6 sm:pb-10">
+        <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-4xl px-4 pb-5 sm:px-6 sm:pb-10">
           <p className="mb-2 text-[13px] font-semibold tracking-wide text-white/85 uppercase sm:text-sm">
             {copy.eyebrow}
           </p>
@@ -36,7 +36,7 @@ export default async function WinterPage() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-4xl px-4 pt-8 sm:px-6 sm:pt-10">
+      <div className="mx-auto w-full max-w-4xl px-4 pt-6 sm:px-6 sm:pt-10">
         <div className="space-y-4 text-[16px] leading-relaxed md:text-[18px]">
           {copy.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -76,21 +76,21 @@ export default async function WinterPage() {
           </a>
         </div>
 
-        <h2 className="font-afacad mt-12 mb-2 text-2xl font-semibold sm:text-3xl">
+        <h2 className="font-afacad mt-8 mb-2 text-2xl font-semibold sm:mt-12 sm:text-3xl">
           {copy.programTitle}
         </h2>
         <ol className="divide-y divide-black/10">
           {copy.days.map((day, index) => (
             <li
               key={day.day}
-              className="flex flex-col gap-4 py-6 sm:flex-row sm:gap-5"
+              className="flex flex-row items-start gap-3 py-4 sm:gap-5 sm:py-6"
             >
               <Image
                 src={winterDayImages[index]}
                 alt={day.title}
                 width={153}
                 height={191}
-                className="h-36 w-28 shrink-0 rounded-2xl object-cover sm:h-40 sm:w-32"
+                className="h-24 w-20 shrink-0 rounded-2xl object-cover sm:h-40 sm:w-32"
               />
               <div className="min-w-0">
                 <p className="text-[13px] font-semibold tracking-wide text-black/50 uppercase">
