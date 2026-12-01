@@ -103,7 +103,13 @@ export function organizationJsonLd(locale: AppLocale) {
       addressRegion: business.address.region,
       addressCountry: business.address.country,
     },
-    sameAs: [business.facebook, business.instagram, business.tiktok, business.whatsapp],
+    sameAs: [
+      business.facebook,
+      business.instagram,
+      business.tiktok,
+      business.tripadvisor,
+      business.whatsapp,
+    ],
     areaServed: {
       "@type": "Country",
       name: "Georgia",

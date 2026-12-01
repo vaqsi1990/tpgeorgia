@@ -9,7 +9,7 @@ import type { ReviewStatsRecord } from "@/lib/review-stats-types";
 import { business } from "@/lib/site";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { FaFacebook, FaTiktok } from "react-icons/fa";
+import { FaFacebook, FaTiktok, FaTripadvisor } from "react-icons/fa";
 
 type ExcursionsPageContentProps = {
   initialExcursions: StoredExcursionRecord[];
@@ -50,6 +50,15 @@ export default function ExcursionsPageContent({
               className="inline-flex transition-opacity hover:opacity-80"
             >
               <FaTiktok className="text-3xl text-black" />
+            </a>
+            <a
+              href={business.tripadvisor}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tripadvisor"
+              className="inline-flex transition-opacity hover:opacity-80"
+            >
+              <FaTripadvisor className="text-3xl text-[#00AA6C]" />
             </a>
           </div>
         </div>
