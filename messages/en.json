@@ -615,6 +615,7 @@
     "headerTickerLabel": "Reviews",
     "viewProgram": "View program",
     "viewOnGoogle": "All reviews on Google",
+    "writeOnTripadvisor": "Write a review on Tripadvisor",
     "prevSlide": "Previous review",
     "nextSlide": "Next review",
     "goToSlide": "Review {number}",

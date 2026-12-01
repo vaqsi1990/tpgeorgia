@@ -4,6 +4,7 @@ import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
 import StarRating from "@/components/StarRating";
 import type { GooglePlaceReviews, GoogleReview } from "@/lib/google-reviews";
+import { business } from "@/lib/site";
 import useEmblaCarousel from "embla-carousel-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
@@ -36,23 +37,34 @@ export default function GoogleReviewsClient({
           </div>
         ) : null}
         <GoogleReviewsCarousel reviews={place.reviews} />
-        {place.mapsUrl ? (
-          <p className="mt-6 flex items-center justify-center gap-3">
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          {place.mapsUrl ? (
             <a
               href={place.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[16px] font-medium text-[#0f4f4f] transition-opacity hover:opacity-70 md:text-[18px]"
+              className="inline-flex items-center gap-3 text-[16px] font-medium text-[#0f4f4f] transition-opacity hover:opacity-70 md:text-[18px]"
             >
               {t("viewOnGoogle")}
+              <img
+                src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png"
+                alt="Google"
+                className="h-4 w-auto"
+              />
             </a>
-            <img
-              src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png"
-              alt="Google"
-              className="h-4 w-auto"
-            />
-          </p>
-        ) : null}
+          ) : null}
+          <a
+            href={business.tripadvisorReview}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-[16px] font-medium text-[#00AA6C] transition-opacity hover:opacity-70 md:text-[18px]"
+          >
+            {t("writeOnTripadvisor")}
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
+              <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.255zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.126 2.126 0 1 0-.001 4.252 2.126 2.126 0 0 0 .001-4.252z" />
+            </svg>
+          </a>
+        </p>
       </div>
     </ParallaxSection>
   );

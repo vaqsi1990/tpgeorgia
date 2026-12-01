@@ -615,6 +615,7 @@
     "headerTickerLabel": "Отзывы",
     "viewProgram": "Смотреть программу",
     "viewOnGoogle": "Все отзывы в Google",
+    "writeOnTripadvisor": "Написать отзыв на Tripadvisor",
     "prevSlide": "Предыдущий отзыв",
     "nextSlide": "Следующий отзыв",
     "goToSlide": "Отзыв {number}",

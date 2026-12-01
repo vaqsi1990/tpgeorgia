@@ -17,6 +17,8 @@ export const business = {
   tiktok: "https://www.tiktok.com/@tourprovidergeorgia",
   tripadvisor:
     "https://www.tripadvisor.com/Attraction_Review-g297576-d34837072-Reviews-Tour_Provider_Georgia-Batumi_Adjara_Region.html",
+  tripadvisorReview:
+    "https://www.tripadvisor.com/UserReviewEdit-g297576-d34837072-Tour_Provider_Georgia-Batumi_Adjara_Region.html",
   email: "tourprovidergeorgia@gmail.com",
   address: {
     locality: "Batumi",
