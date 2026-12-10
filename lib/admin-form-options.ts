@@ -2,6 +2,7 @@ import type { DurationKey } from "@/data/excursions";
 import type { TourDurationKey } from "@/data/tours";
 
 export const tourDurationLabels: Record<TourDurationKey, string> = {
+  "1hour": "1 საათი",
   "2hours": "2 საათი",
   "3hours": "3 საათი",
   "4hours": "4 საათი",

@@ -14,11 +14,13 @@ export const tourIds = [
   "batumi-western-georgia-6n",
   "batumi-georgia-discovery-6n",
   "adjara-must-see-5n",
+  "adjara-forest-horseback",
 ] as const;
 
 export type TourId = (typeof tourIds)[number];
 
 export type TourDurationKey =
+  | "1hour"
   | "2hours"
   | "3hours"
   | "4hours"
@@ -58,4 +60,5 @@ export const tourMeta: TourMeta[] = [
   { id: "batumi-western-georgia-6n", durationKey: "6nights7days", priceFrom: 1750, minPeople: 3, startTime: "10:00" },
   { id: "batumi-georgia-discovery-6n", durationKey: "6nights7days", priceFrom: 2076, minPeople: 3, startTime: "10:00" },
   { id: "adjara-must-see-5n", durationKey: "5nights6days", priceFrom: 1150, minPeople: 3, startTime: "10:00" },
+  { id: "adjara-forest-horseback", durationKey: "1hour", priceFrom: 100, minPeople: 1 },
 ];

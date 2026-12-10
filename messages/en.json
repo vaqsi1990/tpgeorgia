@@ -153,6 +153,7 @@
       }
     },
     "durations": {
+      "1hour": "1 hour",
       "2hours": "2 hours",
       "3hours": "3 hours",
       "4hours": "4 hours",

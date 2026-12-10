@@ -65,7 +65,7 @@ function formatDateParts(year: number, month: number, day: number): string {
 }
 
 function parseDurationKey(durationKey: string): ParsedDuration | null {
-  const hoursMatch = durationKey.match(/^(\d+)hours$/);
+  const hoursMatch = durationKey.match(/^(\d+)hours?$/);
   if (hoursMatch) {
     return { kind: "hours", hours: Number(hoursMatch[1]) };
   }

@@ -51,6 +51,7 @@ export const tourPriceBounds = {
 };
 
 const shortDurations = new Set<TourDurationKey>([
+  "1hour",
   "2hours",
   "3hours",
   "4hours",

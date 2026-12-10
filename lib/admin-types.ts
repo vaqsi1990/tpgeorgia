@@ -42,6 +42,7 @@ export type StoredExcursionInput = {
 };
 
 export const tourDurationKeys: TourDurationKey[] = [
+  "1hour",
   "2hours",
   "3hours",
   "4hours",
