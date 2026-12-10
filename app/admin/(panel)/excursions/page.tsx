@@ -15,7 +15,7 @@ export default async function AdminExcursionsPage() {
          
         </div>
         <AdminCreateLink href="/admin/excursions/new">
-         ახალი ექსკურსი
+         ახალი ექსკურსია
         </AdminCreateLink>
       </div>
       <StoredExcursionList initialExcursions={excursions} />

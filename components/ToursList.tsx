@@ -5,7 +5,8 @@ import TourImageCard from "@/components/TourImageCard";
 import {
   defaultTourFilters,
   matchesStoredTourFilters,
-  sortToursForDisplay,
+  matchesTourQuery,
+  sortToursByOption,
   type TourFilters,
 } from "@/data/tour-filters";
 import type { TourMeta } from "@/data/tours";
@@ -49,14 +50,20 @@ export default function ToursList({
   const items = useMemo(() => {
     const appLocale = locale as AppLocale;
 
-    return sortToursForDisplay(
-      initialTours.filter((stored) => matchesStoredTourFilters(stored, filters)),
-    ).map((stored) => ({
+    const filtered = initialTours.filter((stored) => {
+      if (!matchesStoredTourFilters(stored, filters)) return false;
+      const content = stored.content[appLocale] ?? stored.content.ka;
+      return matchesTourQuery(content, filters.query);
+    });
+
+    return sortToursByOption(filtered, filters.sort, reviewStats).map(
+      (stored) => ({
         tour: { id: stored.id, ...stored.meta } as TourMeta,
         content: stored.content[appLocale] ?? stored.content.ka,
         images: stored.images,
-      }));
-  }, [filters, locale, initialTours]);
+      }),
+    );
+  }, [filters, locale, initialTours, reviewStats]);
 
   const visibleItems = limit !== undefined ? items.slice(0, limit) : items;
   const hiddenCount =

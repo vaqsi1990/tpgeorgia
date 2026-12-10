@@ -3,16 +3,10 @@ import {
   buildBookingEmail,
   parseBookingPayload,
 } from "@/lib/booking-inquiry";
-import { business, siteName } from "@/lib/site";
+import { buildBookingReceivedCustomerEmail } from "@/lib/booking-status-email";
+import { sendEmail } from "@/lib/send-email";
+import { business } from "@/lib/site";
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-
-function getFromAddress(): string {
-  const configured = process.env.RESEND_FROM_EMAIL?.trim();
-  if (configured) return configured;
-
-  return `${siteName} <onboarding@resend.dev>`;
-}
 
 export async function POST(request: Request) {
   try {
@@ -28,24 +22,27 @@ export async function POST(request: Request) {
 
     const booking = await createBooking(payload);
 
-    const apiKey = process.env.RESEND_API_KEY?.trim();
-    if (apiKey) {
-      const { subject, text, html } = buildBookingEmail(payload);
-      const resend = new Resend(apiKey);
+    try {
+      const adminEmail = buildBookingEmail(payload);
       const to = process.env.CONTACT_TO_EMAIL?.trim() || business.email;
-
-      const { error } = await resend.emails.send({
-        from: getFromAddress(),
+      await sendEmail({
         to,
         replyTo: payload.email,
-        subject,
-        text,
-        html,
+        subject: adminEmail.subject,
+        text: adminEmail.text,
+        html: adminEmail.html,
       });
 
-      if (error) {
-        console.error("Booking email error:", error);
-      }
+      const customerEmail = buildBookingReceivedCustomerEmail(booking);
+      await sendEmail({
+        to: booking.email,
+        replyTo: business.email,
+        subject: customerEmail.subject,
+        text: customerEmail.text,
+        html: customerEmail.html,
+      });
+    } catch (emailError) {
+      console.error("Booking email error:", emailError);
     }
 
     return NextResponse.json({ ok: true, id: booking.id });

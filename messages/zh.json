@@ -69,6 +69,14 @@
     "filterPriceMin": "最低价",
     "filterPriceMax": "最高价",
     "filterPriceHint": "价格范围：{min}–{max} 拉里",
+    "filterSearch": "搜索",
+    "filterSearchPlaceholder": "搜索游学名称或亮点...",
+    "filterSort": "排序",
+    "filterSortOptions": {
+      "default": "推荐排序",
+      "priceAsc": "价格从低到高",
+      "priceDesc": "价格从高到低"
+    },
     "noResults": "没有符合筛选条件的游学。请尝试其他选项。",
     "videoAlt": "学校游学视频",
     "durations": {
@@ -120,6 +128,15 @@
     "filterPriceMin": "最低价",
     "filterPriceMax": "最高价",
     "filterPriceHint": "价格范围：{min}–{max} 拉里",
+    "filterSearch": "搜索",
+    "filterSearchPlaceholder": "搜索行程或路线...",
+    "filterSort": "排序",
+    "filterSortOptions": {
+      "default": "推荐排序",
+      "popular": "最受欢迎",
+      "priceAsc": "价格从低到高",
+      "priceDesc": "价格从高到低"
+    },
     "noResults": "没有符合筛选条件的旅游，请尝试调整条件。",
     "destinations": {
       "batumi": {
@@ -564,7 +581,11 @@
     "submittingButton": "发送中...",
     "submitError": "预订提交失败，请重试。",
     "successTitle": "请求已收到",
-    "successMessage": "我们已收到您的预订请求，将尽快与您联系确认。"
+    "successMessage": "我们已收到您的预订请求，将尽快与您联系确认。",
+    "messageOptionalHint": "（选填）",
+    "bookingReferenceLabel": "预订编号",
+    "whatsappFollowUp": "通过 WhatsApp 联系我们",
+    "whatsappFollowUpMessage": "您好，我已提交「{program}」的预订请求，编号 #{bookingId}。"
   },
   "Contact": {
     "title": "联系我们",

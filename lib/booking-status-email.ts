@@ -254,11 +254,11 @@ export function buildBookingStatusCustomerEmail(booking: BookingRecord) {
     textLines.push(`${t.labels.peopleCount}: ${booking.peopleCount}`);
   }
 
+  textLines.push(`${t.labels.submittedAt}: ${submittedAt}`);
+  if (booking.message.trim()) {
+    textLines.push("", t.labels.yourMessage, booking.message);
+  }
   textLines.push(
-    `${t.labels.submittedAt}: ${submittedAt}`,
-    "",
-    t.labels.yourMessage,
-    booking.message,
     "",
     t.labels.contactUs,
     `${business.phoneDisplay}`,
@@ -306,10 +306,14 @@ export function buildBookingStatusCustomerEmail(booking: BookingRecord) {
             ${detailRow(t.labels.submittedAt, escapeHtml(submittedAt))}
           </tbody>
         </table>
-        <div style="margin-top:24px;padding:16px 18px;border-radius:12px;background:#f8faf9;border:1px solid #eef2f1;">
+        ${
+          booking.message.trim()
+            ? `<div style="margin-top:24px;padding:16px 18px;border-radius:12px;background:#f8faf9;border:1px solid #eef2f1;">
           <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#0f4f4f;">${escapeHtml(t.labels.yourMessage)}</p>
           <p style="margin:0;white-space:pre-wrap;font-size:15px;color:#374151;">${escapeHtml(booking.message)}</p>
-        </div>
+        </div>`
+            : ""
+        }
         <div style="margin-top:24px;padding-top:20px;border-top:1px solid #eef2f1;">
           <p style="margin:0 0 8px;font-size:13px;font-weight:600;color:#0f4f4f;">${escapeHtml(t.labels.contactUs)}</p>
           <p style="margin:0 0 4px;font-size:15px;"><a href="tel:${escapeHtml(business.phone)}" style="color:#0f4f4f;text-decoration:none;">${escapeHtml(business.phoneDisplay)}</a></p>
@@ -322,6 +326,138 @@ export function buildBookingStatusCustomerEmail(booking: BookingRecord) {
 
   return {
     subject: t.subject(booking.itemTitle),
+    text: textLines.join("\n"),
+    html,
+  };
+}
+
+type ReceivedCopy = {
+  subject: (title: string, id: string) => string;
+  headline: string;
+  intro: string;
+  nextSteps: string;
+};
+
+const receivedCopy: Record<AppLocale, ReceivedCopy> = {
+  ka: {
+    subject: (title, id) => `ჯავშნის მოთხოვნა მიღებულია — № ${id} (${title})`,
+    headline: "თქვენი ჯავშნის მოთხოვნა მიღებულია",
+    intro: "გამარჯობა, {name}! მადლობა მოთხოვნისთვის. მივიღეთ თქვენი ჯავშანი და მალე დაგიკავშირდებით დასადასტურებლად.",
+    nextSteps: "დამატებითი კითხვების შემთხვევაში შეგიძლიათ დაგვიკავშირდეთ ტელეფონით ან WhatsApp-ით.",
+  },
+  en: {
+    subject: (title, id) => `Booking request received — #${id} (${title})`,
+    headline: "Your booking request has been received",
+    intro: "Hello, {name}! Thank you for your request. We have received your booking and will contact you shortly to confirm.",
+    nextSteps: "If you have any questions in the meantime, feel free to reach out by phone or WhatsApp.",
+  },
+  ru: {
+    subject: (title, id) => `Заявка на бронирование получена — № ${id} (${title})`,
+    headline: "Ваша заявка на бронирование получена",
+    intro: "Здравствуйте, {name}! Спасибо за обращение. Мы получили вашу заявку и скоро свяжемся с вами для подтверждения.",
+    nextSteps: "Если у вас возникнут вопросы, вы можете связаться с нами по телефону или в WhatsApp.",
+  },
+  zh: {
+    subject: (title, id) => `已收到您的预订请求 — #${id}（${title}）`,
+    headline: "我们已收到您的预订请求",
+    intro: "您好，{name}！感谢您的预订申请，我们将尽快与您联系确认。",
+    nextSteps: "如有任何疑问，欢迎随时通过电话或 WhatsApp 与我们联系。",
+  },
+};
+
+export function buildBookingReceivedCustomerEmail(booking: BookingRecord) {
+  const locale = resolveLocale(booking.locale);
+  const t = copy[locale];
+  const r = receivedCopy[locale];
+  const typeLabel =
+    booking.bookingType === "tour" ? t.labels.tour : t.labels.excursion;
+  const intro = r.intro.replace("{name}", booking.name);
+  const footer = t.labels.footer.replace("{siteName}", siteName);
+  const submittedAt = formatSubmittedAt(booking.createdAt, locale);
+
+  const textLines = [
+    r.headline,
+    "",
+    intro,
+    "",
+    r.nextSteps,
+    "",
+    `${t.labels.bookingId}: № ${booking.id}`,
+    `${t.labels.type}: ${typeLabel}`,
+    `${t.labels.program}: ${booking.itemTitle}`,
+    `${t.labels.name}: ${booking.name}`,
+    `${t.labels.phone}: ${booking.phone}`,
+  ];
+
+  if (booking.preferredDate) {
+    textLines.push(`${t.labels.preferredDate}: ${booking.preferredDate}`);
+  }
+  if (booking.peopleCount) {
+    textLines.push(`${t.labels.peopleCount}: ${booking.peopleCount}`);
+  }
+
+  textLines.push(`${t.labels.submittedAt}: ${submittedAt}`);
+  if (booking.message.trim()) {
+    textLines.push("", t.labels.yourMessage, booking.message);
+  }
+  textLines.push(
+    "",
+    t.labels.contactUs,
+    business.phoneDisplay,
+    business.email,
+    "",
+    footer,
+  );
+
+  const html = `
+    <div style="font-family:Figtree,Segoe UI,sans-serif;color:#171717;line-height:1.6;max-width:600px;margin:0 auto;">
+      <div style="background:linear-gradient(135deg,#DC2626,#991B1B);border-radius:16px 16px 0 0;padding:28px 24px;">
+        <p style="margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.8);">${escapeHtml(siteName)}</p>
+        <h1 style="margin:0;font-size:24px;font-weight:600;color:#ffffff;line-height:1.3;">${escapeHtml(r.headline)}</h1>
+      </div>
+      <div style="background:#ffffff;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 16px 16px;padding:24px;">
+        <p style="margin:0 0 14px;font-size:16px;color:#374151;">${escapeHtml(intro)}</p>
+        <p style="margin:0 0 24px;font-size:15px;color:#4b5563;">${escapeHtml(r.nextSteps)}</p>
+        <table role="presentation" style="width:100%;border-collapse:collapse;border:1px solid #eef2f1;border-radius:12px;overflow:hidden;">
+          <tbody>
+            ${detailRow(t.labels.bookingId, `№ ${escapeHtml(booking.id)}`)}
+            ${detailRow(t.labels.type, escapeHtml(typeLabel))}
+            ${detailRow(t.labels.program, escapeHtml(booking.itemTitle))}
+            ${detailRow(t.labels.name, booking.name)}
+            ${detailRow(t.labels.phone, `<a href="tel:${escapeHtml(booking.phone)}" style="color:#DC2626;text-decoration:none;">${escapeHtml(booking.phone)}</a>`, true)}
+            ${
+              booking.preferredDate
+                ? detailRow(t.labels.preferredDate, escapeHtml(booking.preferredDate))
+                : ""
+            }
+            ${
+              booking.peopleCount
+                ? detailRow(t.labels.peopleCount, String(booking.peopleCount))
+                : ""
+            }
+            ${detailRow(t.labels.submittedAt, escapeHtml(submittedAt))}
+          </tbody>
+        </table>
+        ${
+          booking.message.trim()
+            ? `<div style="margin-top:24px;padding:16px 18px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;">
+          <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#991B1B;">${escapeHtml(t.labels.yourMessage)}</p>
+          <p style="margin:0;white-space:pre-wrap;font-size:15px;color:#374151;">${escapeHtml(booking.message)}</p>
+        </div>`
+            : ""
+        }
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid #eef2f1;">
+          <p style="margin:0 0 8px;font-size:13px;font-weight:600;color:#DC2626;">${escapeHtml(t.labels.contactUs)}</p>
+          <p style="margin:0 0 4px;font-size:15px;"><a href="tel:${escapeHtml(business.phone)}" style="color:#171717;text-decoration:none;">${escapeHtml(business.phoneDisplay)}</a></p>
+          <p style="margin:0 0 16px;font-size:15px;"><a href="mailto:${escapeHtml(business.email)}" style="color:#171717;text-decoration:none;">${escapeHtml(business.email)}</a></p>
+          <p style="margin:0;font-size:14px;color:#6b7280;">${escapeHtml(footer)}</p>
+        </div>
+      </div>
+    </div>
+  `.trim();
+
+  return {
+    subject: r.subject(booking.itemTitle, booking.id),
     text: textLines.join("\n"),
     html,
   };

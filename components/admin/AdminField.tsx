@@ -1,7 +1,7 @@
 const inputClass =
-  "w-full rounded-xl border border-black/10 bg-white px-3 py-2.5 text-[14px] text-black outline-none transition-colors focus:border-[#38ab8a]";
+  "w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-[15px] text-black outline-none transition-colors focus:border-[#DC2626] focus:ring-2 focus:ring-[#DC2626]/15";
 
-const labelClass = "mb-1.5 block text-[18px] font-medium text-black/80";
+const labelClass = "mb-1.5 block text-[15px] font-medium text-black/85 md:text-[16px]";
 
 export function AdminField({
   label,
@@ -17,7 +17,7 @@ export function AdminField({
       <label className={labelClass}>{label}</label>
       {children}
       {hint ? (
-        <p className="mt-1 text-[16px] leading-relaxed text-black md:text-[18px]">{hint}</p>
+        <p className="mt-1 text-[13px] leading-relaxed text-black/55 md:text-[14px]">{hint}</p>
       ) : null}
     </div>
   );

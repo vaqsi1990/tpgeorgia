@@ -344,6 +344,47 @@ export async function deleteTour(id: string): Promise<boolean> {
   }
 }
 
+export async function patchTourFlags(
+  id: string,
+  flags: { popular?: boolean; exclusive?: boolean },
+): Promise<StoredTourRecord | null> {
+  const data: { popular?: boolean; exclusive?: boolean } = {};
+  if (typeof flags.popular === "boolean") {
+    data.popular = flags.popular;
+  }
+  if (typeof flags.exclusive === "boolean") {
+    data.exclusive = flags.exclusive;
+  }
+  if (Object.keys(data).length === 0) {
+    return null;
+  }
+
+  try {
+    const tour = await prisma.tour.update({
+      where: { id },
+      data,
+      include: { translations: true },
+    });
+    return {
+      id: tour.id,
+      destinations: parseDestinations(tour.destinations),
+      meta: {
+        durationKey: tour.durationKey as StoredTourRecord["meta"]["durationKey"],
+        priceFrom: tour.priceFrom,
+        minPeople: tour.minPeople,
+        startTime: tour.startTime ?? undefined,
+        popular: tour.popular,
+        exclusive: tour.exclusive,
+      },
+      images: tour.images,
+      content: buildTourContentMap(tour.translations),
+      createdAt: tour.createdAt.toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function listExcursions(): Promise<StoredExcursionRecord[]> {
   const excursions = await prisma.excursion.findMany({
     include: { translations: true },
@@ -485,5 +526,37 @@ export async function deleteExcursion(id: string): Promise<boolean> {
     return true;
   } catch {
     return false;
+  }
+}
+
+export async function patchExcursionFlags(
+  id: string,
+  flags: { popular?: boolean },
+): Promise<StoredExcursionRecord | null> {
+  if (typeof flags.popular !== "boolean") {
+    return null;
+  }
+
+  try {
+    const excursion = await prisma.excursion.update({
+      where: { id },
+      data: { popular: flags.popular },
+      include: { translations: true },
+    });
+    return {
+      id: excursion.id,
+      destinations: parseDestinations(excursion.destinations),
+      meta: {
+        durationKey: excursion.durationKey as StoredExcursionRecord["meta"]["durationKey"],
+        priceFrom: excursion.priceFrom,
+        grades: excursion.grades,
+        popular: excursion.popular,
+      },
+      images: parseImages(excursion.images),
+      content: buildExcursionContentMap(excursion.translations),
+      createdAt: excursion.createdAt.toISOString(),
+    };
+  } catch {
+    return null;
   }
 }

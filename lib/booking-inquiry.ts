@@ -62,7 +62,6 @@ export function parseBookingPayload(body: unknown): BookingPayload | null {
     !phone ||
     !itemId ||
     !itemTitle ||
-    !message ||
     !EMAIL_PATTERN.test(email)
   ) {
     return null;
@@ -114,7 +113,9 @@ export function buildBookingEmail(payload: BookingPayload) {
     lines.push(`ენა: ${payload.locale}`);
   }
 
-  lines.push("", "შეტყობინება", payload.message);
+  if (payload.message.trim()) {
+    lines.push("", "შეტყობინება", payload.message);
+  }
 
   const text = lines.join("\n");
 
@@ -136,8 +137,12 @@ export function buildBookingEmail(payload: BookingPayload) {
           ? `<p style="margin:0 0 20px;"><strong>ადამიანები:</strong> ${payload.peopleCount}</p>`
           : ""
       }
-      <p style="margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#0f4f4f;">შეტყობინება</p>
-      <p style="margin:0;white-space:pre-wrap;font-size:16px;">${escapeHtml(payload.message)}</p>
+      ${
+        payload.message.trim()
+          ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#0f4f4f;">შეტყობინება</p>
+      <p style="margin:0;white-space:pre-wrap;font-size:16px;">${escapeHtml(payload.message)}</p>`
+          : ""
+      }
     </div>
   `.trim();
 

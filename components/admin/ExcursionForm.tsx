@@ -1,14 +1,18 @@
 "use client";
 
-import DestinationCheckboxes from "@/components/admin/DestinationCheckboxes";
 import {
   AdminInput,
   AdminSelect,
   AdminTextarea,
   linesToList,
 } from "@/components/admin/AdminField";
-import ImageUploadForProduct from "@/components/productimage";
+import { useAdminToast } from "@/components/admin/AdminToast";
+import DestinationCheckboxes from "@/components/admin/DestinationCheckboxes";
 import LocaleTabs from "@/components/admin/LocaleTabs";
+import StickySaveBar, {
+  useUnsavedChangesWarning,
+} from "@/components/admin/StickySaveBar";
+import ImageUploadForProduct from "@/components/productimage";
 import type { ExcursionContent } from "@/data/excursion-content";
 import type { TourDestination } from "@/data/tour-destinations";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -21,7 +25,6 @@ import {
   type StoredExcursionRecord,
 } from "@/lib/admin-types";
 import { slugFromTitles } from "@/lib/slug";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -67,6 +70,7 @@ export default function ExcursionForm({
   initialExcursion?: StoredExcursionRecord;
 }) {
   const router = useRouter();
+  const { toast } = useAdminToast();
   const isEditing = Boolean(initialExcursion);
   const recordId = initialExcursion?.id;
   const [locale, setLocale] = useState<AppLocale>("ka");
@@ -79,30 +83,49 @@ export default function ExcursionForm({
   const [priceFrom, setPriceFrom] = useState(
     String(initialExcursion?.meta.priceFrom ?? 0),
   );
-  const [grades, setGrades] = useState(initialExcursion?.meta.grades ?? "V–VIII");
-  const [popular, setPopular] = useState(initialExcursion?.meta.popular ?? false);
+  const [grades, setGrades] = useState(
+    initialExcursion?.meta.grades ?? "V–VIII",
+  );
+  const [popular, setPopular] = useState(
+    initialExcursion?.meta.popular ?? false,
+  );
   const [images, setImages] = useState<string[]>(initialExcursion?.images ?? []);
   const [localeForms, setLocaleForms] = useState<
     Record<AppLocale, LocaleExcursionForm>
-  >(
+  >(() =>
+    Object.fromEntries(
+      routing.locales.map((loc) => [
+        loc,
+        initialExcursion
+          ? localeFormFromContent(initialExcursion.content[loc])
+          : emptyLocaleForm(),
+      ]),
+    ) as Record<AppLocale, LocaleExcursionForm>,
+  );
+  const [isDirty, setIsDirty] = useState(false);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useUnsavedChangesWarning(isDirty && !saving);
+
+  const form = localeForms[locale];
+  const filledLocales = useMemo(
     () =>
       Object.fromEntries(
         routing.locales.map((loc) => [
           loc,
-          initialExcursion
-            ? localeFormFromContent(initialExcursion.content[loc])
-            : emptyLocaleForm(),
+          localeForms[loc].title.trim().length > 0,
         ]),
-      ) as Record<AppLocale, LocaleExcursionForm>,
+      ) as Record<AppLocale, boolean>,
+    [localeForms],
   );
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
 
-  const form = localeForms[locale];
   const generatedSlug = useMemo(
     () =>
       slugFromTitles(
-        routing.locales.map((loc) => localeForms[loc].title.trim()).filter(Boolean),
+        routing.locales
+          .map((loc) => localeForms[loc].title.trim())
+          .filter(Boolean),
       ),
     [localeForms],
   );
@@ -110,21 +133,45 @@ export default function ExcursionForm({
     grades as (typeof excursionGradeOptions)[number],
   )
     ? excursionGradeOptions
-    : [grades as (typeof excursionGradeOptions)[number], ...excursionGradeOptions];
+    : [
+        grades as (typeof excursionGradeOptions)[number],
+        ...excursionGradeOptions,
+      ];
 
   function updateLocaleField<K extends keyof LocaleExcursionForm>(
     key: K,
     value: LocaleExcursionForm[K],
   ) {
+    setIsDirty(true);
     setLocaleForms((prev) => ({
       ...prev,
       [locale]: { ...prev[locale], [key]: value },
     }));
   }
 
+  function copyFromGeorgian() {
+    if (locale === "ka") return;
+    const source = localeForms.ka;
+    setIsDirty(true);
+    setLocaleForms((prev) => ({
+      ...prev,
+      [locale]: { ...source },
+    }));
+    toast.info("ქართული ტექსტი დაკოპირდა — შეგიძლიათ თარგმნოთ.");
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+
+    const hasAnyTitle = routing.locales.some(
+      (loc) => localeForms[loc].title.trim().length > 0,
+    );
+    if (!hasAnyTitle) {
+      setError("ექსკურსიის სათაური ერთ ენაზე მაინც შეავსეთ.");
+      return;
+    }
+
     setSaving(true);
 
     const content = Object.fromEntries(
@@ -161,36 +208,56 @@ export default function ExcursionForm({
         throw new Error(data.error ?? "ექსკურსიის შენახვა ვერ მოხერხდა.");
       }
 
+      setIsDirty(false);
+      toast.success(
+        isEditing ? "ექსკურსია განახლდა." : "ექსკურსია შეიქმნა.",
+      );
       router.push("/admin/excursions");
       router.refresh();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "ექსკურსიის შენახვა ვერ მოხერხდა.",
+        err instanceof Error
+          ? err.message
+          : "ექსკურსიის შენახვა ვერ მოხერხდა.",
       );
     } finally {
       setSaving(false);
     }
   }
 
+  const showCopyButton =
+    locale !== "ka" &&
+    !form.title.trim() &&
+    localeForms.ka.title.trim().length > 0;
+
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       <section className="space-y-4 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
-        <h2 className="font-afacad text-xl font-semibold">ექსკურსიის პარამეტრები</h2>
+        <h2 className="font-afacad text-xl font-semibold">
+          ექსკურსიის პარამეტრები
+        </h2>
         {isEditing && recordId ? (
-          <p className="text-[15px] text-black/60">
-            ID: <span className="font-medium text-black/80">{recordId}</span>
+          <p className="text-[14px] text-black/60">
+            ID: <span className="font-medium text-black/85">{recordId}</span>
           </p>
         ) : null}
-        <DestinationCheckboxes value={destinations} onChange={setDestinations} />
+        <DestinationCheckboxes
+          value={destinations}
+          onChange={(val) => {
+            setIsDirty(true);
+            setDestinations(val);
+          }}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           <AdminSelect
             label="ხანგრძლივობა"
             value={durationKey}
-            onChange={(e) =>
+            onChange={(e) => {
+              setIsDirty(true);
               setDurationKey(
                 e.target.value as (typeof excursionDurationKeys)[number],
-              )
-            }
+              );
+            }}
             options={excursionDurationKeys.map((key) => ({
               value: key,
               label: excursionDurationLabels[key],
@@ -201,47 +268,79 @@ export default function ExcursionForm({
             type="number"
             min={0}
             value={priceFrom}
-            onChange={(e) => setPriceFrom(e.target.value)}
+            onChange={(e) => {
+              setIsDirty(true);
+              setPriceFrom(e.target.value);
+            }}
           />
           <AdminSelect
             label="კლასი"
             value={grades}
-            onChange={(e) => setGrades(e.target.value)}
+            onChange={(e) => {
+              setIsDirty(true);
+              setGrades(e.target.value);
+            }}
             options={gradeOptions.map((grade) => ({
               value: grade,
               label: grade,
             }))}
           />
         </div>
-        <label className="flex items-center gap-2 text-[14px] font-medium">
+        <label className="flex cursor-pointer items-center gap-2 text-[15px] font-medium">
           <input
             type="checkbox"
             checked={popular}
-            onChange={(e) => setPopular(e.target.checked)}
-            className="size-4 rounded border-black/20"
+            onChange={(e) => {
+              setIsDirty(true);
+              setPopular(e.target.checked);
+            }}
+            className="size-4 rounded border-black/20 accent-[#DC2626]"
           />
           პოპულარული (ტოპ ბეიჯი)
         </label>
-        <ImageUploadForProduct value={images} onChange={setImages} />
+        <ImageUploadForProduct
+          compact
+          value={images}
+          onChange={(urls) => {
+            setIsDirty(true);
+            setImages(urls);
+          }}
+        />
       </section>
 
       <section className="space-y-4 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-afacad text-xl font-semibold">კონტენტი ენების მიხედვით</h2>
-          <LocaleTabs active={locale} onChange={setLocale} />
+          <h2 className="font-afacad text-xl font-semibold">
+            კონტენტი ენების მიხედვით
+          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <LocaleTabs
+              active={locale}
+              onChange={setLocale}
+              filledLocales={filledLocales}
+            />
+            {showCopyButton ? (
+              <button
+                type="button"
+                onClick={copyFromGeorgian}
+                className="rounded-lg border border-black/15 bg-white px-3 py-1.5 text-[13px] font-medium text-black hover:bg-black/5"
+              >
+                კოპირება ქართულიდან
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <AdminInput
           label="სათაური"
           value={form.title}
           onChange={(e) => updateLocaleField("title", e.target.value)}
-          required
           placeholder="მაგ: „მაჭახელას ხეობის მემკვიდრეობა ისტორია და ტრადიცია“"
         />
         {!isEditing && generatedSlug ? (
-          <p className="text-[12px] text-black">
+          <p className="text-[13px] text-black/60">
             ავტომატური ID:{" "}
-            <span className="font-medium text-black/75">{generatedSlug}</span>
+            <span className="font-medium text-black/85">{generatedSlug}</span>
           </p>
         ) : null}
         <AdminTextarea
@@ -263,27 +362,19 @@ export default function ExcursionForm({
         />
       </section>
 
-      {error ? (
-        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-700">
-          {error}
-        </p>
-      ) : null}
-
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="submit"
-          disabled={saving}
-          className="rounded-xl bg-[#DC2626] px-6 py-2.5 text-[15px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-        >
-          {saving ? "ინახება…" : isEditing ? "ექსკურსიის განახლება" : "ექსკურსიის შექმნა"}
-        </button>
-        <Link
-          href="/admin/excursions"
-          className="rounded-xl border border-black/15 px-6 py-2.5 text-[15px] font-medium hover:bg-black/5"
-        >
-          გაუქმება
-        </Link>
-      </div>
+      <StickySaveBar
+        saving={saving}
+        isDirty={isDirty}
+        submitLabel={
+          saving
+            ? "ინახება…"
+            : isEditing
+              ? "ექსკურსიის განახლება"
+              : "ექსკურსიის შექმნა"
+        }
+        cancelHref="/admin/excursions"
+        error={error}
+      />
     </form>
   );
 }

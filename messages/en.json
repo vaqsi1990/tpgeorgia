@@ -69,6 +69,14 @@
     "filterPriceMin": "Minimum",
     "filterPriceMax": "Maximum",
     "filterPriceHint": "Price range: {min}–{max} GEL",
+    "filterSearch": "Search",
+    "filterSearchPlaceholder": "Excursion name or highlight...",
+    "filterSort": "Sort by",
+    "filterSortOptions": {
+      "default": "Recommended",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    },
     "noResults": "No excursions match your filters. Try different options.",
     "videoAlt": "School excursions video",
     "durations": {
@@ -120,6 +128,15 @@
     "filterPriceMin": "Minimum",
     "filterPriceMax": "Maximum",
     "filterPriceHint": "Price range: {min}–{max} GEL",
+    "filterSearch": "Search",
+    "filterSearchPlaceholder": "Tour name or route...",
+    "filterSort": "Sort by",
+    "filterSortOptions": {
+      "default": "Recommended",
+      "popular": "Most popular",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    },
     "noResults": "No tours match your filters. Try changing the criteria.",
     "destinations": {
       "batumi": {
@@ -564,7 +581,11 @@
     "submittingButton": "Sending...",
     "submitError": "Could not submit your booking. Please try again.",
     "successTitle": "Request received",
-    "successMessage": "We received your booking request and will contact you shortly to confirm."
+    "successMessage": "We received your booking request and will contact you shortly to confirm.",
+    "messageOptionalHint": " (optional)",
+    "bookingReferenceLabel": "Booking reference",
+    "whatsappFollowUp": "Message us on WhatsApp",
+    "whatsappFollowUpMessage": "Hi, I just submitted booking #{bookingId} for \"{program}\"."
   },
   "Contact": {
     "title": "Contact Us",

@@ -4,8 +4,9 @@ import ExcursionImageCard from "@/components/ExcursionImageCard";
 import { staggerContainer, staggerItem } from "@/components/motionPresets";
 import {
   defaultExcursionFilters,
+  matchesExcursionQuery,
   matchesStoredExcursionFilters,
-  sortExcursionsForDisplay,
+  sortExcursionsByOption,
   type ExcursionFilters,
 } from "@/data/excursion-filters";
 import type { ExcursionMeta } from "@/data/excursions";
@@ -49,16 +50,19 @@ export default function ExcursionsList({
   const items = useMemo(() => {
     const appLocale = locale as AppLocale;
 
-    return sortExcursionsForDisplay(
-      initialExcursions.filter((stored) =>
-        matchesStoredExcursionFilters(stored, filters),
-      ),
-      reviewStats,
-    ).map((stored) => ({
+    const filtered = initialExcursions.filter((stored) => {
+      if (!matchesStoredExcursionFilters(stored, filters)) return false;
+      const content = stored.content[appLocale] ?? stored.content.ka;
+      return matchesExcursionQuery(content, filters.query);
+    });
+
+    return sortExcursionsByOption(filtered, filters.sort, reviewStats).map(
+      (stored) => ({
         excursion: { id: stored.id, ...stored.meta } as ExcursionMeta,
         content: stored.content[appLocale] ?? stored.content.ka,
         images: stored.images,
-      }));
+      }),
+    );
   }, [filters, locale, initialExcursions, reviewStats]);
 
   const visibleItems = limit !== undefined ? items.slice(0, limit) : items;

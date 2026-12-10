@@ -11,15 +11,23 @@ import {
   type TourId,
   type TourMeta,
 } from "@/data/tours";
+import {
+  getItemReviewStats,
+  isAutoTopRated,
+  type ReviewStatsRecord,
+} from "@/lib/review-stats-types";
 
 export type TourDestinationFilter = TourDestination | "all";
 export type TourDurationFilter = "all" | "short" | "longDay" | "multiDay";
+export type TourSortOption = "default" | "popular" | "priceAsc" | "priceDesc";
 
 export type TourFilters = {
   destination: TourDestinationFilter;
   duration: TourDurationFilter;
   priceMin: number | null;
   priceMax: number | null;
+  query: string;
+  sort: TourSortOption;
 };
 
 export const defaultTourFilters: TourFilters = {
@@ -27,6 +35,8 @@ export const defaultTourFilters: TourFilters = {
   duration: "all",
   priceMin: null,
   priceMax: null,
+  query: "",
+  sort: "default",
 };
 
 const pricedTours = tourMeta.filter((tour) => tour.priceFrom > 0);
@@ -228,6 +238,57 @@ export function hasActiveFilters(
     filters.destination !== baseline.destination ||
     filters.duration !== baseline.duration ||
     filters.priceMin !== baseline.priceMin ||
-    filters.priceMax !== baseline.priceMax
+    filters.priceMax !== baseline.priceMax ||
+    filters.query.trim() !== baseline.query.trim() ||
+    filters.sort !== baseline.sort
   );
+}
+
+export function matchesTourQuery(
+  content: { title: string; routeLabel?: string; subtitle?: string },
+  query: string,
+): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  return (
+    content.title.toLowerCase().includes(q) ||
+    (content.routeLabel?.toLowerCase().includes(q) ?? false) ||
+    (content.subtitle?.toLowerCase().includes(q) ?? false)
+  );
+}
+
+export function sortToursByOption<
+  T extends TourDisplaySortable & {
+    meta: { priceFrom: number; popular?: boolean };
+  },
+>(tours: T[], sort: TourSortOption, reviewStats?: ReviewStatsRecord): T[] {
+  if (sort === "default") {
+    return sortToursForDisplay(tours);
+  }
+
+  return [...tours].sort((a, b) => {
+    if (sort === "popular") {
+      const topA =
+        Boolean(a.meta.popular) ||
+        isAutoTopRated(getItemReviewStats(reviewStats, "tour", a.id));
+      const topB =
+        Boolean(b.meta.popular) ||
+        isAutoTopRated(getItemReviewStats(reviewStats, "tour", b.id));
+      const diff = Number(topB) - Number(topA);
+      if (diff !== 0) return diff;
+      return compareToursForDisplay(a, b);
+    }
+
+    const priceA = a.meta.priceFrom > 0 ? a.meta.priceFrom : Number.MAX_SAFE_INTEGER;
+    const priceB = b.meta.priceFrom > 0 ? b.meta.priceFrom : Number.MAX_SAFE_INTEGER;
+    if (sort === "priceAsc") {
+      if (priceA !== priceB) return priceA - priceB;
+      return compareToursForDisplay(a, b);
+    }
+
+    const descA = a.meta.priceFrom > 0 ? a.meta.priceFrom : -1;
+    const descB = b.meta.priceFrom > 0 ? b.meta.priceFrom : -1;
+    if (descA !== descB) return descB - descA;
+    return compareToursForDisplay(a, b);
+  });
 }

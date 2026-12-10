@@ -465,6 +465,23 @@ export async function deletePlace(id: string): Promise<boolean> {
   return true;
 }
 
+export async function patchPlacePublished(
+  id: string,
+  published: boolean,
+): Promise<StoredPlaceRecord | null> {
+  await ensurePlacesSeeded();
+  try {
+    const place = await prisma.place.update({
+      where: { id },
+      data: { published },
+      include: placeInclude,
+    });
+    return toStoredPlace(place);
+  } catch {
+    return null;
+  }
+}
+
 export async function listPublishedPlaceCards(
   locale: AppLocale,
 ): Promise<PublicPlaceCard[]> {

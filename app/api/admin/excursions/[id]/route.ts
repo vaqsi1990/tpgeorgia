@@ -1,5 +1,10 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { deleteExcursion, getExcursionById, updateExcursion } from "@/lib/catalog-db";
+import {
+  deleteExcursion,
+  getExcursionById,
+  patchExcursionFlags,
+  updateExcursion,
+} from "@/lib/catalog-db";
 import { isValidExcursionInput } from "@/lib/catalog-validators";
 import { NextResponse } from "next/server";
 
@@ -50,6 +55,35 @@ export async function PUT(request: Request, context: RouteContext) {
       error instanceof Error ? error.message : "Failed to update excursion.";
     const status = message === "Excursion not found." ? 404 : 400;
     return NextResponse.json({ error: message }, { status });
+  }
+}
+
+export async function PATCH(request: Request, context: RouteContext) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const { id } = await context.params;
+
+  try {
+    const body = await request.json();
+    if (typeof body?.popular !== "boolean") {
+      return NextResponse.json({ error: "Invalid flags." }, { status: 400 });
+    }
+
+    const excursion = await patchExcursionFlags(id, { popular: body.popular });
+    if (!excursion) {
+      return NextResponse.json(
+        { error: "Excursion not found." },
+        { status: 404 },
+      );
+    }
+
+    return NextResponse.json({ excursion });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to update excursion.";
+    return NextResponse.json({ error: message }, { status: 400 });
   }
 }
 

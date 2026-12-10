@@ -69,6 +69,14 @@
     "filterPriceMin": "მინიმუმი",
     "filterPriceMax": "მაქსიმუმი",
     "filterPriceHint": "ფასის დიაპაზონი: {min}–{max} ₾",
+    "filterSearch": "ძებნა",
+    "filterSearchPlaceholder": "ექსკურსიის სახელი ან ადგილი...",
+    "filterSort": "დალაგება",
+    "filterSortOptions": {
+      "default": "რეკომენდებული",
+      "priceAsc": "ფასი: დაბლიდან მაღლა",
+      "priceDesc": "ფასი: მაღლიდან დაბლა"
+    },
     "noResults": "თქვენი ფილტრებით ექსკურსია ვერ მოიძებნა. სცადეთ სხვა პარამეტრები.",
     "videoAlt": "სასკოლო ექსკურსიების ვიდეო",
     "durations": {
@@ -122,6 +130,15 @@
     "filterPriceMin": "მინიმუმი",
     "filterPriceMax": "მაქსიმუმი",
     "filterPriceHint": "ფასის დიაპაზონი: {min}–{max} ₾",
+    "filterSearch": "ძებნა",
+    "filterSearchPlaceholder": "ტურის სახელი ან მარშრუტი...",
+    "filterSort": "დალაგება",
+    "filterSortOptions": {
+      "default": "რეკომენდებული",
+      "popular": "პოპულარული",
+      "priceAsc": "ფასი: დაბლიდან მაღლა",
+      "priceDesc": "ფასი: მაღლიდან დაბლა"
+    },
     "noResults": "თქვენი ფილტრებით ტური ვერ მოიძებნა. სცადეთ სხვა პარამეტრები.",
     "destinations": {
       "batumi": {
@@ -566,7 +583,11 @@
     "submittingButton": "იგზავნება...",
     "submitError": "ჯავშნის გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან.",
     "successTitle": "მოთხოვნა მიღებულია",
-    "successMessage": "თქვენი ჯავშნის მოთხოვნა მივიღეთ. მალე დაგიკავშირდებით დასადასტურებლად."
+    "successMessage": "თქვენი ჯავშნის მოთხოვნა მივიღეთ. მალე დაგიკავშირდებით დასადასტურებლად.",
+    "messageOptionalHint": " (არასავალდებულო)",
+    "bookingReferenceLabel": "ჯავშნის ნომერი",
+    "whatsappFollowUp": "დაგვიკავშირდით WhatsApp-ით",
+    "whatsappFollowUpMessage": "გამარჯობა, გავაგზავნე ჯავშანი № {bookingId} პროგრამაზე „{program}“."
   },
   "Contact": {
     "title": "კონტაქტი",

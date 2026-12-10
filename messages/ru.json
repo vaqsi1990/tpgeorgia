@@ -69,6 +69,14 @@
     "filterPriceMin": "Минимум",
     "filterPriceMax": "Максимум",
     "filterPriceHint": "Диапазон цен: {min}–{max} лари",
+    "filterSearch": "Поиск",
+    "filterSearchPlaceholder": "Название или достопримечательность...",
+    "filterSort": "Сортировка",
+    "filterSortOptions": {
+      "default": "Рекомендуемые",
+      "priceAsc": "Цена: по возрастанию",
+      "priceDesc": "Цена: по убыванию"
+    },
     "noResults": "По вашим фильтрам экскурсии не найдены. Попробуйте другие параметры.",
     "videoAlt": "Видео школьных экскурсий",
     "durations": {
@@ -120,6 +128,15 @@
     "filterPriceMin": "Минимум",
     "filterPriceMax": "Максимум",
     "filterPriceHint": "Диапазон цен: {min}–{max} лари",
+    "filterSearch": "Поиск",
+    "filterSearchPlaceholder": "Название или маршрут...",
+    "filterSort": "Сортировка",
+    "filterSortOptions": {
+      "default": "Рекомендуемые",
+      "popular": "Популярные",
+      "priceAsc": "Цена: по возрастанию",
+      "priceDesc": "Цена: по убыванию"
+    },
     "noResults": "По вашим фильтрам туры не найдены. Попробуйте изменить параметры.",
     "destinations": {
       "batumi": {
@@ -564,7 +581,11 @@
     "submittingButton": "Отправка...",
     "submitError": "Не удалось отправить заявку. Попробуйте снова.",
     "successTitle": "Заявка получена",
-    "successMessage": "Мы получили вашу заявку и скоро свяжемся с вами для подтверждения."
+    "successMessage": "Мы получили вашу заявку и скоро свяжемся с вами для подтверждения.",
+    "messageOptionalHint": " (необязательно)",
+    "bookingReferenceLabel": "Номер заявки",
+    "whatsappFollowUp": "Написать в WhatsApp",
+    "whatsappFollowUpMessage": "Здравствуйте, я отправил(а) заявку № {bookingId} на программу «{program}»."
   },
   "Contact": {
     "title": "Контакты",

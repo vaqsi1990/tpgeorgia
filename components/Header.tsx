@@ -10,7 +10,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -162,6 +162,9 @@ function SchoolExcursionsNavItem({
   expanded?: boolean;
   onToggle?: () => void;
 }) {
+  const locale = useLocale();
+  const isGeorgian = locale === "ka";
+
   const hoverLink = (
     <Link
       href="/excursions"
@@ -181,12 +184,28 @@ function SchoolExcursionsNavItem({
   );
 
   if (variant === "mobile") {
+    if (!isGeorgian) {
+      return (
+        <Link
+          href="/excursions"
+          onClick={onNavigate}
+          className="rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
+        >
+          {label}
+        </Link>
+      );
+    }
+
     return (
       <div>
         <div className="flex items-center rounded-lg transition-colors hover:bg-brand/5">
-          <span className="flex-1 rounded-lg px-3 py-3 text-[15px] font-medium text-black">
+          <Link
+            href="/excursions"
+            onClick={onNavigate}
+            className="flex-1 rounded-lg px-3 py-3 text-[15px] font-medium text-black"
+          >
             {label}
-          </span>
+          </Link>
           <button
             type="button"
             onClick={onToggle}
@@ -204,8 +223,16 @@ function SchoolExcursionsNavItem({
     );
   }
 
+  if (!isGeorgian) {
+    return (
+      <Link href="/excursions" className={navLinkClass}>
+        {label}
+      </Link>
+    );
+  }
+
   return (
-    <DesktopHoverDropdown label={label} ariaLabel={label}>
+    <DesktopHoverDropdown label={label} ariaLabel={label} linkHref="/excursions">
       {hoverLink}
     </DesktopHoverDropdown>
   );
@@ -446,6 +473,9 @@ export default function Header() {
               </div>
             </DesktopHoverDropdown>
 
+            <Link href="/places" className={navLinkClass}>
+              {t("nav.destinations")}
+            </Link>
             <Link href="/gallery" className={navLinkClass}>
               {t("nav.gallery")}
             </Link>
@@ -610,6 +640,13 @@ export default function Header() {
                     </MobileAccordionPanel>
                   </div>
 
+                  <Link
+                    href="/places"
+                    onClick={() => setMobileOpen(false)}
+                    className=" rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
+                  >
+                    {t("nav.destinations")}
+                  </Link>
                   <Link
                     href="/gallery"
                     onClick={() => setMobileOpen(false)}

@@ -239,3 +239,19 @@ export async function deleteBlogPost(id: string): Promise<boolean> {
     return false;
   }
 }
+
+export async function patchBlogPublished(
+  id: string,
+  published: boolean,
+): Promise<StoredBlogRecord | null> {
+  try {
+    const post = await prisma.blogPost.update({
+      where: { id },
+      data: { published },
+      include: { translations: true },
+    });
+    return toStoredBlogRecord(post);
+  } catch {
+    return null;
+  }
+}

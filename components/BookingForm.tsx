@@ -2,11 +2,14 @@
 
 import type { TourBookingOption } from "@/data/tour-content";
 import type { AppLocale } from "@/i18n/routing";
+import { GEORGIA_IANA_TIME_ZONE } from "@/lib/georgia-time";
+import { buildWhatsAppUrl } from "@/lib/whatsapp-booking";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState, type FormEvent } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 
 const inputClass =
-  "w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-[15px] text-black outline-none transition-[box-shadow,border-color] placeholder:text-black/40 focus:border-[#38ab8a] focus:shadow-[0_0_0_3px_rgba(56,171,138,0.12)]";
+  "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-[15px] text-black outline-none transition-[box-shadow,border-color] placeholder:text-black/40 focus:border-[#DC2626] focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]";
 
 const optionCardClass =
   "flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3.5 transition-colors";
@@ -69,6 +72,15 @@ export default function BookingForm({
   const [selectedRouteId, setSelectedRouteId] = useState("");
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [createdBookingId, setCreatedBookingId] = useState("");
+
+  const todayDate = useMemo(
+    () =>
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: GEORGIA_IANA_TIME_ZONE,
+      }).format(new Date()),
+    [],
+  );
 
   const routeOptions = useMemo(
     () => bookingOptions?.filter((option) => option.kind === "route") ?? [],
@@ -106,7 +118,6 @@ export default function BookingForm({
       !trimmedName ||
       !trimmedEmail ||
       !trimmedPhone ||
-      !trimmedMessage ||
       (hasBookingOptions && !selectedRouteId) ||
       (parsedPeople !== undefined &&
         (!Number.isInteger(parsedPeople) || parsedPeople < 1))
@@ -132,7 +143,9 @@ export default function BookingForm({
           )
         : "";
     const fullMessage = optionsPrefix
-      ? `${optionsPrefix}\n\n${trimmedMessage}`
+      ? trimmedMessage
+        ? `${optionsPrefix}\n\n${trimmedMessage}`
+        : optionsPrefix
       : trimmedMessage;
 
     try {
@@ -158,6 +171,8 @@ export default function BookingForm({
         return;
       }
 
+      const data = (await response.json().catch(() => ({}))) as { id?: string };
+      setCreatedBookingId(typeof data.id === "string" ? data.id : "");
       setSubmitState("success");
       onSuccess?.();
     } catch {
@@ -166,31 +181,56 @@ export default function BookingForm({
   }
 
   if (submitState === "success") {
+    const whatsappHref = buildWhatsAppUrl(
+      t("whatsappFollowUpMessage", {
+        program: itemTitle,
+        bookingId: createdBookingId || "-",
+      }),
+    );
+
     return (
-      <div className="space-y-5 py-4">
+      <div className="space-y-4 py-4">
         <div className="rounded-2xl border border-[#991B1B] bg-[#DC2626] px-5 py-6 text-center">
           <p className="font-afacad text-xl font-semibold text-white">
             {t("successTitle")}
           </p>
-          <p className="mt-2 text-[16px] leading-relaxed text-white md:text-[18px]">
+          {createdBookingId ? (
+            <p className="mt-2 inline-block rounded-full bg-white/20 px-4 py-1 font-mono text-[14px] font-semibold text-white md:text-[15px]">
+              {t("bookingReferenceLabel")}: № {createdBookingId}
+            </p>
+          ) : null}
+          <p className="mt-2.5 text-[16px] leading-relaxed text-white/95 md:text-[18px]">
             {t("successMessage")}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="w-full rounded-xl border border-black/15 py-3 text-[16px] font-medium text-black transition-colors hover:bg-black/[0.03] md:text-[18px]"
+
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#DC2626]/40 bg-[#DC2626]/10 py-3 text-[16px] font-medium text-[#DC2626] transition-colors hover:bg-[#DC2626]/15 md:text-[18px]"
         >
-          {t("backToDetails")}
-        </button>
+          <FaWhatsapp className="size-5 shrink-0" aria-hidden />
+          {t("whatsappFollowUp")}
+        </a>
+
+        {onBack ? (
+          <button
+            type="button"
+            onClick={onBack}
+            className="w-full rounded-xl border border-black/15 py-3 text-[16px] font-medium text-black transition-colors hover:bg-black/[0.03] md:text-[18px]"
+          >
+            {t("backToDetails")}
+          </button>
+        ) : null}
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="rounded-2xl border border-[#991B1B] bg-[#DC2626] px-4 py-3">
-        <p className="text-[16px] font-semibold uppercase tracking-wide text-[#0f4f4f]/70">
+      <div className="rounded-2xl border border-[#DC2626]/20 bg-[#DC2626]/[0.06] px-4 py-3">
+        <p className="text-[13px] font-semibold uppercase tracking-wide text-[#DC2626] md:text-[14px]">
           {bookingType === "tour" ? t("selectedTour") : t("selectedExcursion")}
         </p>
         <p className="mt-1 text-[16px] font-semibold text-black md:text-[18px]">
@@ -212,8 +252,8 @@ export default function BookingForm({
                   key={option.id}
                   className={`${optionCardClass} ${
                     isSelected
-                      ? "border-[#38ab8a] bg-[#38ab8a]/[0.08]"
-                      : "border-black/10 bg-[#fafcfb] hover:border-[#38ab8a]/30"
+                      ? "border-[#DC2626] bg-[#DC2626]/[0.06]"
+                      : "border-black/10 bg-[#fafcfb] hover:border-[#DC2626]/35"
                   }`}
                 >
                   <input
@@ -229,7 +269,7 @@ export default function BookingForm({
                     className="mt-1 size-4 shrink-0 accent-[#DC2626]"
                   />
                   <span className="min-w-0">
-                    <span className="block text-[16px] font-semibold text-[#0f4f4f] md:text-[17px]">
+                    <span className="block text-[16px] font-semibold text-black md:text-[17px]">
                       {option.label}
                     </span>
                     {option.description ? (
@@ -256,8 +296,8 @@ export default function BookingForm({
                     key={option.id}
                     className={`${optionCardClass} ${
                       isSelected
-                        ? "border-[#38ab8a] bg-[#38ab8a]/[0.08]"
-                        : "border-black/10 bg-[#fafcfb] hover:border-[#38ab8a]/30"
+                        ? "border-[#DC2626] bg-[#DC2626]/[0.06]"
+                        : "border-black/10 bg-[#fafcfb] hover:border-[#DC2626]/35"
                     }`}
                   >
                     <input
@@ -270,7 +310,7 @@ export default function BookingForm({
                       className="mt-1 size-4 shrink-0 accent-[#DC2626]"
                     />
                     <span className="min-w-0">
-                      <span className="block text-[16px] font-semibold text-[#0f4f4f] md:text-[17px]">
+                      <span className="block text-[16px] font-semibold text-black md:text-[17px]">
                         {option.label}
                       </span>
                       {option.description ? (
@@ -376,6 +416,7 @@ export default function BookingForm({
           <input
             id="booking-date"
             type="date"
+            min={todayDate}
             disabled={isSubmitting}
             value={preferredDate}
             onChange={(e) => {
@@ -416,10 +457,12 @@ export default function BookingForm({
           className="mb-1.5 block text-[16px] font-medium md:text-[18px]"
         >
           {t("messageLabel")}
+          <span className="font-normal text-black/55">
+            {t("messageOptionalHint")}
+          </span>
         </label>
         <textarea
           id="booking-message"
-          required
           rows={4}
           disabled={isSubmitting}
           value={message}
@@ -457,7 +500,7 @@ export default function BookingForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`rounded-xl bg-[#DC2626] py-3 text-[16px] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 md:text-[18px] ${onBack ? "flex-1" : "w-full"}`}
+          className={`rounded-xl bg-[#DC2626] py-3 text-[16px] font-medium text-white transition-colors hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-60 md:text-[18px] ${onBack ? "flex-1" : "w-full"}`}
         >
           {isSubmitting ? t("submittingButton") : t("submitButton")}
         </button>

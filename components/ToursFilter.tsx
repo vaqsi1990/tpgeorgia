@@ -8,6 +8,7 @@ import {
   tourPriceBounds,
   type TourDurationFilter,
   type TourFilters,
+  type TourSortOption,
 } from "@/data/tour-filters";
 import { tourDestinationIds } from "@/data/tour-destinations";
 import { Link } from "@/i18n/navigation";
@@ -25,12 +26,12 @@ type ToursFilterProps = {
 const optionClass = (isActive: boolean) =>
   `w-full rounded-xl border px-4 py-2.5 text-left text-[14px] font-medium transition-colors md:text-[15px] ${
     isActive
-      ? "border-[#DC2626] bg-[#DC2626] text-white shadow-[0_4px_16px_rgba(56,171,138,0.2)]"
-      : "border-black/10 bg-white text-black hover:border-[#38ab8a]/40 hover:bg-brand/5"
+      ? "border-[#DC2626] bg-[#DC2626] text-white shadow-[0_4px_16px_rgba(220,38,38,0.2)]"
+      : "border-black/10 bg-white text-black hover:border-[#DC2626]/40 hover:bg-[#DC2626]/[0.04]"
   }`;
 
 const inputClass =
-  "w-full rounded-xl border border-black/10 bg-white px-4 py-2.5 text-[14px] text-black outline-none transition-colors placeholder:text-black/40 focus:border-[#38ab8a] md:text-[15px]";
+  "w-full rounded-xl border border-black/10 bg-white px-4 py-2.5 text-[14px] text-black outline-none transition-colors placeholder:text-black/40 focus:border-[#DC2626] md:text-[15px]";
 
 function FilterGroup({
   label,
@@ -152,6 +153,36 @@ export default function ToursFilter({
         id="tours-filter-panel"
         className={`space-y-5 ${isExpanded ? "block" : "hidden lg:block"}`}
       >
+        <FilterGroup label={t("filterSearch")}>
+          <input
+            type="search"
+            value={filters.query}
+            onChange={(e) =>
+              onChange((prev) => ({ ...prev, query: e.target.value }))
+            }
+            placeholder={t("filterSearchPlaceholder")}
+            className={inputClass}
+          />
+        </FilterGroup>
+
+        <FilterGroup label={t("filterSort")}>
+          <select
+            value={filters.sort}
+            onChange={(e) =>
+              onChange((prev) => ({
+                ...prev,
+                sort: e.target.value as TourSortOption,
+              }))
+            }
+            className={inputClass}
+          >
+            <option value="default">{t("filterSortOptions.default")}</option>
+            <option value="popular">{t("filterSortOptions.popular")}</option>
+            <option value="priceAsc">{t("filterSortOptions.priceAsc")}</option>
+            <option value="priceDesc">{t("filterSortOptions.priceDesc")}</option>
+          </select>
+        </FilterGroup>
+
         <FilterGroup label={t("filterPrice")}>
           <div className="grid grid-cols-2 gap-2">
             <div>

@@ -13,12 +13,15 @@ import {
 
 export type ExcursionDurationFilter = "all" | "short" | "longDay" | "multiDay";
 export type ExcursionGradeFilter = "all" | "vToViii" | "viToXii" | "ixToXii";
+export type ExcursionSortOption = "default" | "priceAsc" | "priceDesc";
 
 export type ExcursionFilters = {
   duration: ExcursionDurationFilter;
   grade: ExcursionGradeFilter;
   priceMin: number | null;
   priceMax: number | null;
+  query: string;
+  sort: ExcursionSortOption;
 };
 
 export const defaultExcursionFilters: ExcursionFilters = {
@@ -26,6 +29,8 @@ export const defaultExcursionFilters: ExcursionFilters = {
   grade: "all",
   priceMin: null,
   priceMax: null,
+  query: "",
+  sort: "default",
 };
 
 const pricedExcursions = excursionMeta.filter(
@@ -157,7 +162,21 @@ export function hasActiveExcursionFilters(
     filters.duration !== baseline.duration ||
     filters.grade !== baseline.grade ||
     filters.priceMin !== baseline.priceMin ||
-    filters.priceMax !== baseline.priceMax
+    filters.priceMax !== baseline.priceMax ||
+    filters.query.trim() !== baseline.query.trim() ||
+    filters.sort !== baseline.sort
+  );
+}
+
+export function matchesExcursionQuery(
+  content: { title: string; highlights?: string[] },
+  query: string,
+): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  if (content.title.toLowerCase().includes(q)) return true;
+  return (content.highlights ?? []).some((item) =>
+    item.toLowerCase().includes(q),
   );
 }
 
@@ -217,4 +236,30 @@ export function sortExcursionsForDisplay<T extends ExcursionDisplaySortable>(
   return [...excursions].sort((a, b) =>
     compareExcursionsForDisplay(a, b, reviewStats),
   );
+}
+
+export function sortExcursionsByOption<
+  T extends ExcursionDisplaySortable & { meta: { priceFrom: number } },
+>(
+  excursions: T[],
+  sort: ExcursionSortOption,
+  reviewStats?: ReviewStatsRecord,
+): T[] {
+  if (sort === "default") {
+    return sortExcursionsForDisplay(excursions, reviewStats);
+  }
+
+  return [...excursions].sort((a, b) => {
+    const priceA = a.meta.priceFrom > 0 ? a.meta.priceFrom : Number.MAX_SAFE_INTEGER;
+    const priceB = b.meta.priceFrom > 0 ? b.meta.priceFrom : Number.MAX_SAFE_INTEGER;
+    if (sort === "priceAsc") {
+      if (priceA !== priceB) return priceA - priceB;
+      return compareExcursionsForDisplay(a, b, reviewStats);
+    }
+
+    const descA = a.meta.priceFrom > 0 ? a.meta.priceFrom : -1;
+    const descB = b.meta.priceFrom > 0 ? b.meta.priceFrom : -1;
+    if (descA !== descB) return descB - descA;
+    return compareExcursionsForDisplay(a, b, reviewStats);
+  });
 }

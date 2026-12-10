@@ -1,5 +1,10 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { deleteBlogPost, getBlogPostById, updateBlogPost } from "@/lib/blog-db";
+import {
+  deleteBlogPost,
+  getBlogPostById,
+  patchBlogPublished,
+  updateBlogPost,
+} from "@/lib/blog-db";
 import { isValidBlogInput } from "@/lib/blog-validators";
 import { NextResponse } from "next/server";
 
@@ -48,6 +53,35 @@ export async function PUT(request: Request, context: RouteContext) {
     const message = error instanceof Error ? error.message : "Failed to update blog post.";
     const status = message === "Blog post not found." ? 404 : 400;
     return NextResponse.json({ error: message }, { status });
+  }
+}
+
+export async function PATCH(request: Request, context: RouteContext) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const { id } = await context.params;
+
+  try {
+    const body = await request.json();
+    if (typeof body?.published !== "boolean") {
+      return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
+    }
+
+    const post = await patchBlogPublished(id, body.published);
+    if (!post) {
+      return NextResponse.json(
+        { error: "Blog post not found." },
+        { status: 404 },
+      );
+    }
+
+    return NextResponse.json({ post });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to update blog post.";
+    return NextResponse.json({ error: message }, { status: 400 });
   }
 }
 

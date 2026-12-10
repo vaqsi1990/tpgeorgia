@@ -1,5 +1,10 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { deletePlace, getPlaceById, updatePlace } from "@/lib/places-db";
+import {
+  deletePlace,
+  getPlaceById,
+  patchPlacePublished,
+  updatePlace,
+} from "@/lib/places-db";
 import { isValidPlaceInput } from "@/lib/place-validators";
 import { NextResponse } from "next/server";
 
@@ -45,6 +50,38 @@ export async function PUT(request: Request, context: RouteContext) {
     const message = error instanceof Error ? error.message : "ადგილის შენახვა ვერ მოხერხდა.";
     const status = message === "ადგილი ვერ მოიძებნა." ? 404 : 400;
     return NextResponse.json({ error: message }, { status });
+  }
+}
+
+export async function PATCH(request: Request, context: RouteContext) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
+  const { id } = await context.params;
+
+  try {
+    const body = await request.json();
+    if (typeof body?.published !== "boolean") {
+      return NextResponse.json(
+        { error: "არასწორი მონაცემები." },
+        { status: 400 },
+      );
+    }
+
+    const place = await patchPlacePublished(id, body.published);
+    if (!place) {
+      return NextResponse.json(
+        { error: "ადგილი ვერ მოიძებნა." },
+        { status: 404 },
+      );
+    }
+
+    return NextResponse.json({ place });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "ადგილის განახლება ვერ მოხერხდა.";
+    return NextResponse.json({ error: message }, { status: 400 });
   }
 }
 
