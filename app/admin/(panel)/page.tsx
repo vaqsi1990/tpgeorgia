@@ -26,11 +26,19 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-afacad text-3xl font-semibold">ადმინის პანელი</h1>
-        <p className="mt-1 text-[16px] text-black/75 md:text-[18px]">
-          შექმენი და მართეთ ადგილები, ტურები, ექსკურსიები, ბლოგი, ჯავშნები და რევიუები.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="font-afacad text-3xl font-semibold">ადმინის პანელი</h1>
+          <p className="mt-1 text-[16px] text-black/75 md:text-[18px]">
+            შექმენი და მართეთ ადგილები, ტურები, ექსკურსიები, ბლოგი, ჯავშნები და რევიუები.
+          </p>
+        </div>
+        <Link
+          href="/admin/analytics"
+          className="inline-flex shrink-0 items-center justify-center rounded-xl border border-black/15 bg-white px-4 py-2.5 text-[15px] font-medium text-black transition-colors hover:bg-black/5 md:text-[16px]"
+        >
+          ანალიტიკა →
+        </Link>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

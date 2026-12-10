@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 const nav = [
   { href: "/admin", label: "ადმინის პანელი" },
+  { href: "/admin/analytics", label: "ანალიტიკა" },
   { href: "/admin/bookings", label: "ჯავშნები" },
   { href: "/admin/reviews", label: "რევიუები" },
   { href: "/admin/tours", label: "ტურები" },
