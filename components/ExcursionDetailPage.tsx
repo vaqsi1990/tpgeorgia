@@ -2,25 +2,32 @@ import CatalogDetailPage from "@/components/CatalogDetailPage";
 import ExcursionDetailPanel from "@/components/ExcursionDetailPanel";
 import ParallaxSection from "@/components/ParallaxSection";
 import ReviewsSection from "@/components/ReviewsSection";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import type { AppLocale } from "@/i18n/routing";
 import type { StoredExcursionRecord } from "@/lib/admin-types";
 import { listPublishedReviewsForItem } from "@/lib/review-db";
+import type { ReviewRecord } from "@/lib/review-types";
 import { getTranslations } from "next-intl/server";
 
 type ExcursionDetailPageProps = {
   excursion: StoredExcursionRecord;
   locale: AppLocale;
+  reviews?: ReviewRecord[];
 };
 
 export default async function ExcursionDetailPage({
   excursion,
   locale,
+  reviews: initialReviews,
 }: ExcursionDetailPageProps) {
-  const [t, tBooking] = await Promise.all([
+  const [t, tBooking, tBreadcrumbs, reviews] = await Promise.all([
     getTranslations("Excursions"),
     getTranslations("Booking"),
+    getTranslations("Breadcrumbs"),
+    initialReviews
+      ? Promise.resolve(initialReviews)
+      : listPublishedReviewsForItem("excursion", excursion.id),
   ]);
-  const reviews = await listPublishedReviewsForItem("excursion", excursion.id);
 
   const content = excursion.content[locale] ?? excursion.content.ka;
   const meta = { id: excursion.id, ...excursion.meta };
@@ -47,6 +54,17 @@ export default async function ExcursionDetailPage({
       disableContentParallax
       className="bg-[#fafcfb] px-4 pb-20 pt-28 text-black sm:px-6 sm:pb-24 sm:pt-32 lg:px-10 lg:pb-28 lg:pt-36"
     >
+      <div className="mx-auto mb-4 w-full max-w-7xl">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { name: tBreadcrumbs("home"), path: "" },
+            { name: t("title"), path: "/excursions" },
+            { name: content.title, path: `/excursions/${excursion.id}` },
+          ]}
+        />
+      </div>
+
       <CatalogDetailPage
         backHref="/excursions"
         backLabel={t("backToCatalog")}

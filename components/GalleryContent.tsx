@@ -1,7 +1,6 @@
 "use client";
 
 import { GalleryLightbox } from "@/components/GalleryLightbox";
-import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -118,7 +117,7 @@ function GalleryTile({
         fill
         className="object-cover transition-transform duration-700 group-hover:scale-105"
         sizes={sizes}
-        priority={priority}
+        preload={priority}
       />
 
       <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15" />
@@ -136,7 +135,6 @@ function GalleryTile({
 
 export default function GalleryContent({ images }: GalleryContentProps) {
   const t = useTranslations("Gallery");
-  const tHeader = useTranslations("Header");
   const sections = buildGallerySections(images);
 
   return (

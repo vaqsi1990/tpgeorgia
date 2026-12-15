@@ -1,13 +1,25 @@
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import type { PublicPlace } from "@/lib/place-types";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 type PlacePageProps = {
   place: PublicPlace;
   detailsLabel: string;
+  locale: AppLocale;
 };
 
-export default function PlacePage({ place, detailsLabel }: PlacePageProps) {
+export default async function PlacePage({
+  place,
+  detailsLabel,
+  locale,
+}: PlacePageProps) {
+  const [tDest, tBreadcrumbs] = await Promise.all([
+    getTranslations("Destinations"),
+    getTranslations("Breadcrumbs"),
+  ]);
   const attractions = place.attractions.filter((attraction) => !attraction.parentId);
 
   return (
@@ -19,7 +31,7 @@ export default function PlacePage({ place, detailsLabel }: PlacePageProps) {
           fill
           sizes="100vw"
           className="object-cover object-center"
-          priority
+          preload
         />
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-black/20"
@@ -37,7 +49,16 @@ export default function PlacePage({ place, detailsLabel }: PlacePageProps) {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-12 lg:px-10 lg:pb-28">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-20 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:px-10 lg:pb-28">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { name: tBreadcrumbs("home"), path: "" },
+            { name: tDest("title"), path: "/places" },
+            { name: place.name, path: `/places/${place.id}` },
+          ]}
+          className="mb-6"
+        />
         <div className="space-y-6 text-[15px] leading-relaxed text-black/90 md:text-[18px]">
           {place.paragraphs.map((paragraph, index) => (
             <p key={index} className="whitespace-pre-line">
@@ -75,6 +96,7 @@ export default function PlacePage({ place, detailsLabel }: PlacePageProps) {
                       </h3>
                       <Link
                         href={`/places/${place.id}/${attraction.slug}`}
+                        aria-label={`${attraction.name} — ${detailsLabel}`}
                         className="inline-flex w-full items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-4 py-2.5 text-center text-[15px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] sm:text-[16px] md:text-[18px]"
                       >
                         {detailsLabel}

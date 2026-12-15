@@ -1,10 +1,14 @@
 import ExperienceDetailPage from "@/components/ExperienceDetailPage";
+import JsonLd from "@/components/seo/JsonLd";
 import {
+  experienceFallbackImages,
+  filterToursByExperience,
   isTourExperience,
   tourExperienceIds,
 } from "@/data/tour-experiences";
 import type { AppLocale } from "@/i18n/routing";
-import { buildPageMetadata } from "@/lib/seo";
+import { listTours } from "@/lib/catalog-db";
+import { buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
@@ -31,16 +35,39 @@ export async function generateMetadata({ params }: Props) {
     pathname: `/experiences/${experience}`,
     title: t(`items.${experience}.title`),
     description: t(`items.${experience}.description`),
+    ogImage: experienceFallbackImages[experience],
   });
 }
 
 export default async function ExperienceCategoryRoute({ params }: Props) {
   const { locale, experience } = await params;
-  setRequestLocale(locale);
+  const appLocale = locale as AppLocale;
+  setRequestLocale(appLocale);
 
   if (!isTourExperience(experience)) {
     notFound();
   }
 
-  return <ExperienceDetailPage experience={experience} />;
+  const [t, tours] = await Promise.all([
+    getTranslations({ locale: appLocale, namespace: "Experiences" }),
+    listTours(),
+  ]);
+  const matchingTours = filterToursByExperience(tours, experience);
+
+  return (
+    <>
+      <JsonLd
+        data={collectionPageJsonLd(appLocale, {
+          pathname: `/experiences/${experience}`,
+          name: t(`items.${experience}.title`),
+          description: t(`items.${experience}.description`),
+          items: matchingTours.map((tour) => ({
+            name: (tour.content[appLocale] ?? tour.content.ka).title,
+            path: `/tours/${tour.id}`,
+          })),
+        })}
+      />
+      <ExperienceDetailPage experience={experience} />
+    </>
+  );
 }

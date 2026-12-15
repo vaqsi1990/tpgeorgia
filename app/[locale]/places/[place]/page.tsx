@@ -1,8 +1,9 @@
 import PlacePage from "@/components/PlacePage";
+import JsonLd from "@/components/seo/JsonLd";
 import { placeIds } from "@/data/places";
 import type { AppLocale } from "@/i18n/routing";
 import { getPublishedPlace } from "@/lib/places-db";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, placeJsonLd } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
@@ -26,17 +27,24 @@ export async function generateMetadata({ params }: Props) {
     pathname: `/places/${place.id}`,
     title: place.name,
     description: place.lead || place.paragraphs[0] || place.name,
+    ogImage: place.image,
   });
 }
 
 export default async function PlaceRoutePage({ params }: Props) {
   const { locale, place: placeId } = await params;
-  setRequestLocale(locale);
+  const appLocale = locale as AppLocale;
+  setRequestLocale(appLocale);
 
-  const place = await getPublishedPlace(placeId, locale as AppLocale);
+  const place = await getPublishedPlace(placeId, appLocale);
   if (!place) notFound();
 
   const t = await getTranslations("Destinations");
 
-  return <PlacePage place={place} detailsLabel={t("details")} />;
+  return (
+    <>
+      <JsonLd data={placeJsonLd(appLocale, place)} />
+      <PlacePage place={place} detailsLabel={t("details")} locale={appLocale} />
+    </>
+  );
 }

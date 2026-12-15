@@ -1,6 +1,7 @@
 import BlogHomeList from "@/components/BlogHomeList";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import { Link } from "@/i18n/navigation";
 import type { PublicBlogPost } from "@/lib/blog-types";
 import { getTranslations } from "next-intl/server";
 
@@ -28,6 +29,14 @@ export default async function Blog({ posts }: BlogProps) {
           className="mb-4 sm:mb-6"
         />
         <BlogHomeList posts={posts} readMoreLabel={t("readMore")} />
+        <div className="mt-6 flex justify-center">
+          <Link
+            href="/blog"
+            className="rounded-xl border border-black/20 bg-white px-7 py-2.5 text-[15px] font-medium text-black shadow-[0_4px_24px_rgba(15,79,79,0.06)] transition-colors hover:bg-brand/5 md:text-[18px]"
+          >
+            {t("allArticles")}
+          </Link>
+        </div>
       </div>
     </ParallaxSection>
   );

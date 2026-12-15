@@ -18,6 +18,7 @@ type TourImageCardProps = {
   reviewStats?: ItemReviewStats;
   showTopBadge?: boolean;
   experienceHighlight?: string;
+  headingLevel?: "h2" | "h3";
 };
 
 export default function TourImageCard({
@@ -30,8 +31,11 @@ export default function TourImageCard({
   reviewStats,
   showTopBadge = tour.popular,
   experienceHighlight,
+  headingLevel = "h3",
 }: TourImageCardProps) {
   const t = useTranslations("Tours");
+  const Heading = headingLevel;
+  const SubHeading = headingLevel === "h2" ? "h3" : "h4";
 
   const priceLabel =
     tour.priceFrom > 0
@@ -72,7 +76,11 @@ export default function TourImageCard({
         </span>
       ) : null}
 
-      <Link href={href} className="relative block aspect-square shrink-0 overflow-hidden">
+      <Link
+        href={href}
+        aria-label={`${content.title} — ${t("showMore")}`}
+        className="relative block aspect-square shrink-0 overflow-hidden"
+      >
         <CatalogCardHeroImage images={images} alt={content.title} index={index} />
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15"
@@ -82,9 +90,9 @@ export default function TourImageCard({
           <span className="mb-2 w-fit rounded-full bg-white/20 px-3 py-1 text-[14px] font-medium text-white backdrop-blur-sm md:text-[15px]">
             {durationLabel}
           </span>
-          <h3 className="line-clamp-3 font-afacad text-xl font-semibold leading-snug text-white sm:text-2xl">
+          <Heading className="line-clamp-3 font-afacad text-xl font-semibold leading-snug text-white sm:text-2xl">
             {content.title}
-          </h3>
+          </Heading>
           <p className="mt-1 line-clamp-1 text-[14px] font-medium text-white/85 md:text-[15px]">
             {content.routeLabel}
           </p>
@@ -137,9 +145,9 @@ export default function TourImageCard({
 
         {outline.length > 0 ? (
           <div className="mb-4">
-            <h4 className="mb-2 text-[16px] md:text-[18px] font-semibold text-black">
+            <SubHeading className="mb-2 text-[16px] md:text-[18px] font-semibold text-black">
               {t("outlineTitle")}
-            </h4>
+            </SubHeading>
             <ul className="space-y-1.5">
               {outline.map((item, i) => (
                 <li
@@ -159,6 +167,7 @@ export default function TourImageCard({
 
         <Link
           href={href}
+          aria-label={`${content.title} — ${t("showMore")}`}
           className={`w-full rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-center text-[16px] font-medium text-white transition-colors  md:text-[18px] ${
             stretchCard ? "mt-auto" : ""
           }`}

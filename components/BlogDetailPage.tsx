@@ -1,5 +1,6 @@
-import { Link } from "@/i18n/navigation";
 import ParallaxSection from "@/components/ParallaxSection";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { PublicBlogPost } from "@/lib/blog-types";
 import { getTranslations } from "next-intl/server";
@@ -23,7 +24,10 @@ function formatDate(iso: string, locale: AppLocale): string {
 }
 
 export default async function BlogDetailPage({ post, locale }: BlogDetailPageProps) {
-  const t = await getTranslations("Blog");
+  const [t, tBreadcrumbs] = await Promise.all([
+    getTranslations("Blog"),
+    getTranslations("Breadcrumbs"),
+  ]);
 
   return (
     <ParallaxSection
@@ -33,11 +37,20 @@ export default async function BlogDetailPage({ post, locale }: BlogDetailPagePro
       className="bg-white px-4 pb-20 pt-28 text-black sm:px-6 sm:pb-24 sm:pt-32 lg:px-10 lg:pb-28 lg:pt-36"
     >
       <article className="mx-auto w-full max-w-3xl">
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            { name: tBreadcrumbs("home"), path: "" },
+            { name: t("title"), path: "/blog" },
+            { name: post.title, path: `/blog/${post.id}` },
+          ]}
+          className="mb-4"
+        />
         <Link
-          href="/#blog"
+          href="/blog"
           className="inline-flex text-[15px] font-medium text-black/60 transition-colors hover:text-black md:text-[16px]"
         >
-          ← {t("backToHome")}
+          ← {t("backToBlog")}
         </Link>
 
         <header className="mt-6">
@@ -62,7 +75,7 @@ export default async function BlogDetailPage({ post, locale }: BlogDetailPagePro
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 768px"
-              priority
+              preload
             />
           </div>
         ) : null}

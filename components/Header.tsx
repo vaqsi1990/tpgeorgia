@@ -454,7 +454,7 @@ export default function Header() {
               width={220}
               height={76}
               className="h-10 w-auto object-contain sm:h-12 lg:h-14"
-              priority
+              preload
             />
           </Link>
           <nav

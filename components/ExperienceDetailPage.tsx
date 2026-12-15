@@ -2,6 +2,7 @@ import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
 import ToursList from "@/components/ToursList";
 import ToursPageContent from "@/components/ToursPageContent";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import {
   buildExperienceHighlightMap,
   filterToursByExperience,
@@ -22,18 +23,20 @@ type ExperienceDetailPageProps = {
 export default async function ExperienceDetailPage({
   experience,
 }: ExperienceDetailPageProps) {
-  const [t, locale, tours, reviewStats] = await Promise.all([
+  const [t, tBreadcrumbs, locale, tours, reviewStats] = await Promise.all([
     getTranslations("Experiences"),
+    getTranslations("Breadcrumbs"),
     getLocale(),
     listTours(),
     getPublishedReviewStatsRecord(),
   ]);
+  const appLocale = locale as AppLocale;
 
   const matchingTours = filterToursByExperience(tours, experience);
   const experienceHighlights = buildExperienceHighlightMap(
     matchingTours,
     experience,
-    locale as AppLocale,
+    appLocale,
   );
 
   return (
@@ -53,6 +56,18 @@ export default async function ExperienceDetailPage({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl">
+        <Breadcrumbs
+          locale={appLocale}
+          items={[
+            { name: tBreadcrumbs("home"), path: "" },
+            { name: t("title"), path: "/experiences" },
+            {
+              name: t(`items.${experience}.title`),
+              path: `/experiences/${experience}`,
+            },
+          ]}
+          className="mb-3 flex justify-center sm:justify-start"
+        />
         <div className="mb-4 flex justify-center sm:justify-start">
           <Link
             href="/experiences"
@@ -105,12 +120,14 @@ export default async function ExperienceDetailPage({
             reviewStats={reviewStats}
             cityFilterMode="state"
             experienceHighlights={experienceHighlights}
+            headingLevel="h2"
           />
         ) : matchingTours.length === 1 ? (
           <ToursList
             initialTours={matchingTours}
             reviewStats={reviewStats}
             experienceHighlights={experienceHighlights}
+            headingLevel="h2"
           />
         ) : (
           <div className="rounded-2xl border border-black/10 bg-white px-6 py-12 text-center shadow-[0_4px_24px_rgba(15,79,79,0.06)]">

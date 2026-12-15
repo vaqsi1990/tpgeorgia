@@ -14,11 +14,13 @@ import { FaFacebook, FaTiktok, FaTripadvisor } from "react-icons/fa";
 type ExcursionsPageContentProps = {
   initialExcursions: StoredExcursionRecord[];
   reviewStats?: ReviewStatsRecord;
+  headingLevel?: "h2" | "h3";
 };
 
 export default function ExcursionsPageContent({
   initialExcursions,
   reviewStats,
+  headingLevel = "h2",
 }: ExcursionsPageContentProps) {
   const t = useTranslations("Excursions");
   const [filters, setFilters] = useState<ExcursionFilters>(
@@ -73,6 +75,7 @@ export default function ExcursionsPageContent({
           initialExcursions={initialExcursions}
           filters={filters}
           reviewStats={reviewStats}
+          headingLevel={headingLevel}
         />
       </FadeUp>
     </div>

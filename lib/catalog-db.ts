@@ -212,6 +212,7 @@ export async function listTours(): Promise<StoredTourRecord[]> {
     images: tour.images,
     content: buildTourContentMap(tour.translations),
     createdAt: tour.createdAt.toISOString(),
+    updatedAt: tour.updatedAt.toISOString(),
   }));
 }
 
@@ -236,6 +237,7 @@ export async function getTourById(id: string): Promise<StoredTourRecord | null> 
     images: tour.images,
     content: buildTourContentMap(tour.translations),
     createdAt: tour.createdAt.toISOString(),
+    updatedAt: tour.updatedAt.toISOString(),
   };
 }
 
@@ -276,6 +278,7 @@ export async function createTour(input: StoredTourInput): Promise<StoredTourReco
     images: tour.images,
     content: buildTourContentMap(tour.translations),
     createdAt: tour.createdAt.toISOString(),
+    updatedAt: tour.updatedAt.toISOString(),
   };
 }
 
@@ -332,6 +335,7 @@ export async function updateTour(
     images: tour.images,
     content: buildTourContentMap(tour.translations),
     createdAt: tour.createdAt.toISOString(),
+    updatedAt: tour.updatedAt.toISOString(),
   };
 }
 
@@ -379,6 +383,7 @@ export async function patchTourFlags(
       images: tour.images,
       content: buildTourContentMap(tour.translations),
       createdAt: tour.createdAt.toISOString(),
+      updatedAt: tour.updatedAt.toISOString(),
     };
   } catch {
     return null;
@@ -403,6 +408,7 @@ export async function listExcursions(): Promise<StoredExcursionRecord[]> {
     images: parseImages(excursion.images),
     content: buildExcursionContentMap(excursion.translations),
     createdAt: excursion.createdAt.toISOString(),
+    updatedAt: excursion.updatedAt.toISOString(),
   }));
 }
 
@@ -427,6 +433,7 @@ export async function getExcursionById(
     images: parseImages(excursion.images),
     content: buildExcursionContentMap(excursion.translations),
     createdAt: excursion.createdAt.toISOString(),
+    updatedAt: excursion.updatedAt.toISOString(),
   };
 }
 
@@ -465,6 +472,7 @@ export async function createExcursion(
     images: parseImages(excursion.images),
     content: buildExcursionContentMap(excursion.translations),
     createdAt: excursion.createdAt.toISOString(),
+    updatedAt: excursion.updatedAt.toISOString(),
   };
 }
 
@@ -517,6 +525,7 @@ export async function updateExcursion(
     images: parseImages(excursion.images),
     content: buildExcursionContentMap(excursion.translations),
     createdAt: excursion.createdAt.toISOString(),
+    updatedAt: excursion.updatedAt.toISOString(),
   };
 }
 
@@ -555,6 +564,7 @@ export async function patchExcursionFlags(
       images: parseImages(excursion.images),
       content: buildExcursionContentMap(excursion.translations),
       createdAt: excursion.createdAt.toISOString(),
+      updatedAt: excursion.updatedAt.toISOString(),
     };
   } catch {
     return null;

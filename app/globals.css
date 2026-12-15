@@ -10,10 +10,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand: #0f4f4f;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-figtree: "Figtree", sans-serif;
-  --font-afacad: "Afacad", sans-serif;
+  --font-sans: var(--font-figtree-google), var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-figtree: var(--font-figtree-google), sans-serif;
+  --font-afacad: var(--font-afacad-google), sans-serif;
 }
 
 body {

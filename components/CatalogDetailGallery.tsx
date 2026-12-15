@@ -1,7 +1,9 @@
 "use client";
 
 import { GalleryLightbox } from "@/components/GalleryLightbox";
+import { isNextOptimizableImage } from "@/lib/catalog-images";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 type CatalogDetailGalleryProps = {
   images: string[];
@@ -22,6 +24,7 @@ type GridImageCellProps = {
   className?: string;
   overlay?: React.ReactNode;
   priority?: boolean;
+  sizes: string;
 };
 
 function GridImageCell({
@@ -32,26 +35,44 @@ function GridImageCell({
   className = "",
   overlay,
   priority = false,
+  sizes,
 }: GridImageCellProps) {
+  const canOptimize = isNextOptimizableImage(src);
+
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(index)}
-      aria-label={alt}
-      className={`group relative min-h-[120px] overflow-hidden bg-[#f3f4f4] ${className}`}
-    >
-      <img
-        src={src}
-        alt={alt}
-        loading={priority ? "eager" : "lazy"}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-      />
-      <span
-        className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10"
-        aria-hidden
-      />
+    <div className={`group relative min-h-[120px] overflow-hidden bg-[#f3f4f4] ${className}`}>
+      <button
+        type="button"
+        onClick={() => onOpen(index)}
+        aria-label={alt}
+        className="absolute inset-0 h-full w-full cursor-pointer"
+      >
+        {canOptimize ? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            preload={priority}
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            fetchPriority={priority ? "high" : undefined}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
+        <span
+          className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10"
+          aria-hidden
+        />
+      </button>
       {overlay}
-    </button>
+    </div>
   );
 }
 
@@ -168,6 +189,7 @@ export default function CatalogDetailGallery({
                 index={0}
                 onOpen={open}
                 priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
                 className="aspect-[4/3] min-h-[240px] w-full sm:aspect-[16/9] sm:min-h-[320px] md:min-h-[400px]"
                 overlay={
                   <TitleOverlay
@@ -185,7 +207,7 @@ export default function CatalogDetailGallery({
         }
 
         const photoCountOverlay = (
-          <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-black shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:bottom-4 sm:right-4 sm:px-4 sm:py-2 sm:text-[14px]">
+          <span className="pointer-events-none absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-black shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:bottom-4 sm:right-4 sm:px-4 sm:py-2 sm:text-[14px]">
             {photoCountLabel}
             <span aria-hidden>›</span>
           </span>
@@ -200,6 +222,7 @@ export default function CatalogDetailGallery({
                 index={0}
                 onOpen={open}
                 priority
+                sizes="(max-width: 768px) 100vw, 640px"
                 className="aspect-[4/3] w-full md:aspect-auto md:min-h-0 md:w-1/2 md:flex-1"
                 overlay={
                   <TitleOverlay
@@ -225,6 +248,7 @@ export default function CatalogDetailGallery({
                         alt={image.alt}
                         index={thumbIndex + 1}
                         onOpen={open}
+                        sizes="(max-width: 768px) 50vw, 320px"
                         className="aspect-[4/3] md:aspect-auto md:min-h-0"
                         overlay={isLastVisible ? photoCountOverlay : undefined}
                       />

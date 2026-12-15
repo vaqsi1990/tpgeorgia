@@ -3,7 +3,9 @@
 import CollapsibleDetailSection from "@/components/CollapsibleDetailSection";
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import type { TourContent } from "@/data/tour-content";
+import { isNextOptimizableImage } from "@/lib/catalog-images";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 type TourDetailPanelProps = {
   content: TourContent;
@@ -44,12 +46,24 @@ function DayImages({
               className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#f3f4f4]"
               aria-label={`${altPrefix} ${index + 1}`}
             >
-              <img
-                src={src}
-                alt={`${altPrefix} ${index + 1}`}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
+              {isNextOptimizableImage(src) ? (
+                <Image
+                  src={src}
+                  alt={`${altPrefix} ${index + 1}`}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 240px"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <img
+                  src={src}
+                  alt={`${altPrefix} ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              )}
             </button>
           ))}
         </div>
@@ -104,9 +118,9 @@ export default function TourDetailPanel({ content, tourId }: TourDetailPanelProp
             {content.sections.map((section, sectionIndex) => (
               <div key={`${tourId}-section-${sectionIndex}`}>
                 {content.sections.length > 1 && section.title ? (
-                  <h4 className="font-afacad mb-3 text-[17px] font-semibold text-[#0f4f4f] sm:text-lg">
+                  <h3 className="font-afacad mb-3 text-[17px] font-semibold text-[#0f4f4f] sm:text-lg">
                     {section.title}
-                  </h4>
+                  </h3>
                 ) : null}
                 <div className="space-y-3">
                   {section.days.map((day, dayIndex) => (

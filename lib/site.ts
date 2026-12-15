@@ -1,12 +1,12 @@
 import { routing, type AppLocale } from "@/i18n/routing";
 
-export const siteName = "Tour Provider Georga";
+export const siteName = "Tour Provider Georgia";
 
 export const productionSiteUrl = "https://tourprovidergeo.com";
 
 export const business = {
   name: siteName,
-  legalName: "Tour Provider Georga",
+  legalName: "Tour Provider Georgia",
   phone: "+995555338807",
   phoneDisplay: "+995 555 33 88 07",
   whatsapp: "https://wa.me/995555338807",
@@ -27,11 +27,19 @@ export const business = {
   },
 } as const;
 
+export const businessSameAs = [
+  "https://www.facebook.com/profile.php?id=61591168508430",
+  "https://www.instagram.com/tourprovidergeorgia1/",
+  "https://www.tiktok.com/@tourprovidergeorgia",
+  "https://www.tripadvisor.com/Attraction_Review-g297576-d34837072-Reviews-Tour_Provider_Georgia-Batumi_Adjara_Region.html",
+] as const;
+
 export const publicPaths = [
   "",
   "/about",
   "/winter",
   "/gallery",
+  "/blog",
   "/tours",
   "/tours/batumi",
   "/tours/tbilisi",
@@ -57,27 +65,38 @@ export type PublicPath = (typeof publicPaths)[number];
 
 export type PagePath = PublicPath | `/${string}`;
 
+function normalizeSubpath(pathname: string): string {
+  const withLeading = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return withLeading.length > 1 ? withLeading.replace(/\/+$/, "") : withLeading;
+}
+
 export function localizedUrlForPath(locale: AppLocale, pathname: PagePath): string {
   if ((publicPaths as readonly string[]).includes(pathname)) {
     return localizedUrl(locale, pathname as PublicPath);
   }
 
-  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  return absoluteUrl(`/${locale}${normalized}`);
+  const normalized = normalizeSubpath(pathname);
+  return absoluteUrl(`/${locale}${normalized === "/" ? "" : normalized}`);
 }
 
-export function hreflangMapForPath(pathname: PagePath): Record<string, string> {
-  if ((publicPaths as readonly string[]).includes(pathname)) {
-    return hreflangMap(pathname as PublicPath);
-  }
-
+export function hreflangMapForPath(
+  pathname: PagePath,
+  locales: readonly AppLocale[] = routing.locales,
+): Record<string, string> {
   const languages: Record<string, string> = {};
 
-  for (const locale of routing.locales) {
+  for (const locale of locales) {
     languages[locale] = localizedUrlForPath(locale, pathname);
   }
 
-  languages["x-default"] = localizedUrlForPath(routing.defaultLocale, pathname);
+  const xDefaultLocale = locales.includes(routing.defaultLocale)
+    ? routing.defaultLocale
+    : locales.includes("en")
+      ? "en"
+      : locales[0];
+  if (xDefaultLocale) {
+    languages["x-default"] = localizedUrlForPath(xDefaultLocale, pathname);
+  }
   return languages;
 }
 
@@ -87,6 +106,10 @@ export function getSiteUrl(): string {
 
   if (process.env.VERCEL_ENV === "production") {
     return productionSiteUrl;
+  }
+
+  if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
   }
 
   const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.replace(
@@ -101,6 +124,10 @@ export function getSiteUrl(): string {
 
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    return productionSiteUrl;
   }
 
   return "http://localhost:3000";

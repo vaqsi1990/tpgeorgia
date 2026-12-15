@@ -121,35 +121,37 @@ export default function ToursFilter({
           isExpanded ? "mb-5 border-b border-black/10 pb-4" : "lg:mb-5 lg:border-b lg:border-black/10 lg:pb-4"
         }`}
       >
-        <button
-          type="button"
-          onClick={() => setIsExpanded((open) => !open)}
-          className="flex min-w-0 flex-1 items-center gap-2 text-left lg:pointer-events-none"
-          aria-expanded={isExpanded}
-          aria-controls="tours-filter-panel"
-          aria-label={isExpanded ? t("filterCollapse") : t("filterExpand")}
-        >
-          <h2 className="font-afacad text-lg font-semibold text-black md:text-xl">
-            {t("filterLabel")}
-          </h2>
-          {hasActiveFilters(filters, baselineFilters) && !isExpanded ? (
-            <span className="size-2 shrink-0 rounded-full bg-[#DC2626]" aria-hidden />
-          ) : null}
-          <svg
-            viewBox="0 0 20 20"
-            className={`ml-auto size-5 shrink-0 text-black/60 transition-transform lg:hidden ${
-              isExpanded ? "rotate-180" : ""
-            }`}
-            fill="currentColor"
-            aria-hidden
+        <h2 className="m-0 flex w-full min-w-0">
+          <button
+            type="button"
+            onClick={() => setIsExpanded((open) => !open)}
+            className="flex min-w-0 flex-1 items-center gap-2 text-left lg:pointer-events-none"
+            aria-expanded={isExpanded}
+            aria-controls="tours-filter-panel"
+            aria-label={isExpanded ? t("filterCollapse") : t("filterExpand")}
           >
-            <path
-              fillRule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </button>
+            <span className="font-afacad text-lg font-semibold text-black md:text-xl">
+              {t("filterLabel")}
+            </span>
+            {hasActiveFilters(filters, baselineFilters) && !isExpanded ? (
+              <span className="size-2 shrink-0 rounded-full bg-[#DC2626]" aria-hidden />
+            ) : null}
+            <svg
+              viewBox="0 0 20 20"
+              className={`ml-auto size-5 shrink-0 text-black/60 transition-transform lg:hidden ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+              fill="currentColor"
+              aria-hidden
+            >
+              <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0l-4.24-4.5a.75.75 0 01.02-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </button>
+        </h2>
         {hasActiveFilters(filters, baselineFilters) ? (
           <button
             type="button"

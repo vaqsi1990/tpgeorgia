@@ -28,6 +28,7 @@ export default function BlogHomeList({
             </h3>
             <Link
               href={`/blog/${post.id}`}
+              aria-label={`${post.title} — ${readMoreLabel}`}
               className="mt-auto w-full rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-center text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] md:text-[18px]"
             >
               {readMoreLabel}

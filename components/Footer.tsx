@@ -11,9 +11,12 @@ const tourLinks = [
 ] as const;
 
 const siteLinks = [
+  { key: "places", href: "/places" },
   { key: "experiences", href: "/experiences" },
   { key: "schoolExcursions", href: "/excursions" },
+  { key: "winter", href: "/winter" },
   { key: "gallery", href: "/gallery" },
+  { key: "blog", href: "/blog" },
   { key: "about", href: "/about" },
   { key: "transfers", href: "/#transfers" },
   { key: "reviews", href: "/#reviews" },
@@ -121,6 +124,7 @@ export default async function Footer() {
               {t("contactTitle")}
             </h2>
             <ul className="space-y-2 text-[15px] text-black/80 sm:text-[16px]">
+              <li>{t("location")}</li>
               <li>
                 <a
                   href={`tel:${business.phone}`}

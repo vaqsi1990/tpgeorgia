@@ -4,17 +4,22 @@ import FadeUp from "@/components/FadeUp";
 import ParallaxImage from "@/components/ParallaxImage";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import type { AppLocale } from "@/i18n/routing";
 import { listExcursions } from "@/lib/catalog-db";
 import { getPublishedReviewStatsRecord } from "@/lib/review-db";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 export default async function ExcursionsPage() {
-  const [t, excursions, reviewStats] = await Promise.all([
+  const [t, tBreadcrumbs, locale, excursions, reviewStats] = await Promise.all([
     getTranslations("Excursions"),
+    getTranslations("Breadcrumbs"),
+    getLocale(),
     listExcursions(),
     getPublishedReviewStatsRecord(),
   ]);
+  const appLocale = locale as AppLocale;
 
   return (
     <ParallaxSection
@@ -24,6 +29,14 @@ export default async function ExcursionsPage() {
       className="bg-white px-4 pb-20 pt-28 text-black sm:px-6 sm:pb-24 sm:pt-32 lg:px-10 lg:pb-28 lg:pt-36"
     >
       <div className="mx-auto w-full max-w-7xl">
+        <Breadcrumbs
+          locale={appLocale}
+          items={[
+            { name: tBreadcrumbs("home"), path: "" },
+            { name: t("title"), path: "/excursions" },
+          ]}
+          className="mb-4 flex justify-center sm:justify-start"
+        />
         <FadeUp
           trigger="load"
           className="relative mb-8 flex justify-center sm:mb-10"
@@ -62,6 +75,7 @@ export default async function ExcursionsPage() {
         <ExcursionsPageContent
           initialExcursions={excursions}
           reviewStats={reviewStats}
+          headingLevel="h2"
         />
 
         <FadeUp

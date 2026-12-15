@@ -43,8 +43,10 @@ export default function ExcursionsVideoPlayer({
   ariaLabel,
   className,
 }: ExcursionsVideoPlayerProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const switchingRef = useRef(false);
+  const [inView, setInView] = useState(false);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -76,6 +78,31 @@ export default function ExcursionsVideoPlayer({
   }, [visible]);
 
   useEffect(() => {
+    if (inView) return;
+    const node = containerRef.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const raf = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [inView]);
+
+  useEffect(() => {
+    if (!inView) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -105,7 +132,7 @@ export default function ExcursionsVideoPlayer({
       video.removeEventListener("loadeddata", startPlayback);
       video.removeEventListener("error", handleError);
     };
-  }, [index, playCurrent]);
+  }, [inView, index, playCurrent]);
 
   useEffect(() => {
     const syncFullscreenLayout = () => {
@@ -132,14 +159,14 @@ export default function ExcursionsVideoPlayer({
   }, []);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-black">
+    <div ref={containerRef} className="relative h-full w-full overflow-hidden bg-black">
       <video
         ref={videoRef}
-        src={VIDEOS[index]}
+        src={inView ? VIDEOS[index] : undefined}
         muted
         playsInline
         controls
-        preload="metadata"
+        preload={inView ? "metadata" : "none"}
         aria-label={ariaLabel}
         className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-in-out ${
           visible ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"

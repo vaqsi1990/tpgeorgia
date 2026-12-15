@@ -14,6 +14,7 @@ export type StoredTourRecord = {
   content: LocaleContentMap<TourContent>;
   images: string[];
   createdAt: string;
+  updatedAt?: string;
 };
 
 export type StoredExcursionRecord = {
@@ -23,6 +24,7 @@ export type StoredExcursionRecord = {
   content: LocaleContentMap<ExcursionContent>;
   images: string[];
   createdAt: string;
+  updatedAt?: string;
 };
 
 export type StoredTourInput = {

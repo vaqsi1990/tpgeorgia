@@ -16,6 +16,7 @@ type ToursPageContentProps = {
   reviewStats?: ReviewStatsRecord;
   cityFilterMode?: "link" | "state";
   experienceHighlights?: Record<string, string>;
+  headingLevel?: "h2" | "h3";
 };
 
 export default function ToursPageContent({
@@ -24,6 +25,7 @@ export default function ToursPageContent({
   reviewStats,
   cityFilterMode = "link",
   experienceHighlights,
+  headingLevel = "h2",
 }: ToursPageContentProps) {
   const baselineFilters = useMemo<TourFilters>(
     () => ({
@@ -65,6 +67,7 @@ export default function ToursPageContent({
           filters={filters}
           reviewStats={reviewStats}
           experienceHighlights={experienceHighlights}
+          headingLevel={headingLevel}
         />
       </FadeUp>
     </div>

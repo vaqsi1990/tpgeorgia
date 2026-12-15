@@ -45,11 +45,11 @@ export default async function HomePage({ params }: Props) {
   ]);
 
   return (
-    <>
+    <main>
       <Hero />
       <WhyUs />
       <WinterSpecial />
-      <Destinations />    
+      <Destinations />
       <Tours tours={tours} reviewStats={reviewStats} />
       <Excursions excursions={excursions} reviewStats={reviewStats} />
       <Transfers />
@@ -57,7 +57,6 @@ export default async function HomePage({ params }: Props) {
       <GalleryPreview />
       <Blog posts={blogPosts} />
       <Contact tours={tours} excursions={excursions} />
-      
-    </>
+    </main>
   );
 }

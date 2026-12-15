@@ -1,10 +1,13 @@
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
 import ToursPageContent from "@/components/ToursPageContent";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import type { TourDestination } from "@/data/tour-destinations";
+import type { AppLocale } from "@/i18n/routing";
 import { listTours } from "@/lib/catalog-db";
 import { getPublishedReviewStatsRecord } from "@/lib/review-db";
-import { getTranslations } from "next-intl/server";
+import type { BreadcrumbItem } from "@/lib/seo";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 type ToursPageProps = {
@@ -12,17 +15,28 @@ type ToursPageProps = {
 };
 
 export default async function ToursPage({ destination }: ToursPageProps = {}) {
-  const [t, tours, reviewStats] = await Promise.all([
+  const [t, tBreadcrumbs, locale, tours, reviewStats] = await Promise.all([
     getTranslations("Tours"),
+    getTranslations("Breadcrumbs"),
+    getLocale(),
     listTours(),
     getPublishedReviewStatsRecord(),
   ]);
+  const appLocale = locale as AppLocale;
   const title = destination
     ? t(`destinations.${destination}.title`)
     : t("title");
   const description = destination
     ? t(`destinations.${destination}.description`)
     : t("description");
+
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { name: tBreadcrumbs("home"), path: "" },
+    { name: t("title"), path: "/tours" },
+    ...(destination
+      ? [{ name: title, path: `/tours/${destination}` as const }]
+      : []),
+  ];
 
   return (
     <ParallaxSection
@@ -41,6 +55,11 @@ export default async function ToursPage({ destination }: ToursPageProps = {}) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl">
+        <Breadcrumbs
+          locale={appLocale}
+          items={breadcrumbItems}
+          className="mb-4 flex justify-center sm:justify-start"
+        />
         <SectionHeader
           as="h1"
           trigger="load"
@@ -51,6 +70,7 @@ export default async function ToursPage({ destination }: ToursPageProps = {}) {
           initialDestination={destination}
           initialTours={tours}
           reviewStats={reviewStats}
+          headingLevel="h2"
         />
       </div>
     </ParallaxSection>

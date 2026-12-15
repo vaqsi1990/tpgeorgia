@@ -29,10 +29,12 @@ export default function SectionHeader({
     ease: [0.25, 0.1, 0.25, 1] as const,
   };
 
+  const skipInitialHide = as === "h1" && trigger === "load";
+
   return (
     <motion.div
       className={`mb-6 text-center sm:mb-8 ${className}`}
-      initial={hidden}
+      initial={skipInitialHide ? false : hidden}
       {...(trigger === "load"
         ? { animate: visible }
         : {

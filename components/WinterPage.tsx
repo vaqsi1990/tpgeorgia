@@ -1,15 +1,20 @@
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { winterDayImages, winterTour } from "@/data/winter-tour";
 import type { AppLocale } from "@/i18n/routing";
 import { business } from "@/lib/site";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 const buttonClass =
   "inline-flex items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-5 py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]";
 
 export default async function WinterPage() {
-  const locale = (await getLocale()) as AppLocale;
-  const copy = winterTour[locale] ?? winterTour.ka;
+  const [locale, tBreadcrumbs] = await Promise.all([
+    getLocale(),
+    getTranslations("Breadcrumbs"),
+  ]);
+  const appLocale = locale as AppLocale;
+  const copy = winterTour[appLocale] ?? winterTour.ka;
 
   return (
     <main className="bg-white pb-20 text-black sm:pb-24 lg:pb-28">
@@ -18,7 +23,7 @@ export default async function WinterPage() {
           src="/winter2.png"
           alt={copy.title}
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -27,6 +32,15 @@ export default async function WinterPage() {
           aria-hidden
         />
         <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-4xl px-4 pb-5 sm:px-6 sm:pb-10">
+          <Breadcrumbs
+            locale={appLocale}
+            variant="dark"
+            items={[
+              { name: tBreadcrumbs("home"), path: "" },
+              { name: copy.title, path: "/winter" },
+            ]}
+            className="mb-2"
+          />
           <p className="mb-2 text-[13px] font-semibold tracking-wide text-white/85 uppercase sm:text-sm">
             {copy.eyebrow}
           </p>

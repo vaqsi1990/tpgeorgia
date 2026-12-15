@@ -6,7 +6,7 @@ import {
   routing,
   type AppLocale,
 } from "@/i18n/routing";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import ReactCountryFlag from "react-country-flag";
@@ -20,16 +20,10 @@ const flagStyle = { width: "1.25rem", height: "1.25rem", borderRadius: "2px" };
 export function LocaleSwitcher({ variant = "default" }: LocaleSwitcherProps) {
   const t = useTranslations("LocaleSwitcher");
   const locale = useLocale() as AppLocale;
-  const router = useRouter();
   const pathname = usePathname();
   const listboxId = useId();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-
-  const selectLocale = (loc: AppLocale) => {
-    setOpen(false);
-    if (loc !== locale) router.replace(pathname, { locale: loc });
-  };
 
   useEffect(() => {
     if (!open || variant === "mobile") return;
@@ -60,12 +54,13 @@ export function LocaleSwitcher({ variant = "default" }: LocaleSwitcherProps) {
             const active = locale === loc;
 
             return (
-              <button
+              <Link
                 key={loc}
-                type="button"
+                href={pathname}
+                locale={loc}
                 aria-label={localeLabels[loc]}
-                aria-pressed={active}
-                onClick={() => selectLocale(loc)}
+                aria-current={active ? "true" : undefined}
+                onClick={() => setOpen(false)}
                 className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                   active
                     ? "border-brand/30 bg-brand/10 text-black"
@@ -81,7 +76,7 @@ export function LocaleSwitcher({ variant = "default" }: LocaleSwitcherProps) {
                 <span className="text-sm font-medium leading-none">
                   {localeLabels[loc]}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -145,10 +140,11 @@ export function LocaleSwitcher({ variant = "default" }: LocaleSwitcherProps) {
         >
           {routing.locales.map((loc) => (
             <li key={loc} role="option" aria-selected={locale === loc}>
-              <button
-                type="button"
+              <Link
+                href={pathname}
+                locale={loc}
                 aria-label={localeLabels[loc]}
-                onClick={() => selectLocale(loc)}
+                onClick={() => setOpen(false)}
                 className={`${optionClass} ${locale === loc ? activeOptionClass : ""}`}
               >
                 <ReactCountryFlag
@@ -158,7 +154,7 @@ export function LocaleSwitcher({ variant = "default" }: LocaleSwitcherProps) {
                   aria-hidden
                 />
                 <span className="text-sm font-medium">{localeLabels[loc]}</span>
-              </button>
+              </Link>
             </li>
           ))}
         </ul>

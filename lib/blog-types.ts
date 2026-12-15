@@ -34,6 +34,8 @@ export type PublicBlogPost = {
   excerpt: string;
   body: string;
   createdAt: string;
+  updatedAt: string;
+  availableLocales: BlogLocale[];
 };
 
 /** Chinese locale falls back to English blog content. */

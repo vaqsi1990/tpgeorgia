@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import ReviewForm from "@/components/ReviewForm";
 import type { AppLocale } from "@/i18n/routing";
 import { getBookingById } from "@/lib/booking-db";
@@ -10,6 +11,27 @@ type Props = {
   params: Promise<{ locale: string; bookingId: string }>;
   searchParams: Promise<{ token?: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Reviews" });
+
+  return {
+    title: t("pageTitle"),
+    robots: {
+      index: false,
+      follow: false,
+      googleBot: {
+        index: false,
+        follow: false,
+      },
+    },
+  };
+}
 
 export default async function ReviewPage({ params, searchParams }: Props) {
   const { locale, bookingId } = await params;

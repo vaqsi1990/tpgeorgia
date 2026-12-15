@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: Props) {
 
   return buildPageMetadata({
     locale: locale as AppLocale,
-    pathname: `/tours/${destination}/book` as "/tours",
+    pathname: `/tours/${destination}/book`,
     title: `${t("bookButton")} ${content.title}`,
     description: content.subtitle ?? content.routeLabel,
+    noIndex: true,
+    follow: true,
   });
 }
 

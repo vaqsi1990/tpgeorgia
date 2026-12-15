@@ -1,6 +1,8 @@
 import ToursPage from "@/components/ToursPage";
-import { buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import type { AppLocale } from "@/i18n/routing";
+import { listTours } from "@/lib/catalog-db";
+import { buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
@@ -16,14 +18,35 @@ export async function generateMetadata({ params }: Props) {
   return buildPageMetadata({
     locale: locale as AppLocale,
     pathname: "/tours",
-    title: t("title"),
-    description: t("description"),
+    title: t("metadata.title"),
+    description: t("metadata.description"),
   });
 }
 
 export default async function Tours({ params }: Props) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  const appLocale = locale as AppLocale;
+  setRequestLocale(appLocale);
 
-  return <ToursPage />;
+  const [t, tours] = await Promise.all([
+    getTranslations({ locale: appLocale, namespace: "Tours" }),
+    listTours(),
+  ]);
+
+  return (
+    <>
+      <JsonLd
+        data={collectionPageJsonLd(appLocale, {
+          pathname: "/tours",
+          name: t("title"),
+          description: t("metadata.description"),
+          items: tours.map((tour) => ({
+            name: (tour.content[appLocale] ?? tour.content.ka).title,
+            path: `/tours/${tour.id}`,
+          })),
+        })}
+      />
+      <ToursPage />
+    </>
+  );
 }

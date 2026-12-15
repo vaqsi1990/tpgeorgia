@@ -1,7 +1,8 @@
 import WinterPage from "@/components/WinterPage";
+import JsonLd from "@/components/seo/JsonLd";
 import { winterTour } from "@/data/winter-tour";
-import { buildPageMetadata } from "@/lib/seo";
 import type { AppLocale } from "@/i18n/routing";
+import { buildPageMetadata, winterTourJsonLd } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 
 type Props = {
@@ -16,14 +17,22 @@ export async function generateMetadata({ params }: Props) {
     locale: locale as AppLocale,
     pathname: "/winter",
     title: copy.title,
-    description: copy.intro[0],
+    description: copy.intro.join(" "),
     ogImage: "/winter2.png",
   });
 }
 
 export default async function Winter({ params }: Props) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  const appLocale = locale as AppLocale;
+  setRequestLocale(appLocale);
 
-  return <WinterPage />;
+  const copy = winterTour[appLocale] ?? winterTour.ka;
+
+  return (
+    <>
+      <JsonLd data={winterTourJsonLd(appLocale, copy)} />
+      <WinterPage />
+    </>
+  );
 }

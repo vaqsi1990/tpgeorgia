@@ -1,6 +1,7 @@
 import GalleryPage from "@/components/GalleryPage";
-import { buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import type { AppLocale } from "@/i18n/routing";
+import { buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = {
@@ -21,7 +22,22 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Gallery({ params }: Props) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  const appLocale = locale as AppLocale;
+  setRequestLocale(appLocale);
 
-  return <GalleryPage />;
+  const t = await getTranslations({ locale: appLocale, namespace: "Gallery" });
+
+  return (
+    <>
+      <JsonLd
+        data={collectionPageJsonLd(appLocale, {
+          pathname: "/gallery",
+          name: t("hero.title"),
+          description: t("metadata.description"),
+          schemaType: "ImageGallery",
+        })}
+      />
+      <GalleryPage locale={appLocale} />
+    </>
+  );
 }

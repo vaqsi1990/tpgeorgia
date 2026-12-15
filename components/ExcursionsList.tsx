@@ -29,6 +29,7 @@ type ExcursionsListProps = {
   staggerCards?: boolean;
   filters?: ExcursionFilters;
   reviewStats?: ReviewStatsRecord;
+  headingLevel?: "h2" | "h3";
 };
 
 export default function ExcursionsList({
@@ -38,6 +39,7 @@ export default function ExcursionsList({
   staggerCards = false,
   filters = defaultExcursionFilters,
   reviewStats,
+  headingLevel = "h3",
 }: ExcursionsListProps = {}) {
   const t = useTranslations("Excursions");
   const locale = useLocale();
@@ -89,6 +91,7 @@ export default function ExcursionsList({
         href={`/excursions/${item.excursion.id}`}
         reviewStats={stats}
         showTopBadge={showTopBadge}
+        headingLevel={headingLevel}
       />
     );
   });
@@ -129,6 +132,7 @@ export default function ExcursionsList({
                   href={`/excursions/${item.excursion.id}`}
                   reviewStats={stats}
                   showTopBadge={showTopBadge}
+                  headingLevel={headingLevel}
                 />
               </motion.div>
             );

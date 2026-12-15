@@ -30,6 +30,7 @@ type ToursListProps = {
   staggerCards?: boolean;
   reviewStats?: ReviewStatsRecord;
   experienceHighlights?: Record<string, string>;
+  headingLevel?: "h2" | "h3";
 };
 
 export default function ToursList({
@@ -40,6 +41,7 @@ export default function ToursList({
   staggerCards = false,
   reviewStats,
   experienceHighlights,
+  headingLevel = "h3",
 }: ToursListProps = {}) {
   const t = useTranslations("Tours");
   const locale = useLocale();
@@ -92,6 +94,7 @@ export default function ToursList({
         reviewStats={stats}
         showTopBadge={showTopBadge}
         experienceHighlight={experienceHighlights?.[item.tour.id]}
+        headingLevel={headingLevel}
       />
     );
   });
@@ -129,6 +132,7 @@ export default function ToursList({
                   reviewStats={stats}
                   showTopBadge={showTopBadge}
                   experienceHighlight={experienceHighlights?.[item.tour.id]}
+                  headingLevel={headingLevel}
                 />
               </motion.div>
             );

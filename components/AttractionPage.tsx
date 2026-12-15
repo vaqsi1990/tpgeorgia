@@ -1,8 +1,13 @@
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import type { PublicAttraction } from "@/lib/place-types";
+import type { BreadcrumbItem } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 type AttractionPageProps = {
+  locale: AppLocale;
   placeId: string;
   placeName: string;
   attraction: PublicAttraction;
@@ -14,7 +19,8 @@ type AttractionPageProps = {
   fallbackGroupTitle: string;
 };
 
-export default function AttractionPage({
+export default async function AttractionPage({
+  locale,
   placeId,
   placeName,
   attraction,
@@ -25,6 +31,10 @@ export default function AttractionPage({
   openInMapsLabel,
   fallbackGroupTitle,
 }: AttractionPageProps) {
+  const [tDest, tBreadcrumbs] = await Promise.all([
+    getTranslations("Destinations"),
+    getTranslations("Breadcrumbs"),
+  ]);
   const backHref = parent
     ? `/places/${placeId}/${parent.slug}`
     : `/places/${placeId}`;
@@ -35,6 +45,19 @@ export default function AttractionPage({
       : null;
   const groupTitle = attraction.groupTitle || fallbackGroupTitle;
 
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { name: tBreadcrumbs("home"), path: "" },
+    { name: tDest("title"), path: "/places" },
+    { name: placeName, path: `/places/${placeId}` },
+    ...(parent
+      ? [{ name: parent.name, path: `/places/${placeId}/${parent.slug}` as const }]
+      : []),
+    {
+      name: attraction.name,
+      path: `/places/${placeId}/${attraction.slug}`,
+    },
+  ];
+
   return (
     <main className="bg-white text-black">
       <div className="relative min-h-[50svh] w-full overflow-hidden sm:min-h-[55svh] lg:min-h-[60svh]">
@@ -44,7 +67,7 @@ export default function AttractionPage({
           fill
           sizes="100vw"
           className="object-cover object-center"
-          priority
+          preload
         />
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-black/20"
@@ -63,10 +86,15 @@ export default function AttractionPage({
       <div
         className={
           childAttractions.length > 0
-            ? "mx-auto w-full max-w-7xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-12 lg:px-10"
-            : "mx-auto w-full max-w-3xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-12 lg:px-10"
+            ? "mx-auto w-full max-w-7xl px-4 pb-20 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:px-10"
+            : "mx-auto w-full max-w-3xl px-4 pb-20 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:px-10"
         }
       >
+        <Breadcrumbs
+          locale={locale}
+          items={breadcrumbItems}
+          className="mb-6"
+        />
         {attraction.description ? (
           <div className="mb-10 space-y-5 whitespace-pre-line text-[15px] leading-relaxed text-black/90 md:text-[18px]">
             {attraction.description}
@@ -101,6 +129,7 @@ export default function AttractionPage({
                       </h3>
                       <Link
                         href={`/places/${placeId}/${child.slug}`}
+                        aria-label={`${child.name} — ${detailsLabel}`}
                         className="inline-flex w-full items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-4 py-2.5 text-center text-[15px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] sm:text-[16px] md:text-[18px]"
                       >
                         {detailsLabel}

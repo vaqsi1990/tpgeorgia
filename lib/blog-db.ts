@@ -123,6 +123,16 @@ export async function getBlogPostById(id: string): Promise<StoredBlogRecord | nu
   return toStoredBlogRecord(post);
 }
 
+function extractAvailableBlogLocales(
+  translations: Array<{ locale: Locale; title: string }>,
+): BlogLocale[] {
+  return blogLocales.filter((locale) =>
+    translations.some(
+      (item) => item.locale === locale && item.title.trim().length > 0,
+    ),
+  );
+}
+
 export async function listPublishedBlogPosts(
   locale: AppLocale,
 ): Promise<PublicBlogPost[]> {
@@ -145,6 +155,8 @@ export async function listPublishedBlogPosts(
         excerpt: translation.excerpt,
         body: translation.body,
         createdAt: post.createdAt.toISOString(),
+        updatedAt: post.updatedAt.toISOString(),
+        availableLocales: extractAvailableBlogLocales(post.translations),
       } satisfies PublicBlogPost;
     })
     .filter((post): post is PublicBlogPost => post !== null);
@@ -172,6 +184,8 @@ export async function getPublishedBlogPostById(
     excerpt: translation.excerpt,
     body: translation.body,
     createdAt: post.createdAt.toISOString(),
+    updatedAt: post.updatedAt.toISOString(),
+    availableLocales: extractAvailableBlogLocales(post.translations),
   };
 }
 

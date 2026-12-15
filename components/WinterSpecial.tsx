@@ -25,37 +25,21 @@ export default async function WinterSpecial() {
               className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.4)_36%,rgba(0,0,0,0.05)_70%)] sm:block"
               aria-hidden
             />
-            <div className="absolute inset-x-0 bottom-0 hidden flex-col items-start gap-2 p-4 text-white sm:flex sm:gap-3 sm:p-8 lg:p-10">
-              <p className="font-afacad mb-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[3rem]  ">
-                {t("title")}
-              </p>
-              <h2 className="text-[15px] font-medium tracking-wide text-white/90 sm:text-[17px]">
-                {t("headline")}
-              </h2>
-              <p className="max-w-2xl text-[15px] leading-relaxed text-white/95 md:text-[18px]">
-                {t("description")}
-              </p>
-              <Link
-                href="/winter"
-                className="inline-flex items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-5 py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]"
-              >
-                {t("cta")}
-              </Link>
-            </div>
           </div>
-          <div className="flex flex-col items-start gap-2 p-4 sm:hidden">
-            <p className="text-[15px] font-medium tracking-wide text-black/70">
+          <div className="flex flex-col items-start gap-2 p-4 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:bottom-0 sm:gap-3 sm:p-8 sm:text-white lg:p-10">
+            <p className="text-[15px] font-medium tracking-wide text-black/70 sm:font-afacad sm:mb-2 sm:text-4xl sm:font-semibold sm:tracking-tight sm:text-white lg:text-[3rem]">
               {t("title")}
             </p>
-            <h2 className="font-afacad text-3xl font-semibold tracking-tight text-black">
+            <h2 className="font-afacad text-3xl font-semibold tracking-tight text-black sm:font-figtree sm:text-[17px] sm:font-medium sm:tracking-wide sm:text-white/90">
               {t("headline")}
             </h2>
-            <p className="text-[15px] leading-relaxed text-black/80">
+            <p className="max-w-2xl text-[15px] leading-relaxed text-black/80 sm:text-white/95 md:text-[18px]">
               {t("description")}
             </p>
             <Link
               href="/winter"
-              className="inline-flex items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-5 py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)]"
+              aria-label={`${t("headline")} — ${t("cta")}`}
+              className="pointer-events-auto inline-flex items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-5 py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]"
             >
               {t("cta")}
             </Link>

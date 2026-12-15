@@ -92,11 +92,16 @@ export default function Hero() {
                   >
                     <Image
                       src={slide.src}
-                      alt={t("slideAlt", { number: slide.key })}
+                      alt={t(
+                        `slide${slide.key}Alt` as
+                          | "slide1Alt"
+                          | "slide2Alt"
+                          | "slide3Alt",
+                      )}
                       fill
                       className="object-cover"
                       sizes="100vw"
-                      priority={index === 0}
+                      preload={index === 0}
                     />
                   </motion.div>
                 </div>
@@ -119,18 +124,15 @@ export default function Hero() {
               : { y: titleScrollY, opacity: titleScrollOpacity }
           }
         >
+          <div className="flex max-w-4xl flex-col items-center gap-3 sm:gap-4">
+            <h1 className="font-afacad text-center text-4xl leading-tight font-semibold tracking-tight text-white drop-shadow-md sm:text-4xl md:text-5xl lg:text-6xl">
+              {t("title")}
+            </h1>
+            <p className="max-w-3xl text-center text-xl font-medium leading-snug text-white/95 drop-shadow-sm sm:text-2xl md:text-2xl lg:text-3xl">
+              {t("subtitle")}
+            </p>
+          </div>
           <FadeUp delay={150}>
-            <div className="flex max-w-4xl flex-col items-center gap-3 sm:gap-4">
-              <h1 className="font-afacad text-center text-4xl leading-tight font-semibold tracking-tight text-white drop-shadow-md sm:text-4xl md:text-5xl lg:text-6xl">
-                {t("title")}
-              </h1>
-              <p className="max-w-3xl text-center text-xl font-medium leading-snug text-white/95 drop-shadow-sm sm:text-2xl md:text-2xl lg:text-3xl">
-                {t("subtitle")}
-              </p>
-             
-            </div>
-          </FadeUp>
-          <FadeUp delay={300}>
             <Link
               href="/#contact"
               className="pointer-events-auto inline-flex items-center justify-center rounded-xl bg-[#DC2626] px-8 py-3 text-[18px] font-medium text-white shadow-[0_4px_16px_rgba(220,38,38,0.3)] transition-colors hover:bg-[#b91c1c] md:text-[20px]"

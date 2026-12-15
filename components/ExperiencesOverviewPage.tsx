@@ -1,21 +1,26 @@
 import FadeUp from "@/components/FadeUp";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import {
   filterToursByExperience,
   getExperienceCardImage,
   tourExperienceIds,
 } from "@/data/tour-experiences";
 import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { listTours } from "@/lib/catalog-db";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 export default async function ExperiencesOverviewPage() {
-  const [t, tours] = await Promise.all([
+  const [t, tBreadcrumbs, locale, tours] = await Promise.all([
     getTranslations("Experiences"),
+    getTranslations("Breadcrumbs"),
+    getLocale(),
     listTours(),
   ]);
+  const appLocale = locale as AppLocale;
 
   const cards = tourExperienceIds.map((experience) => {
     const matchingTours = filterToursByExperience(tours, experience);
@@ -45,6 +50,14 @@ export default async function ExperiencesOverviewPage() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl">
+        <Breadcrumbs
+          locale={appLocale}
+          items={[
+            { name: tBreadcrumbs("home"), path: "" },
+            { name: t("title"), path: "/experiences" },
+          ]}
+          className="mb-4 flex justify-center sm:justify-start"
+        />
         <SectionHeader
           as="h1"
           trigger="load"
@@ -58,6 +71,7 @@ export default async function ExperiencesOverviewPage() {
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_4px_24px_rgba(15,79,79,0.06)] transition-[box-shadow,transform] duration-300 hover:shadow-[0_12px_36px_rgba(15,79,79,0.14)]">
                 <Link
                   href={`/experiences/${card.slug}`}
+                  aria-label={`${card.title} — ${t("explore")}`}
                   className="relative block aspect-[4/3] overflow-hidden bg-[#f3f4f4]"
                 >
                   <Image
@@ -87,6 +101,7 @@ export default async function ExperiencesOverviewPage() {
                   </p>
                   <Link
                     href={`/experiences/${card.slug}`}
+                    aria-label={`${card.title} — ${t("explore")}`}
                     className="inline-flex w-full items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-4 py-2.5 text-center text-[15px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
                   >
                     {t("explore")}

@@ -75,6 +75,7 @@ export default function DestinationsCarousel({ places }: DestinationsCarouselPro
                     </h3>
                     <Link
                       href={`/places/${place.id}`}
+                      aria-label={`${place.name} — ${t("explore")}`}
                       className="inline-flex w-full items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-4 py-2.5 text-center text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]"
                     >
                       {t("explore")}

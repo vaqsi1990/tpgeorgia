@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "格鲁吉亚旅游与学校研学",
-    "description": "与 Tour Provider Georga 一起探索格鲁吉亚--从巴统和第比利斯出发的一日游、多日旅程，以及面向 V–XII 年级的文化研学活动。12 年以上专业经验。"
+    "title": "格鲁吉亚旅游、学校研学与机场接送服务",
+    "description": "与 Tour Provider Georgia 一起探索格鲁吉亚——提供巴统与第比利斯出发的一日游、多日深度游、V–XII 年级文化学校研学及机场接送。"
   },
   "HomePage": {
     "title": "要开始，请编辑 page.tsx 文件。",
@@ -25,7 +25,10 @@
     "prev": "上一张",
     "next": "下一张",
     "goToSlide": "跳转到第 {number} 张",
-    "cta": "联系我们"
+    "cta": "联系我们",
+    "slide1Alt": "格鲁吉亚高加索山脉与卡兹别克峰壮丽雪山风光",
+    "slide2Alt": "第比利斯老城、巴统黑海海岸与库塔伊西城市全景",
+    "slide3Alt": "格鲁吉亚阿纳努里城堡与卡兹别克圣三一教堂等历史古迹"
   },
   "Excursions": {
     "subtitle": "发现你的格鲁吉亚",
@@ -88,6 +91,10 @@
       "12hours": "12 小时",
       "1night2days": "1 晚 / 2 天",
       "2nights3days": "2 晚 / 3 天"
+    },
+    "metadata": {
+      "title": "格鲁吉亚学校研学与文化游学（V–XII 年级）",
+      "description": "面向 V–XII 年级学生的格鲁吉亚文化与教育研学行程，配备持证导游、安全交通与丰富实践体验。"
     }
   },
   "Tours": {
@@ -142,15 +149,21 @@
     "destinations": {
       "batumi": {
         "title": "巴统出发旅游",
-        "description": "从巴统出发的一日游与多日游--黑海海岸、阿贾拉山脉与西格鲁吉亚。"
+        "description": "从巴统出发的一日游与多日游--黑海海岸、阿贾拉山脉与西格鲁吉亚。",
+        "seoTitle": "巴统出发旅游 — 阿贾拉山区、马尔特维利峡谷与斯瓦涅季",
+        "seoDescription": "从巴统出发的一日游与多日游：阿贾拉高山村落、马查赫拉、巴统植物园、马尔特维利峡谷与斯瓦涅季。"
       },
       "tbilisi": {
         "title": "第比利斯出发旅游",
-        "description": "从首都出发的格鲁吉亚多日探索之旅--文化、葡萄酒、山脉与黑海。"
+        "description": "从首都出发的格鲁吉亚多日探索之旅--文化、葡萄酒、山脉与黑海。",
+        "seoTitle": "第比利斯出发旅游 — 卡赫季葡萄酒乡、瓦尔齐亚与南高加索",
+        "seoDescription": "从第比利斯出发的多日探索之旅：老城漫步、卡赫季家庭酒庄、瓦尔齐亚洞穴城、斯瓦涅季与南高加索环线。"
       },
       "kutaisi": {
         "title": "库塔伊西与伊梅列季旅游",
-        "description": "探索库塔伊西与伊梅列季地区的洞穴、峡谷、瀑布与风味。"
+        "description": "探索库塔伊西与伊梅列季地区的洞穴、峡谷、瀑布与风味。",
+        "seoTitle": "库塔伊西与伊梅列季旅游 — 溶洞、峡谷与瀑布",
+        "seoDescription": "探索西格鲁吉亚库塔伊西与伊梅列季：普罗米修斯溶洞、奥卡采峡谷、马尔特维利峡谷、瀑布与当地美食。"
       }
     },
     "durations": {
@@ -167,6 +180,10 @@
       "6nights7days": "7 天 / 6 晚",
       "5nights6days": "6 天 / 5 晚",
       "11nights12days": "12 天 / 11 晚"
+    },
+    "metadata": {
+      "title": "格鲁吉亚旅游线路 — 巴统、第比利斯与库塔伊西出发",
+      "description": "精选格鲁吉亚一日游与多日深度游，涵盖巴统、第比利斯、库塔伊西、阿贾拉山区、斯瓦涅季、卡赫季酒乡与高加索行程。"
     }
   },
   "WhyUs": {
@@ -191,7 +208,7 @@
     "headline": "格鲁吉亚 7 日之旅：戈德尔齐与巴统",
     "description": "冬季探险、格鲁吉亚文化与传统、热情的款待，以及充满活力的城市风貌，一次旅程，尽享这一切。",
     "cta": "查看行程与价格",
-    "imageAlt": "穿越雪林的冬季列车",
+    "imageAlt": "格鲁吉亚戈德尔齐冬季雪覆盖的松林与山间木屋",
     "body": "冬天的格鲁吉亚是另一番模样。白雪覆盖的山脉、针叶林与山地火车，让这个季节自成一段旅程。告诉我们您的日期，我们会帮您安排冬季行程。",
     "contactCta": "联系我们"
   },
@@ -493,12 +510,19 @@
     "backToPlace": "返回{place}",
     "wineriesTitle": "酒庄",
     "attractionLabel": "景点",
-    "openInMaps": "在 Google 地图中查看"
+    "openInMaps": "在 Google 地图中查看",
+    "metadata": {
+      "title": "格鲁吉亚旅游目的地与地区景点指南",
+      "description": "浏览格鲁吉亚主要旅游地区指南：第比利斯、阿贾拉、古里亚与萨梅格列罗的热门景点、自然风光与特色酒庄。"
+    },
+    "pageDescription": "按地区探索格鲁吉亚——深入了解第比利斯、阿贾拉、古里亚与萨梅格列罗的代表性景点与风土人情。",
+    "attractionsCount": "{count} 个景点",
+    "viewAllPlaces": "全部目的地"
   },
   "About": {
     "metadata": {
-      "title": "关于我们 | Tour Provider Georga",
-      "description": "Tour Provider Georga 您在格鲁吉亚值得信赖的难忘旅行与体验服务提供商。"
+      "title": "关于我们 — 12 年以上格鲁吉亚本地旅游经验",
+      "description": "Tour Provider Georgia 拥有 12 年以上格鲁吉亚地接经验，专注地道旅游线路、学校研学与舒适机场接送服务。"
     },
     "hero": {
       "title": "欢迎来到格鲁吉亚",
@@ -527,8 +551,8 @@
   },
   "Gallery": {
     "metadata": {
-      "title": "画廊 | Tour Provider Georga",
-      "description": "浏览我们在格鲁吉亚之旅和游学中的照片--难忘的时刻与美丽的目的地。"
+      "title": "旅行画廊 — 格鲁吉亚旅游与研学实景照片",
+      "description": "浏览 Tour Provider Georgia 在第比利斯、巴统、阿贾拉、斯瓦涅季与西格鲁吉亚行程中的真实旅行摄影作品。"
     },
     "breadcrumb": {
       "label": "面包屑导航"
@@ -541,7 +565,7 @@
     },
     "aside": {
       "quote": "格鲁吉亚不仅是一个目的地--它是一种你带回家的心情。",
-      "attribution": "Tour Provider Georga"
+      "attribution": "Tour Provider Georgia"
     },
     "grid": {
       "label": "照片画廊"
@@ -618,7 +642,7 @@
     "bodyTopicLine": "咨询项目：{type} {title}",
     "messageLabel": "留言",
     "messagePlaceholder": "请告诉我们团队人数、日期和兴趣...",
-    "defaultSubject": "来自 Tour Provider Georga 网站的咨询",
+    "defaultSubject": "来自 Tour Provider Georgia 网站的咨询",
     "bodyFooter": "由 {name}（{email}）通过 tpgeorgia.ge 发送",
     "formNote": "消息将直接发送给我们的团队。",
     "submitButton": "发送",
@@ -628,9 +652,17 @@
   },
   "Blog": {
     "title": "博客",
-    "description": "来自 Tour Provider Georga 的旅行建议、故事与动态。",
+    "description": "来自 Tour Provider Georgia 的旅行建议、故事与动态。",
     "readMore": "阅读",
-    "backToHome": "返回首页"
+    "backToHome": "返回首页",
+    "metadata": {
+      "title": "格鲁吉亚旅行博客 — 攻略、贴士与故事",
+      "description": "Tour Provider Georgia 整理的格鲁吉亚旅行建议、目的地攻略与文化故事。"
+    },
+    "pageDescription": "了解格鲁吉亚山脉、海岸与古城旅行攻略、实用贴士和文化故事。",
+    "allArticles": "全部文章",
+    "backToBlog": "返回博客",
+    "empty": "精彩文章即将发布。"
   },
   "Reviews": {
     "sectionTitle": "游客评价",
@@ -716,10 +748,11 @@
     "siteNav": "网站导航",
     "tourNav": "按城市浏览旅游",
     "contactTitle": "联系",
-    "copyright": "© {year} Tour Provider Georga. 保留所有权利。"
+    "copyright": "© {year} Tour Provider Georgia. 保留所有权利。",
+    "location": "巴统，阿贾拉，格鲁吉亚"
   },
   "Header": {
-    "logoAlt": "Tour Provider Georga",
+    "logoAlt": "Tour Provider Georgia",
     "mainNav": "主导航",
     "search": "搜索",
     "openMenu": "打开菜单",
@@ -751,7 +784,10 @@
       "reviews": "评价",
       "schoolExcursions": "学校游学",
       "blogs": "博客",
-      "contact": "联系我们"
+      "contact": "联系我们",
+      "places": "目的地",
+      "blog": "博客",
+      "winter": "冬季之旅"
     }
   },
   "Experiences": {
@@ -796,6 +832,22 @@
         "title": "游船与游艇之旅",
         "description": "傍晚乘游艇巡游巴统海湾欣赏灯火海岸线，或乘小船游览马尔特维利峡谷的翡翠碧水。"
       }
+    },
+    "metadata": {
+      "title": "格鲁吉亚地道体验 — 葡萄酒品鉴、骑马与越野吉普",
+      "description": "深度体验格鲁吉亚：山区森林骑马、传统烹饪大师课、陶罐 Qvevri 葡萄酒品鉴、茶园品茶、4x4 吉普越野与游艇巡游。"
     }
+  },
+  "Breadcrumbs": {
+    "label": "面包屑导航",
+    "home": "首页"
+  },
+  "NotFound": {
+    "title": "页面未找到",
+    "description": "您访问的页面不存在或已被移动。您可以返回首页，或浏览我们的旅游线路、学校研学和目的地指南。",
+    "backHome": "返回首页",
+    "browseTours": "浏览旅游",
+    "browseExcursions": "学校研学",
+    "browsePlaces": "目的地指南"
   }
 }

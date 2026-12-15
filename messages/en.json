@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Tours & School Excursions in Georgia",
-    "description": "Discover Georgia with Tour Provider Georga day tours from Batumi and Tbilisi, multi-day journeys, and cultural school excursions for grades V–XII. 12+ years of trusted travel experience."
+    "title": "Georgia Tours, School Excursions & Transfers",
+    "description": "Explore Georgia with Tour Provider Georgia — day trips from Batumi and Tbilisi, multi-day tours, cultural school excursions (grades V–XII), and airport transfers."
   },
   "HomePage": {
     "title": "To get started, edit the page.tsx file.",
@@ -25,7 +25,10 @@
     "prev": "Previous slide",
     "next": "Next slide",
     "goToSlide": "Go to slide {number}",
-    "cta": "Contact Us"
+    "cta": "Contact Us",
+    "slide1Alt": "Caucasus Mountains of Georgia and Mount Kazbek alpine peaks",
+    "slide2Alt": "Panoramic view of Old Tbilisi, Batumi Black Sea coast, and Kutaisi",
+    "slide3Alt": "Historic Georgian monasteries including Ananuri Fortress and Gergeti Trinity Church"
   },
   "Excursions": {
     "subtitle": "Discover Your Georgia",
@@ -88,6 +91,10 @@
       "12hours": "12 hours",
       "1night2days": "1 night / 2 days",
       "2nights3days": "2 nights / 3 days"
+    },
+    "metadata": {
+      "title": "School Excursions in Georgia for Grades V–XII",
+      "description": "Educational and cultural school excursions across Georgia for grades V–XII with certified guides, safe transport, and hands-on workshops."
     }
   },
   "Tours": {
@@ -142,15 +149,21 @@
     "destinations": {
       "batumi": {
         "title": "Tours from Batumi",
-        "description": "Day trips and multi-day journeys starting from Batumi the Black Sea coast, Adjara mountains, and western Georgia."
+        "description": "Day trips and multi-day journeys starting from Batumi the Black Sea coast, Adjara mountains, and western Georgia.",
+        "seoTitle": "Tours from Batumi — Adjara, Martvili Canyon & Svaneti",
+        "seoDescription": "Day trips and multi-day tours from Batumi: Mountain Adjara, Machakhela, Batumi Botanical Garden, Martvili Canyon, and Svaneti."
       },
       "tbilisi": {
         "title": "Tours from Tbilisi",
-        "description": "Multi-day discovery journeys across Georgia starting from the capital culture, wine, mountains, and the Black Sea."
+        "description": "Multi-day discovery journeys across Georgia starting from the capital culture, wine, mountains, and the Black Sea.",
+        "seoTitle": "Tours from Tbilisi — Kakheti Wine, Vardzia & Caucasus",
+        "seoDescription": "Cultural and multi-day tours starting from Tbilisi: Old Tbilisi, Kakheti family wineries, Vardzia cave city, Svaneti, and South Caucasus journeys."
       },
       "kutaisi": {
         "title": "Tours to Kutaisi & Imereti",
-        "description": "Explore western Georgia's caves, canyons, waterfalls, and flavors on tours to the Kutaisi and Imereti region."
+        "description": "Explore western Georgia's caves, canyons, waterfalls, and flavors on tours to the Kutaisi and Imereti region.",
+        "seoTitle": "Tours to Kutaisi & Imereti — Caves, Canyons & Waterfalls",
+        "seoDescription": "Explore Kutaisi and Imereti in western Georgia: Prometheus Cave, Okatse and Martvili Canyons, waterfalls, and local cuisine."
       }
     },
     "durations": {
@@ -167,6 +180,10 @@
       "6nights7days": "7 days / 6 nights",
       "5nights6days": "6 days / 5 nights",
       "11nights12days": "12 days / 11 nights"
+    },
+    "metadata": {
+      "title": "Georgia Tours from Batumi, Tbilisi & Kutaisi",
+      "description": "Private and group tours across Georgia from Batumi, Tbilisi, and Kutaisi: mountains of Adjara, Svaneti, Kazbegi, Kakheti wine region, and Caucasus routes."
     }
   },
   "WhyUs": {
@@ -191,7 +208,7 @@
     "headline": "7 Nights in Georgia: Goderdzi & Batumi",
     "description": "Winter adventures, Georgian culture and traditions, warm hospitality, and vibrant city life all in one journey.",
     "cta": "See the program and prices",
-    "imageAlt": "A winter train crossing a snowy forest",
+    "imageAlt": "Snow-covered pine forest and wooden mountain cabin in Goderdzi, Georgia",
     "body": "In winter, Georgia takes on a different character. Snow-covered mountains, evergreen forests, and the mountain railway make this season a journey of its own. Tell us your dates and we will help you plan a winter trip.",
     "contactCta": "Contact us"
   },
@@ -493,12 +510,19 @@
     "backToPlace": "Back to {place}",
     "wineriesTitle": "Wineries",
     "attractionLabel": "Attraction",
-    "openInMaps": "View on Google Maps"
+    "openInMaps": "View on Google Maps",
+    "metadata": {
+      "title": "Regions & Places to Visit in Georgia",
+      "description": "Travel guide to Georgia's top destinations: Tbilisi, Adjara, Guria, and Samegrelo — landmarks, natural wonders, wineries, and local sights."
+    },
+    "pageDescription": "Discover Georgia region by region — explore Tbilisi, Adjara, Guria, and Samegrelo along with their top landmarks and local sights.",
+    "attractionsCount": "{count, plural, one {# attraction} other {# attractions}}",
+    "viewAllPlaces": "All destinations"
   },
   "About": {
     "metadata": {
-      "title": "About Us | Tour Provider Georga",
-      "description": "Tour Provider Georga your trusted provider of unforgettable journeys and experiences in Georgia."
+      "title": "About Us — 12+ Years of Georgia Tours",
+      "description": "Tour Provider Georgia brings 12+ years of local expertise creating authentic Georgia tours, school excursions, and private transfers with certified guides."
     },
     "hero": {
       "title": "Welcome to Georgia",
@@ -527,8 +551,8 @@
   },
   "Gallery": {
     "metadata": {
-      "title": "Gallery | Tour Provider Georga",
-      "description": "Browse photos from our tours and excursions across Georgia memorable moments and beautiful destinations."
+      "title": "Photo Gallery — Georgia Tours & Excursions",
+      "description": "Browse real travel photos from Tour Provider Georgia tours and school excursions across Tbilisi, Batumi, Adjara, Svaneti, and western Georgia."
     },
     "breadcrumb": {
       "label": "Breadcrumb"
@@ -541,7 +565,7 @@
     },
     "aside": {
       "quote": "Georgia is not just a destination it is a feeling you carry home.",
-      "attribution": "Tour Provider Georga"
+      "attribution": "Tour Provider Georgia"
     },
     "grid": {
       "label": "Photo gallery"
@@ -618,7 +642,7 @@
     "bodyTopicLine": "Regarding: {type} {title}",
     "messageLabel": "Message",
     "messagePlaceholder": "Tell us about your group, dates, and interests...",
-    "defaultSubject": "Inquiry from Tour Provider Georga website",
+    "defaultSubject": "Inquiry from Tour Provider Georgia website",
     "bodyFooter": "Sent from {name} ({email}) via tpgeorgia.ge",
     "formNote": "Your message is sent directly to our team.",
     "submitButton": "Send",
@@ -628,9 +652,17 @@
   },
   "Blog": {
     "title": "Blog",
-    "description": "Travel tips, stories, and updates from Tour Provider Georga.",
+    "description": "Travel tips, stories, and updates from Tour Provider Georgia.",
     "readMore": "Read",
-    "backToHome": "Back to home"
+    "backToHome": "Back to home",
+    "metadata": {
+      "title": "Georgia Travel Blog — Guides, Tips & Stories",
+      "description": "Travel tips, regional guides, and cultural stories from Georgia curated by Tour Provider Georgia."
+    },
+    "pageDescription": "Travel guides, practical tips, and stories from across Georgia's mountains, coast, and historic towns.",
+    "allArticles": "All articles",
+    "backToBlog": "Back to blog",
+    "empty": "New articles will be published soon."
   },
   "Reviews": {
     "sectionTitle": "Traveler reviews",
@@ -716,10 +748,11 @@
     "siteNav": "Site",
     "tourNav": "Tours by city",
     "contactTitle": "Contact",
-    "copyright": "© {year} Tour Provider Georga. All rights reserved."
+    "copyright": "© {year} Tour Provider Georgia. All rights reserved.",
+    "location": "Batumi, Adjara, Georgia"
   },
   "Header": {
-    "logoAlt": "Tour Provider Georga",
+    "logoAlt": "Tour Provider Georgia",
     "mainNav": "Main navigation",
     "search": "Search",
     "openMenu": "Open menu",
@@ -751,7 +784,10 @@
       "reviews": "Reviews",
       "schoolExcursions": "School Excursions",
       "blogs": "Blogs",
-      "contact": "Contact"
+      "contact": "Contact",
+      "places": "Places",
+      "blog": "Blog",
+      "winter": "Winter Tour"
     }
   },
   "Experiences": {
@@ -796,6 +832,22 @@
         "title": "Boat & Yacht Trips",
         "description": "Cruise Batumi Bay along the Black Sea coast at sunset or glide by boat through the emerald waters of Martvili Canyon."
       }
+    },
+    "metadata": {
+      "title": "Authentic Experiences in Georgia — Wine, Horseback & Jeep Tours",
+      "description": "Experience Georgia beyond standard routes: mountain horseback riding, cooking masterclasses, qvevri wine tastings, tea plantations, 4x4 jeeps, and yacht trips."
     }
+  },
+  "Breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "NotFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist or may have moved. Return home or browse our tours, school excursions, and destinations.",
+    "backHome": "Return home",
+    "browseTours": "Browse tours",
+    "browseExcursions": "School excursions",
+    "browsePlaces": "Destinations"
   }
 }

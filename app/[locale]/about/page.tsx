@@ -1,6 +1,7 @@
 import AboutPage from "@/components/AboutPage";
-import { buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import type { AppLocale } from "@/i18n/routing";
+import { aboutPageJsonLd, buildPageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = {
@@ -21,7 +22,20 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function About({ params }: Props) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  const appLocale = locale as AppLocale;
+  setRequestLocale(appLocale);
 
-  return <AboutPage />;
+  const t = await getTranslations({ locale: appLocale, namespace: "About" });
+
+  return (
+    <>
+      <JsonLd
+        data={aboutPageJsonLd(appLocale, {
+          name: t("intro.sectionTitle"),
+          description: t("metadata.description"),
+        })}
+      />
+      <AboutPage locale={appLocale} />
+    </>
+  );
 }

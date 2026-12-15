@@ -49,6 +49,10 @@ export default function GoogleReviewsClient({
               <img
                 src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png"
                 alt="Google"
+                width={92}
+                height={30}
+                loading="lazy"
+                decoding="async"
                 className="h-4 w-auto"
               />
             </a>
@@ -210,6 +214,10 @@ function GoogleReviewCard({ review }: { review: GoogleReview }) {
             <img
               src={review.photoUrl}
               alt=""
+              width={40}
+              height={40}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="size-10 shrink-0 rounded-full object-cover"
             />
