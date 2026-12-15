@@ -340,25 +340,25 @@ type ReceivedCopy = {
 
 const receivedCopy: Record<AppLocale, ReceivedCopy> = {
   ka: {
-    subject: (title, id) => `ჯავშნის მოთხოვნა მიღებულია — № ${id} (${title})`,
+    subject: (title, id) => `ჯავშნის მოთხოვნა მიღებულია - № ${id} (${title})`,
     headline: "თქვენი ჯავშნის მოთხოვნა მიღებულია",
     intro: "გამარჯობა, {name}! მადლობა მოთხოვნისთვის. მივიღეთ თქვენი ჯავშანი და მალე დაგიკავშირდებით დასადასტურებლად.",
     nextSteps: "დამატებითი კითხვების შემთხვევაში შეგიძლიათ დაგვიკავშირდეთ ტელეფონით ან WhatsApp-ით.",
   },
   en: {
-    subject: (title, id) => `Booking request received — #${id} (${title})`,
+    subject: (title, id) => `Booking request received - #${id} (${title})`,
     headline: "Your booking request has been received",
     intro: "Hello, {name}! Thank you for your request. We have received your booking and will contact you shortly to confirm.",
     nextSteps: "If you have any questions in the meantime, feel free to reach out by phone or WhatsApp.",
   },
   ru: {
-    subject: (title, id) => `Заявка на бронирование получена — № ${id} (${title})`,
+    subject: (title, id) => `Заявка на бронирование получена - № ${id} (${title})`,
     headline: "Ваша заявка на бронирование получена",
     intro: "Здравствуйте, {name}! Спасибо за обращение. Мы получили вашу заявку и скоро свяжемся с вами для подтверждения.",
     nextSteps: "Если у вас возникнут вопросы, вы можете связаться с нами по телефону или в WhatsApp.",
   },
   zh: {
-    subject: (title, id) => `已收到您的预订请求 — #${id}（${title}）`,
+    subject: (title, id) => `已收到您的预订请求 - #${id}（${title}）`,
     headline: "我们已收到您的预订请求",
     intro: "您好，{name}！感谢您的预订申请，我们将尽快与您联系确认。",
     nextSteps: "如有任何疑问，欢迎随时通过电话或 WhatsApp 与我们联系。",

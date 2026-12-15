@@ -18,7 +18,7 @@ META_KA = re.compile(
 
 
 def decode(text: str) -> str:
-    return text.replace("&amp;", "&").replace("\u2013", "–").replace("\u2014", "—")
+    return text.replace("&amp;", "&").replace("\u2013", "–").replace("\u2014", "-")
 
 
 def split_locale(lines: list[str]) -> tuple[list[str], list[str]]:

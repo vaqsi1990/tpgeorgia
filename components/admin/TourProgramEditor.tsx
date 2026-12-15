@@ -259,7 +259,7 @@ export default function TourProgramEditor({
                       </span>
                       {day.label ? (
                         <span className="truncate text-[14px] text-black/65">
-                          — {day.label}
+                          - {day.label}
                         </span>
                       ) : null}
                       {day.images.length > 0 ? (
@@ -329,7 +329,7 @@ export default function TourProgramEditor({
                           დღის სურათები
                         </p>
                         <p className="mb-2 text-[13px] text-black/55">
-                          ამ დღისთვის ცალკე სურათები — ყველა ენაზე ერთნაირად გამოჩნდება.
+                          ამ დღისთვის ცალკე სურათები - ყველა ენაზე ერთნაირად გამოჩნდება.
                         </p>
                         <ImageUploadForProduct
                           compact

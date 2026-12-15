@@ -118,7 +118,7 @@ export default function BlogForm({
       ...prev,
       [locale]: { ...source },
     }));
-    toast.info("ქართული ტექსტი დაკოპირდა — შეგიძლიათ თარგმნოთ.");
+    toast.info("ქართული ტექსტი დაკოპირდა - შეგიძლიათ თარგმნოთ.");
   }
 
   async function handleSubmit(e: React.FormEvent) {

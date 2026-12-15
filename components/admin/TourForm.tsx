@@ -199,7 +199,7 @@ export default function TourForm({
         })),
       },
     }));
-    toast.info("ქართული ტექსტი დაკოპირდა — შეგიძლიათ თარგმნოთ.");
+    toast.info("ქართული ტექსტი დაკოპირდა - შეგიძლიათ თარგმნოთ.");
   }
 
   /** Keep section/day structure and day photos synced across all locales. */

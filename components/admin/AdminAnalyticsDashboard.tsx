@@ -177,7 +177,7 @@ export default function AdminAnalyticsDashboard({
             );
           })}
           <span className="ml-1 text-[13px] text-black/55 md:text-[14px]">
-            {data.since} — {data.until}
+            {data.since} - {data.until}
           </span>
         </div>
 
@@ -204,7 +204,7 @@ export default function AdminAnalyticsDashboard({
             <Users className="size-5 text-[#DC2626]" aria-hidden />
           </div>
           <p className="font-afacad mt-2 text-3xl font-semibold text-black">
-            {vercel.status === "ok" ? vercel.visitors.toLocaleString() : "—"}
+            {vercel.status === "ok" ? vercel.visitors.toLocaleString() : "-"}
           </p>
           <p className="mt-1 text-[13px] text-black/60">
             {vercel.status === "ok"
@@ -221,7 +221,7 @@ export default function AdminAnalyticsDashboard({
             <Eye className="size-5 text-[#DC2626]" aria-hidden />
           </div>
           <p className="font-afacad mt-2 text-3xl font-semibold text-black">
-            {vercel.status === "ok" ? vercel.pageviews.toLocaleString() : "—"}
+            {vercel.status === "ok" ? vercel.pageviews.toLocaleString() : "-"}
           </p>
           <p className="mt-1 text-[13px] text-black/60">
             {pagesPerVisitor
@@ -264,7 +264,7 @@ export default function AdminAnalyticsDashboard({
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="space-y-3">
               <h2 className="font-afacad text-2xl font-semibold text-black">
-                Vercel Web Analytics ჩართულია — დააკავშირეთ API აქ სანახავად
+                Vercel Web Analytics ჩართულია - დააკავშირეთ API აქ სანახავად
               </h2>
               <p className="max-w-2xl text-[15px] leading-relaxed text-black/80">
                 საიტზე უკვე დამატებულია{" "}
@@ -356,7 +356,7 @@ export default function AdminAnalyticsDashboard({
                   დღიური ტრაფიკი
                 </h2>
                 <p className="text-[14px] text-black/60">
-                  {vercel.daily.length} დღის მონაცემი ({data.since} —{" "}
+                  {vercel.daily.length} დღის მონაცემი ({data.since} -{" "}
                   {data.until})
                 </p>
               </div>
