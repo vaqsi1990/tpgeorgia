@@ -50,6 +50,8 @@ export default async function ExcursionBookRoute({ params }: Props) {
       itemId={excursion.id}
       itemTitle={content.title}
       backHref={`/excursions/${excursion.id}`}
+      priceFrom={excursion.meta.priceFrom}
+      baseCurrency="GEL"
       tone="warm"
     />
   );

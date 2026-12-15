@@ -1,6 +1,7 @@
 import ContactForm, { type ContactCatalogOption } from "@/components/ContactForm";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import TransferCalculator from "@/components/TransferCalculator";
 import TransfersList from "@/components/TransfersList";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { transferRoutes } from "@/data/transfers";
@@ -69,6 +70,8 @@ export default async function TransfersPage({ locale }: { locale: AppLocale }) {
             </li>
           ))}
         </ul>
+
+        <TransferCalculator />
 
         <TransfersList />
 

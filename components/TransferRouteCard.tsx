@@ -1,6 +1,7 @@
 "use client";
 
 import FormattedPrice from "@/components/FormattedPrice";
+import TripSaveButton from "@/components/TripSaveButton";
 import type { TransferRoute } from "@/data/transfers";
 import {
   transferVehicleImages,
@@ -142,16 +143,30 @@ export default function TransferRouteCard({ route }: TransferRouteCardProps) {
           ))}
         </div>
 
-        <Link
-          href={bookHref}
-          aria-label={`${t(`routes.${route.routeKey}`)} — ${t("bookCta")}`}
-          className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]"
-        >
-          {t("bookCta")}
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
-        </Link>
+        <div className="mt-auto flex flex-col gap-2 sm:flex-row">
+          <Link
+            href={bookHref}
+            aria-label={`${t(`routes.${route.routeKey}`)} — ${t("bookCta")}`}
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]"
+          >
+            {t("bookCta")}
+            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+              →
+            </span>
+          </Link>
+          <TripSaveButton
+            compact
+            item={{
+              id: route.id,
+              type: "transfer",
+              title: t(`routes.${route.routeKey}`),
+              href: "/transfers",
+              priceFrom: minPrice,
+              baseCurrency: "GEL",
+            }}
+            className="sm:w-auto sm:px-4"
+          />
+        </div>
       </div>
     </article>
   );

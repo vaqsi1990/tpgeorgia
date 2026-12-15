@@ -1,10 +1,13 @@
 import FadeUp from "@/components/FadeUp";
+import GeorgiaMap from "@/components/GeorgiaMap";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import SuggestDestinationSection from "@/components/SuggestDestinationSection";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { listPublishedPlaces } from "@/lib/places-db";
+import { listPublicSuggestions } from "@/lib/suggestion-db";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
@@ -15,10 +18,11 @@ type PlacesOverviewPageProps = {
 export default async function PlacesOverviewPage({
   locale,
 }: PlacesOverviewPageProps) {
-  const [t, tBreadcrumbs, places] = await Promise.all([
+  const [t, tBreadcrumbs, places, suggestions] = await Promise.all([
     getTranslations("Destinations"),
     getTranslations("Breadcrumbs"),
     listPublishedPlaces(locale),
+    listPublicSuggestions(),
   ]);
 
   return (
@@ -44,6 +48,8 @@ export default async function PlacesOverviewPage({
           title={t("title")}
           description={t("pageDescription")}
         />
+
+        <GeorgiaMap className="mb-10" />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {places.map((place, index) => {
@@ -103,6 +109,11 @@ export default async function PlacesOverviewPage({
             );
           })}
         </div>
+
+        <SuggestDestinationSection
+          initialSuggestions={suggestions}
+          className="mt-12 px-0 sm:px-0 lg:px-0"
+        />
       </div>
     </ParallaxSection>
   );

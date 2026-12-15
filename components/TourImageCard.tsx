@@ -1,9 +1,13 @@
 "use client";
 
 import CatalogCardHeroImage from "@/components/CatalogCardHeroImage";
+import CompareToggleButton from "@/components/CompareToggleButton";
 import FormattedPrice from "@/components/FormattedPrice";
+import TripSaveButton from "@/components/TripSaveButton";
 import type { TourContent } from "@/data/tour-content";
+import type { TourDestination } from "@/data/tour-destinations";
 import { isEurTour, type TourMeta } from "@/data/tours";
+import { getTourCoverImage } from "@/lib/catalog-images";
 import type { ItemReviewStats } from "@/lib/review-stats-types";
 import { Link } from "@/i18n/navigation";
 import StarRating from "@/components/StarRating";
@@ -13,6 +17,7 @@ type TourImageCardProps = {
   tour: TourMeta;
   content: TourContent;
   images: string[];
+  destinations?: TourDestination[];
   index: number;
   stretchCard: boolean;
   href: string;
@@ -26,6 +31,7 @@ export default function TourImageCard({
   tour,
   content,
   images,
+  destinations = [],
   index,
   stretchCard,
   href,
@@ -170,15 +176,48 @@ export default function TourImageCard({
           </div>
         ) : null}
 
-        <Link
-          href={href}
-          aria-label={`${content.title} — ${t("showMore")}`}
-          className={`w-full rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-center text-[16px] font-medium text-white transition-colors  md:text-[18px] ${
-            stretchCard ? "mt-auto" : ""
-          }`}
-        >
-          {t("showMore")}
-        </Link>
+        <div className={`space-y-2 ${stretchCard ? "mt-auto" : ""}`}>
+          <div className="grid grid-cols-2 gap-2">
+            <TripSaveButton
+              compact
+              item={{
+                id: tour.id,
+                type: "tour",
+                title: content.title,
+                href,
+                priceFrom: tour.priceFrom,
+                baseCurrency: isEurTour(tour.id) ? "EUR" : "GEL",
+                subtitle: content.routeLabel,
+                meta: durationLabel,
+              }}
+            />
+            <CompareToggleButton
+              item={{
+                id: tour.id,
+                title: content.title,
+                href,
+                image: getTourCoverImage(images, index),
+                routeLabel: content.routeLabel,
+                durationLabel,
+                priceFrom: tour.priceFrom,
+                baseCurrency: isEurTour(tour.id) ? "EUR" : "GEL",
+                minPeople: tour.minPeople,
+                startTime: tour.startTime,
+                destinations,
+                outline: content.outline,
+                includes: content.includes,
+              }}
+            />
+          </div>
+
+          <Link
+            href={href}
+            aria-label={`${content.title} — ${t("showMore")}`}
+            className="block w-full rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-center text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] md:text-[18px]"
+          >
+            {t("showMore")}
+          </Link>
+        </div>
       </div>
     </article>
   );

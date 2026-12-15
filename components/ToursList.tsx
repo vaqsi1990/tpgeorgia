@@ -67,6 +67,7 @@ export default function ToursList({
         tour: { id: stored.id, ...stored.meta } as TourMeta,
         content: stored.content[appLocale] ?? stored.content.ka,
         images: stored.images,
+        destinations: stored.destinations,
       }),
     );
   }, [filters, locale, initialTours, reviewStats]);
@@ -90,6 +91,7 @@ export default function ToursList({
         tour={item.tour}
         content={item.content}
         images={item.images}
+        destinations={item.destinations}
         index={index}
         stretchCard={isReady}
         href={`/tours/${item.tour.id}`}
@@ -128,6 +130,7 @@ export default function ToursList({
                   tour={item.tour}
                   content={item.content}
                   images={item.images}
+                  destinations={item.destinations}
                   index={index}
                   stretchCard={isReady}
                   href={`/tours/${item.tour.id}`}

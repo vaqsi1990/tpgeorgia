@@ -867,5 +867,393 @@
     "label": "Currency",
     "native": "Original",
     "approxNote": "Approximate rate"
+  },
+  "TripFinder": {
+    "title": "Find Your Ideal Trip in Georgia",
+    "interestLabel": "I'm looking for",
+    "interests": {
+      "tours": "Tours",
+      "excursions": "School Excursions",
+      "transfers": "Airport Transfers",
+      "winter": "Winter Ski"
+    },
+    "cityLabel": "Starting city",
+    "allCities": "Any city",
+    "cities": {
+      "batumi": "Batumi",
+      "tbilisi": "Tbilisi",
+      "kutaisi": "Kutaisi"
+    },
+    "durationLabel": "Trip length",
+    "allDurations": "Any length",
+    "durations": {
+      "short": "Up to 8 hours",
+      "longDay": "Full day (9–14h)",
+      "multiDay": "Multi-day"
+    },
+    "travelersLabel": "Travelers",
+    "matchesCount": "{count} matching options",
+    "transferHint": "7 fixed-price airport routes",
+    "winterHint": "Goderdzi & Adjara snow packages",
+    "submitCta": "Show Matches",
+    "openTransfersCta": "Open Calculator",
+    "openWinterCta": "View Winter Tour"
+  },
+  "TransferCalc": {
+    "badge": "Interactive Calculator",
+    "title": "Calculate Your Airport Transfer",
+    "subtitle": "Select airport, destination, passengers, and trip type for an instant fixed price.",
+    "airportLabel": "Pick-up airport",
+    "destinationLabel": "Destination",
+    "passengersLabel": "Passengers",
+    "passengersUnit": "people",
+    "tripTypeLabel": "Trip type",
+    "oneWay": "One-way",
+    "roundTrip": "Round-trip (×2)",
+    "vehicleLabel": "Choose vehicle",
+    "recommendedBadge": "Recommended",
+    "driveTimeLabel": "Est. drive time",
+    "totalLabel": "Fixed transfer price",
+    "perPersonLabel": "~{price} per person",
+    "approxNote": "Includes meet & greet, luggage assistance & waiting time.",
+    "bookCta": "Book This Transfer",
+    "whatsappCta": "Instant WhatsApp Quote",
+    "addToTripCta": "Save to My Trip",
+    "addedToTripCta": "Saved in My Trip",
+    "customRouteHint": "Need Tbilisi Airport or a custom stopover? Message us directly."
+  },
+  "GeorgiaMap": {
+    "badge": "Interactive Georgia Map",
+    "title": "Explore Georgia by Region",
+    "subtitle": "Click any region on the map to check drive times, best seasons, top highlights, and matching tours.",
+    "fromBatumi": "From Batumi",
+    "fromKutaisi": "From Kutaisi",
+    "fromTbilisi": "From Tbilisi",
+    "bestSeason": "Best season",
+    "explorePlace": "Explore Region Guide",
+    "viewTours": "View Matching Tours",
+    "planCustom": "Plan Custom Trip Here",
+    "suggestMissingCta": "Suggest a new place →",
+    "mapLoading": "Loading real interactive Georgia map...",
+    "selectRegionHint": "Click any marker on the map",
+    "blackSea": "Black Sea",
+    "caucasus": "Greater Caucasus",
+    "regions": {
+      "adjara": {
+        "name": "Adjara & Batumi",
+        "tagline": "Subtropical coast, botanical cliffs & misty mountain gorges",
+        "summary": "Our home base in southwest Georgia combines Batumi's seaside promenade with lush waterfalls, stone arch bridges, and wine cellars just 40 minutes inland.",
+        "bestSeason": "May – October (coast) · Year-round",
+        "highlights": [
+          "Batumi Botanical Garden & historic Old Town",
+          "Makhuntseti Waterfall & Queen Tamar Arch Bridge",
+          "Mountain Adjara wine tasting & Mtirala National Park"
+        ]
+      },
+      "guria": {
+        "name": "Guria & Bakhmaro",
+        "tagline": "Emerald tea hills, alpine cloud villages & Black Sea calm",
+        "summary": "Quiet, authentic western Georgia famous for historic tea plantations, family wineries, pine-scented mountain resorts above the clouds, and Ureki's magnetic black sand.",
+        "bestSeason": "June – September (alpine) · May – October",
+        "highlights": [
+          "Gomismta & Bakhmaro sunrise viewpoints above the clouds",
+          "Artisanal Guria tea estates & boutique Chkhaveri wineries",
+          "Shekvetili Dendrological Park & Ureki magnetic sand"
+        ]
+      },
+      "samegrelo": {
+        "name": "Samegrelo & Martvili",
+        "tagline": "Turquoise boat canyons, Dadiani palaces & bold cuisine",
+        "summary": "Land of emerald canyon rivers, limestone waterfalls, ancient Colchian traditions, and rich Megrelian culinary hospitality within easy day-trip reach of Batumi or Kutaisi.",
+        "bestSeason": "April – October",
+        "highlights": [
+          "Boat ride inside Martvili Canyon's emerald waters",
+          "Dadiani Palace Museum & Botanical Garden in Zugdidi",
+          "Nokalakevi ruins, hot springs & authentic Megrelian feast"
+        ]
+      },
+      "imereti": {
+        "name": "Imereti & Kutaisi",
+        "tagline": "Caves, dinosaur footprints, UNESCO monasteries & canyons",
+        "summary": "Georgia's central cultural heartland — home to Kutaisi International Airport, dramatic karst caves, Gelati Monastery, and sky-high Okatse Canyon boardwalks.",
+        "bestSeason": "March – November",
+        "highlights": [
+          "Prometheus Cave illuminated subterranean halls",
+          "Okatse Canyon suspended cliff trail & Kinchkha Waterfall",
+          "Gelati & Motsameta monasteries above the Tskaltsitela gorge"
+        ]
+      },
+      "tbilisi": {
+        "name": "Tbilisi & Mtskheta",
+        "tagline": "Sulfur baths, carved wooden balconies & ancient Silk Road capital",
+        "summary": "Georgia's vibrant capital blends Silk Road caravanserais, sulfur bath domes, Narikala Fortress views, and Mtskheta's sacred hilltop cathedrals.",
+        "bestSeason": "April – June & September – November",
+        "highlights": [
+          "Old Tbilisi sulfur baths, Peace Bridge & Narikala cable car",
+          "UNESCO Mtskheta: Jvari Monastery & Svetitskhoveli Cathedral",
+          "Vibrant wine bars, courtyards & historic Sololaki architecture"
+        ]
+      },
+      "kakheti": {
+        "name": "Kakheti Wine Valley",
+        "tagline": "8,000-year qvevri wine heritage, Sighnaghi & Alazani plains",
+        "summary": "Eastern Georgia's sun-drenched valley overlooking the Greater Caucasus — cradle of traditional clay qvevri winemaking, monastery vineyards, and romantic hilltop towns.",
+        "bestSeason": "May – October (Rtveli harvest in Sept–Oct)",
+        "highlights": [
+          "Sighnaghi walled 'City of Love' & Bodbe Monastery",
+          "Traditional family marani & Tsinandali Estate tastings",
+          "Alazani Valley views toward the snow-capped Caucasus"
+        ]
+      },
+      "kazbegi": {
+        "name": "Kazbegi & Gudauri",
+        "tagline": "Georgian Military Highway, 5,047m Mt. Kazbek & alpine passes",
+        "summary": "Dramatic high-Caucasus road trip past Ananuri Fortress, Gudauri viewpoints, and up to Gergeti Trinity Church beneath towering Mount Kazbek.",
+        "bestSeason": "May – October (hiking) · Dec – April (snow)",
+        "highlights": [
+          "4×4 ascent to iconic Gergeti Trinity Church (2,170m)",
+          "Ananuri Fortress & turquoise Zhinvali Reservoir",
+          "Gudauri Friendship Monument & Dariali Gorge"
+        ]
+      },
+      "goderdzi": {
+        "name": "Goderdzi & Upper Adjara",
+        "tagline": "Deep winter powder, summer alpine lakes & off-road passes",
+        "summary": "Highland Adjara at 2,000m — fresh winter snow powder for skiing without long lift lines, and wildflower pastures around Green Lake in summer.",
+        "bestSeason": "December – March (ski) · July – September (lake)",
+        "highlights": [
+          "2-day guided Batumi–Goderdzi ski & snow escape",
+          "Green Lake (Mtsvane Tba) & alpine summer chalets",
+          "Khulo cable car & historic wooden mosques of Upper Adjara"
+        ]
+      },
+      "svaneti": {
+        "name": "Svaneti & Mestia",
+        "tagline": "Medieval stone watchtowers, glaciers & 2,100m Ushguli",
+        "summary": "UNESCO-protected high-Caucasus province of fortified stone towers, glacier hikes beneath Mt. Shkhara, and remote alpine villages.",
+        "bestSeason": "June – October",
+        "highlights": [
+          "Mestia medieval Svan towers & Hatsvali cableway",
+          "UNESCO Ushguli village — Europe's highest inhabited settlement",
+          "Chalaadi Glacier trail & Koruldi mountain lakes"
+        ]
+      },
+      "racha": {
+        "name": "Racha & Ambrolauri",
+        "tagline": "Emerald reservoirs, Khvanchkara vineyards & cool pine forests",
+        "summary": "Peaceful highland valley between Imereti and the Greater Caucasus, prized for Shaori Lake, Nikortsminda frescoes, and naturally semi-sweet Khvanchkara wine.",
+        "bestSeason": "May – October",
+        "highlights": [
+          "Shaori Reservoir forest panoramas & Nikortsminda Cathedral",
+          "Khvanchkara boutique winery tastings in Ambrolauri",
+          "Alpine horseback riding & Sairobos mountain trails"
+        ]
+      }
+    }
+  },
+  "TripBuilder": {
+    "floatingLabel": "My Trip",
+    "drawerTitle": "Build Your Georgia Trip",
+    "drawerSubtitle": "Combine tours, excursions, and transfers into one custom plan, see your split cost, and share it with your group.",
+    "emptyTitle": "Your trip list is empty",
+    "emptySubtitle": "Tap 'Save to My Trip' on any tour, excursion, or transfer route to build your personal itinerary and estimate.",
+    "travelersLabel": "Group size",
+    "estimatedTotal": "Estimated combined total",
+    "perPerson": "~{price} per person",
+    "priceOnRequestNote": "Items marked 'Price on request' will be quoted personally in your custom offer.",
+    "remove": "Remove",
+    "clearAll": "Clear all",
+    "shareLink": "Share with Travel Group",
+    "linkCopied": "Trip link copied!",
+    "sharedBannerTitle": "Shared trip preview",
+    "sharedBannerSubtitle": "Someone shared {count} selected items with you.",
+    "importShared": "Load into My Trip",
+    "dismissShared": "Dismiss",
+    "whatsappCta": "Send Trip Plan via WhatsApp",
+    "quoteCta": "Request Package Quote by Email",
+    "quoteFormTitle": "Get your bundled quote",
+    "namePlaceholder": "Your full name",
+    "emailPlaceholder": "your@email.com",
+    "notesPlaceholder": "Preferred travel dates, arrival flight, hotel or special requests...",
+    "sendQuote": "Send Trip Request",
+    "sending": "Sending...",
+    "quoteSuccess": "Your custom trip bundle was sent! We will reply with availability and a package quote shortly.",
+    "quoteError": "Could not send right now. Please try WhatsApp or check your email address.",
+    "saveButton": "Save to My Trip",
+    "savedButton": "Saved",
+    "itemTypes": {
+      "tour": "Tour",
+      "excursion": "Excursion",
+      "transfer": "Transfer",
+      "experience": "Experience"
+    }
+  },
+  "CompareTours": {
+    "addButton": "Compare",
+    "addedButton": "Comparing",
+    "maxReached": "Compare up to 3 tours",
+    "barTitle": "Compare Tours ({count}/3)",
+    "compareNow": "Compare Now",
+    "clear": "Clear",
+    "modalTitle": "Side-by-Side Tour Comparison",
+    "modalSubtitle": "Compare duration, starting cities, group size, and estimated per-person pricing.",
+    "travelersNote": "Calculated for {count} travelers",
+    "rows": {
+      "price": "Starting price",
+      "perPerson": "Approx. per person",
+      "duration": "Duration",
+      "startCity": "Departure hubs",
+      "minPeople": "Minimum group",
+      "startTime": "Departure time",
+      "highlights": "Key highlights",
+      "includes": "Included"
+    },
+    "viewTour": "View Tour",
+    "bookNow": "Book Now",
+    "remove": "Remove"
+  },
+  "Calendar": {
+    "label": "Preferred date & Georgia season guide",
+    "selectDate": "Choose a date",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "clear": "Clear",
+    "weekdays": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    "seasons": {
+      "winter": {
+        "badge": "Winter & Ski Season",
+        "tip": "Great for Goderdzi & Gudauri snow, Batumi botanical walks, and thermal sulfur baths."
+      },
+      "spring": {
+        "badge": "Spring Bloom Season",
+        "tip": "Ideal mild weather for Kakheti, Tbilisi, waterfalls, and botanical gardens with fewer crowds."
+      },
+      "summer": {
+        "badge": "Peak Summer & High Alps",
+        "tip": "Warm Black Sea coast plus open high-mountain passes to Svaneti, Bakhmaro & Kazbegi."
+      },
+      "autumn": {
+        "badge": "Velvet & Harvest Season",
+        "tip": "Rtveli grape harvest in Kakheti, golden foliage in Adjara mountains, and comfortable sun."
+      }
+    },
+    "estimateTitle": "Live Group Price Estimator",
+    "perPersonLabel": "Per person",
+    "totalForGroup": "Est. total for {count} travelers",
+    "priceOnRequest": "Custom pricing — confirmed after your inquiry",
+    "bookForTravelers": "Book for {count}"
+  },
+  "QuickChat": {
+    "buttonLabel": "Quick Chat",
+    "closeLabel": "Close chat menu",
+    "title": "Chat with Local Experts",
+    "subtitle": "Direct support from our Batumi team — zero bots, real local drivers & guides.",
+    "responseBadge": "Usually replies in ~15 min",
+    "whatsappAction": "Chat on WhatsApp",
+    "callAction": "Call +995 555 33 88 07",
+    "emailAction": "Email Us",
+    "telegramAction": "Message on Telegram",
+    "wechatAction": "Copy WeChat ID",
+    "wechatCopied": "WeChat ID copied!",
+    "quickFormToggle": "Or leave a quick message here",
+    "quickFormName": "Your name",
+    "quickFormEmail": "Email address",
+    "quickFormMessage": "Ask about dates, airport pickup, or group pricing...",
+    "quickFormSend": "Send Message",
+    "quickFormSuccess": "Message sent! We'll reply shortly.",
+    "quickFormError": "Please check your name, email, and message.",
+    "contextMessages": {
+      "home": "Hello! I'm planning a trip to Georgia and would love recommendations.",
+      "tours": "Hello! I'm browsing your tours in Georgia and have a quick question.",
+      "tourDetail": "Hello! I'm looking at \"{page}\" and would like to check availability and pricing.",
+      "excursions": "Hello! I'm looking at school excursions in Georgia and need details for a group.",
+      "excursionDetail": "Hello! I'm interested in \"{page}\" for a school/group excursion.",
+      "transfers": "Hello! I need an airport transfer in Georgia and would like to confirm vehicle availability.",
+      "winter": "Hello! I'm interested in your Goderdzi Winter Tour from Batumi.",
+      "places": "Hello! I'm exploring \"{page}\" on your site and want to plan a visit.",
+      "default": "Hello! I have a question about a trip in Georgia ({page})."
+    }
+  },
+  "LeadCapture": {
+    "badge": "Free 15-Minute Planning Help",
+    "title": "Not Ready to Book Yet? Get a Custom Georgia Plan",
+    "subtitle": "Tell us where you land, how many days you have, and your group size — our local team will send back a realistic route + price estimate with zero obligation.",
+    "arrivalLabel": "Where are you arriving?",
+    "arrivalOptions": {
+      "batumi": "Batumi (BUS)",
+      "kutaisi": "Kutaisi (KUT)",
+      "tbilisi": "Tbilisi (TBS)",
+      "unsure": "Not sure yet"
+    },
+    "daysLabel": "Days in Georgia",
+    "daysOptions": {
+      "1-3": "1–3 days",
+      "4-6": "4–6 days",
+      "7+": "7+ days"
+    },
+    "travelersLabel": "Travelers",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "Email for itinerary",
+    "contactPlaceholder": "WhatsApp / phone (optional)",
+    "submitCta": "Get Free Custom Plan",
+    "whatsappCta": "Send Specs via WhatsApp",
+    "submitting": "Sending...",
+    "successTitle": "Request received!",
+    "successBody": "Our local planner will send a tailored day-by-day route and transparent quote to your inbox.",
+    "error": "Please enter your name and a valid email, or use WhatsApp for instant help.",
+    "privacyNote": "No spam, no prepayment required — reply only if you like the plan."
+  },
+  "SuggestDestination": {
+    "badge": "Community Wishlist",
+    "title": "Suggest Where We Should Add a Tour or Excursion",
+    "subtitle": "Tell us which town, canyon, village, or hidden landmark in Georgia you want us to cover next — drop an optional pin on the real map and vote on traveler ideas.",
+    "kindLabel": "Type of trip",
+    "kinds": {
+      "tour": "Tour",
+      "excursion": "School Excursion"
+    },
+    "regionLabel": "Region",
+    "otherRegion": "Other / Nationwide",
+    "locationLabel": "Place or landmark name",
+    "locationPlaceholder": "e.g. Shatili (Khevsureti), Vardzia, Algeti Canyon...",
+    "startCityLabel": "Preferred departure city",
+    "startCities": {
+      "batumi": "Batumi",
+      "kutaisi": "Kutaisi",
+      "tbilisi": "Tbilisi",
+      "any": "Flexible"
+    },
+    "mapPinToggle": "Drop pin on Georgia map (optional)",
+    "mapPinHint": "Click anywhere on the Georgia map below to mark the exact location:",
+    "mapPinSelected": "Pinned: {lat}, {lng}",
+    "clearPin": "Clear pin",
+    "descriptionLabel": "Why should we add this place or what would you like included?",
+    "descriptionPlaceholder": "Mention ideal duration, sights to visit, student age group or travel season...",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g. Nino / Alex",
+    "emailLabel": "Email (optional — only to notify you if added)",
+    "emailPlaceholder": "your@email.com",
+    "submitCta": "Submit Suggestion",
+    "submitting": "Submitting...",
+    "successTitle": "Thank you! Your idea is now on the board.",
+    "successBody": "Travelers can upvote it below and our team reviews every request for upcoming routes.",
+    "error": "Please enter a place name, short description, and your name.",
+    "communityTitle": "Requested Places & Traveler Votes",
+    "communitySubtitle": "Upvote places you would love to visit with Tour Provider Georgia.",
+    "filterAll": "All",
+    "filterTours": "Tours",
+    "filterExcursions": "Excursions",
+    "emptyTitle": "Be the first to suggest a new route!",
+    "emptyBody": "Use the form or map pin on the left to request a destination in Georgia for future tours or school excursions.",
+    "voteCta": "Upvote",
+    "votedCta": "Upvoted",
+    "votesCount": "{count}",
+    "pinnedBadge": "Map pin",
+    "statuses": {
+      "pending": "Requested",
+      "planned": "In Planning",
+      "added": "Now Available"
+    }
   }
 }

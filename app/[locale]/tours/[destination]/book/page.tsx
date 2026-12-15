@@ -1,5 +1,6 @@
 import CatalogBookingPage from "@/components/CatalogBookingPage";
 import { isTourDestination } from "@/data/tour-destinations";
+import { isEurTour } from "@/data/tours";
 import { resolveTourBookingOptions } from "@/data/tours/booking-options";
 import { buildPageMetadata } from "@/lib/seo";
 import type { AppLocale } from "@/i18n/routing";
@@ -65,6 +66,8 @@ export default async function TourBookRoute({ params }: Props) {
       itemTitle={content.title}
       backHref={`/tours/${tour.id}`}
       bookingOptions={bookingOptions}
+      priceFrom={tour.meta.priceFrom}
+      baseCurrency={isEurTour(tour.id) ? "EUR" : "GEL"}
       tone="mint"
     />
   );

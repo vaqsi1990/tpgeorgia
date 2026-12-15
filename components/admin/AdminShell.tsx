@@ -9,6 +9,7 @@ const nav = [
   { href: "/admin/analytics", label: "ანალიტიკა" },
   { href: "/admin/bookings", label: "ჯავშნები" },
   { href: "/admin/reviews", label: "რევიუები" },
+  { href: "/admin/suggestions", label: "შეთავაზებები" },
   { href: "/admin/tours", label: "ტურები" },
   { href: "/admin/excursions", label: "ექსკურსიები" },
   { href: "/admin/blog", label: "ბლოგი" },

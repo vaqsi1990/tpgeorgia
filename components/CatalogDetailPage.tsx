@@ -1,6 +1,8 @@
 import CatalogDetailGallery from "@/components/CatalogDetailGallery";
+import DetailPriceEstimator from "@/components/DetailPriceEstimator";
 import WhatsAppBookButton from "@/components/WhatsAppBookButton";
 import { getTourCoverImage } from "@/lib/catalog-images";
+import type { BaseCurrency } from "@/lib/currency";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
@@ -11,6 +13,8 @@ type MetaItem = {
 };
 
 type CatalogDetailPageProps = {
+  itemId: string;
+  itemHref: string;
   backHref: string;
   backLabel: string;
   title: string;
@@ -20,6 +24,9 @@ type CatalogDetailPageProps = {
   exclusiveLabel?: string;
   isExclusive?: boolean;
   priceLabel?: React.ReactNode;
+  priceFrom?: number;
+  baseCurrency?: BaseCurrency;
+  minPeople?: number;
   meta: MetaItem[];
   images: string[];
   imageAlt: string;
@@ -30,6 +37,8 @@ type CatalogDetailPageProps = {
 };
 
 export default function CatalogDetailPage({
+  itemId,
+  itemHref,
   backHref,
   backLabel,
   title,
@@ -39,6 +48,9 @@ export default function CatalogDetailPage({
   exclusiveLabel,
   isExclusive = false,
   priceLabel,
+  priceFrom = 0,
+  baseCurrency = "GEL",
+  minPeople = 1,
   meta,
   images,
   imageAlt,
@@ -143,22 +155,18 @@ export default function CatalogDetailPage({
             ) : null}
 
             <div className="space-y-3 p-5 sm:p-6">
-              <Link
-                href={bookHref}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] py-3.5 text-[16px] md:text-[18px] font-medium text-white shadow-[0_4px_20px_rgba(56,171,138,0.35)] transition-all hover:bg-[#DC2626] hover:shadow-[0_6px_28px_rgba(56,171,138,0.4)]"
-              >
-                {bookLabel}
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+              <DetailPriceEstimator
+                itemId={itemId}
+                bookingType={bookingType}
+                title={title}
+                itemHref={itemHref}
+                bookHref={bookHref}
+                bookLabel={bookLabel}
+                priceFrom={priceFrom}
+                baseCurrency={baseCurrency}
+                minPeople={minPeople}
+                subtitle={subtitle}
+              />
               <WhatsAppBookButton
                 itemTitle={title}
                 bookingType={bookingType}

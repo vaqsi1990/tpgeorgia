@@ -1,4 +1,5 @@
 import DestinationsCarousel from "@/components/DestinationsCarousel";
+import GeorgiaMap from "@/components/GeorgiaMap";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
 import { getLocale } from "next-intl/server";
@@ -23,6 +24,8 @@ export default async function Destinations() {
           description={t("description")}
           className="mb-4 sm:mb-6"
         />
+
+        <GeorgiaMap className="mb-8 sm:mb-10" />
 
         <DestinationsCarousel places={places} />
       </div>

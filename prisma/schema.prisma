@@ -261,3 +261,31 @@ model PlaceAttractionTranslation {
   @@unique([attractionId, locale])
   @@map("place_attraction_translations")
 }
+
+enum SuggestionStatus {
+  pending
+  planned
+  added
+  archived
+}
+
+/// Visitor suggestions for new tours or school excursions
+model DestinationSuggestion {
+  id           String           @id @default(cuid())
+  kind         BookingType
+  region       String
+  locationName String
+  startCity    String           @default("any")
+  description  String
+  authorName   String
+  authorEmail  String?
+  mapLat       Float?
+  mapLng       Float?
+  votes        Int              @default(1)
+  status       SuggestionStatus @default(pending)
+  locale       Locale?
+  createdAt    DateTime         @default(now())
+
+  @@index([status, votes(sort: Desc), createdAt(sort: Desc)])
+  @@map("destination_suggestions")
+}

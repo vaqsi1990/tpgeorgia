@@ -75,6 +75,8 @@ export default async function ExcursionDetailPage({
       </div>
 
       <CatalogDetailPage
+        itemId={excursion.id}
+        itemHref={`/excursions/${excursion.id}`}
         backHref="/excursions"
         backLabel={t("backToCatalog")}
         title={content.title}
@@ -82,6 +84,8 @@ export default async function ExcursionDetailPage({
         popularLabel={t("popularBadge")}
         isPopular={meta.popular}
         priceLabel={priceNode}
+        priceFrom={meta.priceFrom}
+        baseCurrency="GEL"
         meta={detailMeta}
         images={excursion.images}
         imageAlt={content.title}

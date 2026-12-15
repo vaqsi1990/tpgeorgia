@@ -1,5 +1,6 @@
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import TransferCalculator from "@/components/TransferCalculator";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import dynamic from "next/dynamic";
@@ -46,6 +47,7 @@ export default async function Transfers() {
           description={t("description")}
           className="mb-4 sm:mb-6"
         />
+        <TransferCalculator compact />
         <TransfersList />
         <div className="mt-6 flex justify-center">
           <Link

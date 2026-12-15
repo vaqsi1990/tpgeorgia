@@ -1,12 +1,35 @@
 "use client";
 
+import AvailabilityCalendar from "@/components/AvailabilityCalendar";
+import { useCurrency } from "@/components/CurrencyProvider";
 import type { TourBookingOption } from "@/data/tour-content";
 import type { AppLocale } from "@/i18n/routing";
+import {
+  convertCurrencyAmount,
+  formatCurrencyAmount,
+  type BaseCurrency,
+} from "@/lib/currency";
 import { GEORGIA_IANA_TIME_ZONE } from "@/lib/georgia-time";
 import { buildWhatsAppUrl } from "@/lib/whatsapp-booking";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState, type FormEvent } from "react";
+import {
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { FaWhatsapp } from "react-icons/fa";
+
+const emptySubscribe = () => () => {};
+function getUrlPeopleSnapshot(): string {
+  const param = new URLSearchParams(window.location.search).get("people");
+  if (!param) return "";
+  const n = Number.parseInt(param, 10);
+  return Number.isInteger(n) && n >= 1 && n <= 500 ? String(n) : "";
+}
+function getServerUrlPeopleSnapshot(): string {
+  return "";
+}
 
 const inputClass =
   "w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-[15px] text-black outline-none transition-[box-shadow,border-color] placeholder:text-black/40 focus:border-[#DC2626] focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]";
@@ -21,6 +44,8 @@ type BookingFormProps = {
   itemId: string;
   itemTitle: string;
   bookingOptions?: TourBookingOption[];
+  priceFrom?: number;
+  baseCurrency?: BaseCurrency;
   onBack?: () => void;
   onSuccess?: () => void;
 };
@@ -58,21 +83,32 @@ export default function BookingForm({
   itemId,
   itemTitle,
   bookingOptions,
+  priceFrom = 0,
+  baseCurrency = "GEL",
   onBack,
   onSuccess,
 }: BookingFormProps) {
   const t = useTranslations("Booking");
+  const tCalendar = useTranslations("Calendar");
   const locale = useLocale() as AppLocale;
+  const { currency } = useCurrency();
+  const urlPeopleCount = useSyncExternalStore(
+    emptySubscribe,
+    getUrlPeopleSnapshot,
+    getServerUrlPeopleSnapshot,
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
-  const [peopleCount, setPeopleCount] = useState("");
+  const [peopleOverride, setPeopleOverride] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [selectedRouteId, setSelectedRouteId] = useState("");
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [createdBookingId, setCreatedBookingId] = useState("");
+
+  const peopleCount = peopleOverride ?? urlPeopleCount;
 
   const todayDate = useMemo(
     () =>
@@ -408,22 +444,18 @@ export default function BookingForm({
 
         <div>
           <label
-            htmlFor="booking-date"
             className="mb-1.5 block text-[16px] font-medium md:text-[18px]"
           >
             {t("dateLabel")}
           </label>
-          <input
-            id="booking-date"
-            type="date"
-            min={todayDate}
-            disabled={isSubmitting}
+          <AvailabilityCalendar
             value={preferredDate}
-            onChange={(e) => {
-              setPreferredDate(e.target.value);
+            minDate={todayDate}
+            disabled={isSubmitting}
+            onChange={(nextDate) => {
+              setPreferredDate(nextDate);
               setSubmitState("idle");
             }}
-            className={inputClass}
           />
         </div>
 
@@ -442,12 +474,30 @@ export default function BookingForm({
             disabled={isSubmitting}
             value={peopleCount}
             onChange={(e) => {
-              setPeopleCount(e.target.value);
+              setPeopleOverride(e.target.value);
               setSubmitState("idle");
             }}
             placeholder={t("peoplePlaceholder")}
             className={inputClass}
           />
+          {priceFrom > 0 && Number.parseInt(peopleCount, 10) > 0 ? (() => {
+            const count = Number.parseInt(peopleCount, 10);
+            const totalConverted = convertCurrencyAmount(
+              priceFrom * count,
+              baseCurrency,
+              currency,
+            );
+            return (
+              <p className="mt-1.5 text-[13px] font-semibold text-[#0f4f4f]">
+                {tCalendar("totalForGroup", { count })}:{" "}
+                {totalConverted.isApproximate ? "~" : ""}
+                {formatCurrencyAmount(
+                  totalConverted.amount,
+                  totalConverted.currency,
+                )}
+              </p>
+            );
+          })() : null}
         </div>
       </div>
 

@@ -93,7 +93,14 @@ async function fetchText(path) {
     titles.set(title, r.path);
   }
 
-  // Verify Winter page includes on-site booking form and EUR tour price header fix
+  // Verify Winter page, EUR tour, and new interactive sections
+  const enHomeRes = await fetchText("/en");
+  assert(enHomeRes.body.includes("id=\"finder-interest\""), "/en missing Hero Trip Finder");
+  assert(enHomeRes.body.includes("id=\"georgia-map\""), "/en missing Interactive Georgia Map");
+  assert(enHomeRes.body.includes("id=\"suggest-destination\""), "/en missing Suggest Destination section");
+  assert(enHomeRes.body.includes("id=\"custom-itinerary\""), "/en missing Custom Itinerary Lead Capture");
+  const enTransfersRes = await fetchText("/en/transfers");
+  assert(enTransfersRes.body.includes("id=\"transfer-calculator\""), "/en/transfers missing Transfer Calculator");
   const winterRes = await fetchText("/en/winter");
   assert(winterRes.body.includes("id=\"winter-booking\""), "/en/winter missing on-site booking section");
   const eurTourRes = await fetchText("/en/tours/caucasus-odyssey-12day");
@@ -116,6 +123,10 @@ async function fetchText(path) {
 
   const apiRes = await fetchText("/api/catalog/tours");
   assert((apiRes.headers.get("x-robots-tag") || "").includes("noindex"), "API missing X-Robots-Tag noindex");
+
+  const suggestionsApiRes = await fetchText("/api/suggestions");
+  assert(suggestionsApiRes.status === 200, `/api/suggestions status=${suggestionsApiRes.status}`);
+  assert((suggestionsApiRes.headers.get("x-robots-tag") || "").includes("noindex"), "/api/suggestions missing X-Robots-Tag noindex");
 
   for (const p of ["/en/tours/non-existent-slug-xyz", "/en/places/non-existent-place-xyz"]) {
     const res = await fetchText(p);

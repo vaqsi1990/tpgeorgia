@@ -39,3 +39,8 @@ export function revalidateReviews(): void {
   revalidatePath("/[locale]/excursions/[id]", "page");
   revalidatePath("/[locale]/experiences/[experience]", "page");
 }
+
+export function revalidateSuggestions(): void {
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/places", "page");
+}

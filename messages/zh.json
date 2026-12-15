@@ -867,5 +867,393 @@
     "label": "显示货币",
     "native": "原价",
     "approxNote": "约合汇率"
+  },
+  "TripFinder": {
+    "title": "一键筛选您的格鲁吉亚理想行程",
+    "interestLabel": "我想预订",
+    "interests": {
+      "tours": "精选旅游",
+      "excursions": "学校研学",
+      "transfers": "机场接送",
+      "winter": "冬季滑雪"
+    },
+    "cityLabel": "出发城市",
+    "allCities": "不限城市",
+    "cities": {
+      "batumi": "巴统",
+      "tbilisi": "第比利斯",
+      "kutaisi": "库塔伊西"
+    },
+    "durationLabel": "行程天数",
+    "allDurations": "不限时长",
+    "durations": {
+      "short": "8 小时以内",
+      "longDay": "整日游 (9–14 小时)",
+      "multiDay": "多日深度游"
+    },
+    "travelersLabel": "出行人数",
+    "matchesCount": "共 {count} 个匹配方案",
+    "transferHint": "7 条一口价机场接送路线",
+    "winterHint": "戈代尔齐雪山与阿贾拉冬季套餐",
+    "submitCta": "查看匹配行程",
+    "openTransfersCta": "打开接送计算器",
+    "openWinterCta": "查看冬季线路"
+  },
+  "TransferCalc": {
+    "badge": "在线接送估价",
+    "title": "计算您的机场接送价格",
+    "subtitle": "选择抵达机场、目的地、乘客人数和单程/往返，立即查看透明一口价。",
+    "airportLabel": "抵达机场",
+    "destinationLabel": "目的地",
+    "passengersLabel": "乘客人数",
+    "passengersUnit": "人",
+    "tripTypeLabel": "行程类型",
+    "oneWay": "单程接送",
+    "roundTrip": "往返接送 (×2)",
+    "vehicleLabel": "选择车型",
+    "recommendedBadge": "推荐车型",
+    "driveTimeLabel": "预计车程",
+    "totalLabel": "一口价总计",
+    "perPersonLabel": "约 {price} / 人",
+    "approxNote": "价格包含机场举牌接机、行李协助及合理等待时间。",
+    "bookCta": "立即预订此接送",
+    "whatsappCta": "WhatsApp 快速确认",
+    "addToTripCta": "加入我的行程单",
+    "addedToTripCta": "已加入行程单",
+    "customRouteHint": "需要第比利斯机场或中途停靠观光？欢迎直接联系我们定制。"
+  },
+  "GeorgiaMap": {
+    "badge": "格鲁吉亚交互地图",
+    "title": "按地区探索格鲁吉亚",
+    "subtitle": "点击地图上的任意地区，查看各城市车程、最佳旅行季节、必去亮点及匹配线路。",
+    "fromBatumi": "距巴统",
+    "fromKutaisi": "距库塔伊西",
+    "fromTbilisi": "距第比利斯",
+    "bestSeason": "最佳季节",
+    "explorePlace": "探索地区攻略",
+    "viewTours": "查看相关旅游",
+    "planCustom": "定制此地区行程",
+    "suggestMissingCta": "推荐想添加的新地点 →",
+    "mapLoading": "正在加载格鲁吉亚交互实景地图...",
+    "selectRegionHint": "点击地图上的任意地区标点",
+    "blackSea": "黑海",
+    "caucasus": "大高加索山脉",
+    "regions": {
+      "adjara": {
+        "name": "阿贾拉与巴统",
+        "tagline": "亚热带黑海海岸、植物悬崖与翠绿山谷",
+        "summary": "我们在巴统的本地大本营将黑海滨海大道与瀑布、古石拱桥和高山酒庄完美串联，车程仅需 40 分钟。",
+        "bestSeason": "5–10 月（海滨）· 全年皆宜",
+        "highlights": [
+          "巴统植物园与历史老城区漫步",
+          "马洪采蒂瀑布与塔玛尔女王石拱桥",
+          "阿贾拉山区葡萄酒品鉴与姆蒂拉拉国家公园"
+        ]
+      },
+      "guria": {
+        "name": "古里亚与巴赫马罗",
+        "tagline": "翡翠茶山、云端高山木屋与静谧黑海",
+        "summary": "宁静原生态的格鲁吉亚西部茶乡，拥有百年茶园、精品家庭酒庄、云海日出高山营地及乌雷基磁性黑沙滩。",
+        "bestSeason": "6–9 月（高山）· 5–10 月",
+        "highlights": [
+          "戈米斯姆塔与巴赫马罗云海日出观景台",
+          "古里亚手工茶园采茶与特色 Chkhaveri 葡萄酒",
+          "谢克韦蒂利珍稀植物园与乌雷基黑沙滩"
+        ]
+      },
+      "samegrelo": {
+        "name": "萨梅格列罗与马尔特维利",
+        "tagline": "翡翠峡谷泛舟、达迪亚尼宫殿与浓郁美食",
+        "summary": "以翡翠色峡谷漂流、溶洞瀑布和热情的明格列尔风味佳肴闻名，从巴统或库塔伊西当日往返非常轻松。",
+        "bestSeason": "4–10 月",
+        "highlights": [
+          "乘小船深入马尔特维利峡谷碧水之间",
+          "祖格迪迪达迪亚尼宫殿博物馆与植物园",
+          "诺卡拉凯维古城遗址、天然温泉与地道美食"
+        ]
+      },
+      "imereti": {
+        "name": "伊梅列季与库塔伊西",
+        "tagline": "地下溶洞奇观、联合国修道院与悬崖栈道",
+        "summary": "库塔伊西国际机场所在的文化中心，拥有璀璨的普罗米修斯溶洞、格拉特修道院以及高空刺激的奥卡采峡谷栈道。",
+        "bestSeason": "3–11 月",
+        "highlights": [
+          "普罗米修斯溶洞梦幻灯光地下溶洞厅",
+          "奥卡采峡谷高空悬崖栈道与金奇哈瀑布",
+          "格拉特修道院与悬崖上的莫察梅塔修道院"
+        ]
+      },
+      "tbilisi": {
+        "name": "第比利斯与姆茨赫塔",
+        "tagline": "百年硫磺浴、雕花木阳台与丝路古城风情",
+        "summary": "充满活力的首都第比利斯融合了硫磺温泉圆顶、纳里卡拉要塞全景与世界遗产古都姆茨赫塔。",
+        "bestSeason": "4–6 月 & 9–11 月",
+        "highlights": [
+          "老城硫磺浴区、和平桥与纳里卡拉缆车夜景",
+          "世界遗产姆茨赫塔：季瓦里修道院与生命之柱大教堂",
+          "索洛拉基历史庭院、门厅与精品酒馆"
+        ]
+      },
+      "kakheti": {
+        "name": "卡赫季葡萄酒河谷",
+        "tagline": "8000 年陶罐 Qvevri 酿酒传承、西格纳吉与雪山河谷",
+        "summary": "格鲁吉亚东部阳光充沛的葡萄酒产区，远眺大高加索雪峰，品尝古老陶罐酒庄佳酿与漫步浪漫山城西格纳吉。",
+        "bestSeason": "5–10 月（9–10 月葡萄丰收季尤佳）",
+        "highlights": [
+          "“爱情之城”西格纳吉古城墙与博德贝修道院",
+          "传统家族 Qvevri 酒窖与齐南达利庄园品鉴",
+          "阿拉扎尼河谷遥望高加索壮丽雪山"
+        ]
+      },
+      "kazbegi": {
+        "name": "卡兹别吉与古多里",
+        "tagline": "格鲁吉亚军事大道、5047 米雪峰与高山圣三一教堂",
+        "summary": "沿着壮美的高加索军事大道途经阿纳努里城堡与古多里，乘越野车登上卡兹别克雪山脚下的格尔盖蒂圣三一教堂。",
+        "bestSeason": "5–10 月（徒步观景）· 12–4 月（冰雪）",
+        "highlights": [
+          "乘 4×4 越野车登顶格尔盖蒂圣三一教堂（2170 米）",
+          "阿纳努里城堡与翡翠色津瓦利水库",
+          "古多里俄格友谊观景台与达里亚利峡谷"
+        ]
+      },
+      "goderdzi": {
+        "name": "戈代尔齐与上阿贾拉",
+        "tagline": "冬季粉雪滑雪、夏季高山绿湖与越野山道",
+        "summary": "海拔 2000 米的阿贾拉高山胜地：冬季享有无拥挤排队的纯净粉雪，夏季可探访绿湖与高山牧场。",
+        "bestSeason": "12–3 月（滑雪）· 7–9 月（高山湖）",
+        "highlights": [
+          "巴统往返戈代尔齐雪场 2 日向导冬季体验",
+          "高山绿湖（Mtsvane Tba）与原生态木屋牧场",
+          "胡洛高空缆车与上阿贾拉传统山村"
+        ]
+      },
+      "svaneti": {
+        "name": "斯瓦涅季与梅斯蒂亚",
+        "tagline": "中世纪石塔村落、高加索冰川与乌树故里",
+        "summary": "联合国世界遗产高加索腹地，保存着古老防卫石塔、什哈拉雪山冰川徒步线路与云端高山古村。",
+        "bestSeason": "6–10 月",
+        "highlights": [
+          "梅斯蒂亚中世纪石塔群与哈茨瓦利滑雪缆车",
+          "欧洲海拔最高常住古村之一乌树故里 (Ushguli)",
+          "查拉阿迪冰川徒步与科鲁尔迪高山湖"
+        ]
+      },
+      "racha": {
+        "name": "拉恰与安布罗劳里",
+        "tagline": "翡翠沙奥里湖、赫万奇卡拉半甜酒与静谧松林",
+        "summary": "隐匿于伊梅列季与大高加索之间的宁静山谷，以沙奥里水库、尼科尔茨明达教堂与知名酒庄闻名。",
+        "bestSeason": "5–10 月",
+        "highlights": [
+          "沙奥里湖森林全景与尼科尔茨明达历史大教堂",
+          "安布罗劳里当地家庭酒庄品尝赫万奇卡拉佳酿",
+          "高山骑马与森林生态步道体验"
+        ]
+      }
+    }
+  },
+  "TripBuilder": {
+    "floatingLabel": "我的行程单",
+    "drawerTitle": "定制您的格鲁吉亚行程",
+    "drawerSubtitle": "将旅游线路、研学和接送加入同一清单，查看团队总价与人均分摊，并可一键分享给同伴。",
+    "emptyTitle": "您的行程单还是空的",
+    "emptySubtitle": "点击任意线路、研学或接送卡片上的“加入行程单”，即可开始搭配专属方案。",
+    "travelersLabel": "同行人数",
+    "estimatedTotal": "预计组合总价",
+    "perPerson": "约 {price} / 人",
+    "priceOnRequestNote": "标有“价格面议”的项目将在定制报价中为您单独核算。",
+    "remove": "移除",
+    "clearAll": "清空清单",
+    "shareLink": "生成链接分享给同伴",
+    "linkCopied": "行程链接已复制！",
+    "sharedBannerTitle": "好友分享的行程方案",
+    "sharedBannerSubtitle": "有人向您分享了 {count} 个已选项目。",
+    "importShared": "导入我的行程单",
+    "dismissShared": "关闭提示",
+    "whatsappCta": "通过 WhatsApp 发送方案",
+    "quoteCta": "通过邮件索取打包报价",
+    "quoteFormTitle": "获取组合打包报价",
+    "namePlaceholder": "您的姓名",
+    "emailPlaceholder": "your@email.com",
+    "notesPlaceholder": "预计出行日期、航班时间、酒店或特殊需求...",
+    "sendQuote": "提交行程报价请求",
+    "sending": "发送中...",
+    "quoteSuccess": "您的组合行程已发送！我们将尽快回复档期确认和套餐报价。",
+    "quoteError": "暂时无法发送，请检查邮箱格式或直接通过 WhatsApp 联系我们。",
+    "saveButton": "加入行程单",
+    "savedButton": "已加入",
+    "itemTypes": {
+      "tour": "旅游线路",
+      "excursion": "学校研学",
+      "transfer": "机场接送",
+      "experience": "特色体验"
+    }
+  },
+  "CompareTours": {
+    "addButton": "加入对比",
+    "addedButton": "已选对比",
+    "maxReached": "最多可同时对比 3 条线路",
+    "barTitle": "线路对比 ({count}/3)",
+    "compareNow": "立即对比",
+    "clear": "清空",
+    "modalTitle": "多条线路横向对比",
+    "modalSubtitle": "并排对比行程时长、出发城市、成团人数及估算人均费用。",
+    "travelersNote": "按 {count} 位游客估算",
+    "rows": {
+      "price": "参考起价",
+      "perPerson": "约合人均",
+      "duration": "行程时长",
+      "startCity": "出发城市",
+      "minPeople": "最少成团",
+      "startTime": "出发时间",
+      "highlights": "行程要点",
+      "includes": "费用包含"
+    },
+    "viewTour": "查看详情",
+    "bookNow": "立即预订",
+    "remove": "移除"
+  },
+  "Calendar": {
+    "label": "选择意向日期与格鲁吉亚季节提示",
+    "selectDate": "选择日期",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "today": "今天",
+    "clear": "清除",
+    "weekdays": ["一", "二", "三", "四", "五", "六", "日"],
+    "seasons": {
+      "winter": {
+        "badge": "冬季与滑雪旺季",
+        "tip": "适合戈代尔齐与古多里滑雪体验、巴统冬季漫步与第比利斯百年硫磺温泉。"
+      },
+      "spring": {
+        "badge": "春季赏花季",
+        "tip": "气候温和舒适，非常适合游览卡赫季酒庄、第比利斯、瀑布与植物园，游客更少。"
+      },
+      "summer": {
+        "badge": "盛夏海滨与高山季",
+        "tip": "黑海海滨温暖宜人，高加索高山公路全面开放，可前往斯瓦涅季、巴赫马罗和卡兹别吉。"
+      },
+      "autumn": {
+        "badge": "金秋采摘与丝绒季",
+        "tip": "卡赫季盛大葡萄丰收节 (Rtveli)、阿贾拉秋叶层林尽染，阳光柔和舒适。"
+      }
+    },
+    "estimateTitle": "团队费用实时估算",
+    "perPersonLabel": "约合人均",
+    "totalForGroup": "{count} 人团队参考总价",
+    "priceOnRequest": "定制报价 — 提交后为您核算精准费用",
+    "bookForTravelers": "预订 ({count} 人)"
+  },
+  "QuickChat": {
+    "buttonLabel": "在线咨询",
+    "closeLabel": "关闭咨询窗口",
+    "title": "联系巴统本地团队",
+    "subtitle": "巴统本地专员直连沟通 —— 非自动机器人，由真实向导与车队团队解答。",
+    "responseBadge": "通常约 15 分钟内回复",
+    "whatsappAction": "WhatsApp 在线聊天",
+    "callAction": "拨打电话 +995 555 33 88 07",
+    "emailAction": "发送邮件",
+    "telegramAction": "通过 Telegram 联系",
+    "wechatAction": "复制微信号",
+    "wechatCopied": "微信号已复制！",
+    "quickFormToggle": "或直接在此留下简短咨询",
+    "quickFormName": "您的姓名",
+    "quickFormEmail": "联系邮箱",
+    "quickFormMessage": "咨询档期、机场接机或团体报价...",
+    "quickFormSend": "发送咨询",
+    "quickFormSuccess": "已发送！我们会尽快回复您。",
+    "quickFormError": "请填写有效的姓名、邮箱和咨询内容。",
+    "contextMessages": {
+      "home": "您好！我计划前往格鲁吉亚旅行，希望咨询行程建议。",
+      "tours": "您好！我正在浏览你们的格鲁吉亚旅游线路，有一些问题想咨询。",
+      "tourDetail": "您好！我正在查看“{page}”，想确认档期与价格。",
+      "excursions": "您好！我想了解格鲁吉亚学校或团体研学路线详情。",
+      "excursionDetail": "您好！我想咨询研学线路“{page}”。",
+      "transfers": "您好！我需要格鲁吉亚机场接送服务，想确认车型与档期。",
+      "winter": "您好！我对巴统出发的戈代尔齐冬季滑雪团很感兴趣。",
+      "places": "您好！我正在浏览目的地“{page}”，希望安排游览行程。",
+      "default": "您好！我想咨询格鲁吉亚旅行相关问题（{page}）。"
+    }
+  },
+  "LeadCapture": {
+    "badge": "免费 15 分钟行程规划",
+    "title": "还在对比攻略？免费获取专属格鲁吉亚行程建议",
+    "subtitle": "选择抵达机场、停留天数和出行人数 —— 我们的本地顾问将为您制定切实可行的路线和预算参考，零预付压力。",
+    "arrivalLabel": "抵达机场城市",
+    "arrivalOptions": {
+      "batumi": "巴统 (BUS)",
+      "kutaisi": "库塔伊西 (KUT)",
+      "tbilisi": "第比利斯 (TBS)",
+      "unsure": "暂未确定"
+    },
+    "daysLabel": "预计停留天数",
+    "daysOptions": {
+      "1-3": "1–3 天",
+      "4-6": "4–6 天",
+      "7+": "7 天及以上"
+    },
+    "travelersLabel": "同行人数",
+    "namePlaceholder": "您的姓名",
+    "emailPlaceholder": "接收方案的邮箱",
+    "contactPlaceholder": "WhatsApp / 电话 / 微信备注（选填）",
+    "submitCta": "免费获取定制方案",
+    "whatsappCta": "直接发送到 WhatsApp",
+    "submitting": "发送中...",
+    "successTitle": "已收到您的规划需求！",
+    "successBody": "我们的本地行程顾问将为您整理每日路线安排和透明报价发送到邮箱。",
+    "error": "请填写您的姓名和有效邮箱，或直接使用 WhatsApp 咨询。",
+    "privacyNote": "无广告骚扰，无需预先付款。"
+  },
+  "SuggestDestination": {
+    "badge": "游客心愿推荐",
+    "title": "告诉我们希望新增哪些旅游或研学目的地",
+    "subtitle": "推荐您最期待我们开通的格鲁吉亚小镇、峡谷或小众景点 —— 可直接在真实地图上标点，并为他人推荐投票。",
+    "kindLabel": "线路类型",
+    "kinds": {
+      "tour": "旅游线路",
+      "excursion": "学校研学"
+    },
+    "regionLabel": "所属地区",
+    "otherRegion": "其他 / 跨地区",
+    "locationLabel": "地点或景点名称",
+    "locationPlaceholder": "例如：沙蒂利 (Shatili)、瓦尔齐亚洞穴古城 (Vardzia)...",
+    "startCityLabel": "期望出发城市",
+    "startCities": {
+      "batumi": "巴统",
+      "kutaisi": "库塔伊西",
+      "tbilisi": "第比利斯",
+      "any": "灵活安排"
+    },
+    "mapPinToggle": "在格鲁吉亚地图上标注位置（选填）",
+    "mapPinHint": "点击下方真实地图任意位置即可放置坐标图钉：",
+    "mapPinSelected": "已标注：{lat}, {lng}",
+    "clearPin": "清除标点",
+    "descriptionLabel": "推荐理由或希望包含哪些体验？",
+    "descriptionPlaceholder": "可说明期望天数、必去景点、学生年龄段或出行季节...",
+    "nameLabel": "您的称呼",
+    "namePlaceholder": "例如：Lin / Alex",
+    "emailLabel": "邮箱（选填，上线时通知您）",
+    "emailPlaceholder": "your@email.com",
+    "submitCta": "提交心愿建议",
+    "submitting": "提交中...",
+    "successTitle": "感谢推荐！您的想法已加入心愿墙。",
+    "successBody": "其他访客可在下方投票支持，我们的团队会定期评估并开发新线路。",
+    "error": "请填写地点名称、推荐说明以及您的称呼。",
+    "communityTitle": "游客推荐目的地与投票榜",
+    "communitySubtitle": "为您最想一起探索的新地点投票支持。",
+    "filterAll": "全部",
+    "filterTours": "旅游线路",
+    "filterExcursions": "学校研学",
+    "emptyTitle": "成为第一位推荐新路线的旅行者！",
+    "emptyBody": "使用左侧表单或在地图上标点，推荐您希望新增的旅游或学校研学目的地。",
+    "voteCta": "投票支持",
+    "votedCta": "已投票",
+    "votesCount": "{count}",
+    "pinnedBadge": "已含地图坐标",
+    "statuses": {
+      "pending": "已收到需求",
+      "planned": "规划开发中",
+      "added": "已正式上线"
+    }
   }
 }

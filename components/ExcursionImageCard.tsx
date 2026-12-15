@@ -2,6 +2,7 @@
 
 import CatalogCardHeroImage from "@/components/CatalogCardHeroImage";
 import FormattedPrice from "@/components/FormattedPrice";
+import TripSaveButton from "@/components/TripSaveButton";
 import type { ItemReviewStats } from "@/lib/review-stats-types";
 import type { ExcursionContent } from "@/data/excursion-content/ka";
 import type { ExcursionMeta } from "@/data/excursions";
@@ -130,15 +131,28 @@ export default function ExcursionImageCard({
           </div>
         ) : null}
 
-        <Link
-          href={href}
-          aria-label={`${content.title} — ${t("showMore")}`}
-          className={`w-full rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-center text-[16px] font-medium text-white transition-colors  md:text-[18px] ${
-            stretchCard ? "mt-auto" : ""
-          }`}
-        >
-          {t("showMore")}
-        </Link>
+        <div className={`space-y-2 ${stretchCard ? "mt-auto" : ""}`}>
+          <TripSaveButton
+            compact
+            className="w-full"
+            item={{
+              id: excursion.id,
+              type: "excursion",
+              title: content.title,
+              href,
+              priceFrom: excursion.priceFrom,
+              baseCurrency: "GEL",
+              meta: durationLabel,
+            }}
+          />
+          <Link
+            href={href}
+            aria-label={`${content.title} — ${t("showMore")}`}
+            className="block w-full rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-center text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] md:text-[18px]"
+          >
+            {t("showMore")}
+          </Link>
+        </div>
       </div>
     </article>
   );

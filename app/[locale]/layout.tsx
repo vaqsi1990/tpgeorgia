@@ -1,7 +1,11 @@
 import type { Viewport } from "next";
 
+import { CompareToursProvider } from "@/components/CompareToursProvider";
+import { CurrencyProvider } from "@/components/CurrencyProvider";
+import FloatingWidgets from "@/components/FloatingWidgets";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { TripBuilderProvider } from "@/components/TripBuilderProvider";
 import SiteJsonLd from "@/components/seo/SiteJsonLd";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { Afacad, Figtree, Geist_Mono } from "next/font/google";
@@ -65,13 +69,18 @@ export default async function LocaleLayout({ children, params }: Props) {
           messages={messages}
           timeZone={GEORGIA_IANA_TIME_ZONE}
         >
-       
-            <div className="relative flex min-h-screen flex-col bg-white">
-              <Header />
-              <div className="flex-1">{children}</div>
-              <Footer />
-            </div>
-        
+          <CurrencyProvider>
+            <TripBuilderProvider>
+              <CompareToursProvider>
+                <div className="relative flex min-h-screen flex-col bg-white">
+                  <Header />
+                  <div className="flex-1">{children}</div>
+                  <Footer />
+                  <FloatingWidgets />
+                </div>
+              </CompareToursProvider>
+            </TripBuilderProvider>
+          </CurrencyProvider>
         </NextIntlClientProvider>
         <Analytics />
       </body>

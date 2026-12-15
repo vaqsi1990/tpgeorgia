@@ -90,6 +90,8 @@ export default async function TourDetailPage({
       </div>
 
       <CatalogDetailPage
+        itemId={tour.id}
+        itemHref={`/tours/${tour.id}`}
         backHref="/tours"
         backLabel={t("backToCatalog")}
         title={content.title}
@@ -99,6 +101,9 @@ export default async function TourDetailPage({
         exclusiveLabel={t("exclusiveBadge")}
         isExclusive={meta.exclusive}
         priceLabel={priceNode}
+        priceFrom={meta.priceFrom}
+        baseCurrency={isEurTour(tour.id) ? "EUR" : "GEL"}
+        minPeople={meta.minPeople}
         meta={detailMeta}
         images={tour.images}
         imageAlt={content.title}

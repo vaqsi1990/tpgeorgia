@@ -4,6 +4,7 @@ import BookingForm from "@/components/BookingForm";
 import WhatsAppBookButton from "@/components/WhatsAppBookButton";
 import type { TourBookingOption } from "@/data/tour-content";
 import { useRouter } from "@/i18n/navigation";
+import type { BaseCurrency } from "@/lib/currency";
 import { useTranslations } from "next-intl";
 
 type CatalogDetailBookingProps = {
@@ -12,6 +13,8 @@ type CatalogDetailBookingProps = {
   itemTitle: string;
   backHref: string;
   bookingOptions?: TourBookingOption[];
+  priceFrom?: number;
+  baseCurrency?: BaseCurrency;
 };
 
 export default function CatalogDetailBooking({
@@ -20,6 +23,8 @@ export default function CatalogDetailBooking({
   itemTitle,
   backHref,
   bookingOptions,
+  priceFrom,
+  baseCurrency,
 }: CatalogDetailBookingProps) {
   const t = useTranslations("Booking");
   const router = useRouter();
@@ -49,6 +54,8 @@ export default function CatalogDetailBooking({
           itemId={itemId}
           itemTitle={itemTitle}
           bookingOptions={bookingOptions}
+          priceFrom={priceFrom}
+          baseCurrency={baseCurrency}
           onBack={() => router.push(backHref)}
         />
       </div>

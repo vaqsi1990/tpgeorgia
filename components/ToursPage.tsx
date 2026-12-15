@@ -1,3 +1,4 @@
+import CustomItineraryBanner from "@/components/CustomItineraryBanner";
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
 import ToursPageContent from "@/components/ToursPageContent";
@@ -72,6 +73,7 @@ export default async function ToursPage({ destination }: ToursPageProps = {}) {
           reviewStats={reviewStats}
           headingLevel="h2"
         />
+        <CustomItineraryBanner className="mt-12 px-0 sm:px-0 lg:px-0" />
       </div>
     </ParallaxSection>
   );
