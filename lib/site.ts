@@ -41,6 +41,15 @@ export const publicPaths = [
   "/places/guria",
   "/places/adjara",
   "/places/samegrelo",
+  "/experiences",
+  "/experiences/horse-riding",
+  "/experiences/cooking-masterclasses",
+  "/experiences/wine-tasting",
+  "/experiences/tea-experiences",
+  "/experiences/traditional-crafts",
+  "/experiences/local-family-experiences",
+  "/experiences/jeep-adventures",
+  "/experiences/boat-yacht-trips",
   "/excursions",
 ] as const;
 

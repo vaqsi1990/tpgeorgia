@@ -17,6 +17,7 @@
     "db:seed:batumi-6n": "tsx scripts/seed-batumi-6n-tours.ts",
     "db:seed:adjara-5n": "tsx scripts/seed-adjara-5n-tour.ts",
     "db:seed:adjara-horseback": "tsx scripts/seed-adjara-forest-horseback-tour.ts",
+    "db:seed:caucasus-odyssey": "tsx scripts/seed-caucasus-odyssey-tour.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

@@ -15,6 +15,7 @@ export const tourIds = [
   "batumi-georgia-discovery-6n",
   "adjara-must-see-5n",
   "adjara-forest-horseback",
+  "caucasus-odyssey-12day",
 ] as const;
 
 export type TourId = (typeof tourIds)[number];
@@ -61,4 +62,11 @@ export const tourMeta: TourMeta[] = [
   { id: "batumi-georgia-discovery-6n", durationKey: "6nights7days", priceFrom: 2076, minPeople: 3, startTime: "10:00" },
   { id: "adjara-must-see-5n", durationKey: "5nights6days", priceFrom: 1150, minPeople: 3, startTime: "10:00" },
   { id: "adjara-forest-horseback", durationKey: "1hour", priceFrom: 100, minPeople: 1 },
+  { id: "caucasus-odyssey-12day", durationKey: "11nights12days", priceFrom: 2390, minPeople: 6 },
 ];
+
+const eurTourIds = new Set<string>(["caucasus-odyssey-12day"]);
+
+export function isEurTour(tourId: string): boolean {
+  return eurTourIds.has(tourId);
+}

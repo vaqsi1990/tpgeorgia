@@ -29,6 +29,7 @@ type ToursListProps = {
   filters?: TourFilters;
   staggerCards?: boolean;
   reviewStats?: ReviewStatsRecord;
+  experienceHighlights?: Record<string, string>;
 };
 
 export default function ToursList({
@@ -38,6 +39,7 @@ export default function ToursList({
   filters = defaultTourFilters,
   staggerCards = false,
   reviewStats,
+  experienceHighlights,
 }: ToursListProps = {}) {
   const t = useTranslations("Tours");
   const locale = useLocale();
@@ -89,6 +91,7 @@ export default function ToursList({
         href={`/tours/${item.tour.id}`}
         reviewStats={stats}
         showTopBadge={showTopBadge}
+        experienceHighlight={experienceHighlights?.[item.tour.id]}
       />
     );
   });
@@ -125,6 +128,7 @@ export default function ToursList({
                   href={`/tours/${item.tour.id}`}
                   reviewStats={stats}
                   showTopBadge={showTopBadge}
+                  experienceHighlight={experienceHighlights?.[item.tour.id]}
                 />
               </motion.div>
             );

@@ -10,6 +10,15 @@ const tourLinks = [
   { key: "kutaisi", href: "/tours/kutaisi" },
 ] as const;
 
+const siteLinks = [
+  { key: "experiences", href: "/experiences" },
+  { key: "schoolExcursions", href: "/excursions" },
+  { key: "gallery", href: "/gallery" },
+  { key: "about", href: "/about" },
+  { key: "transfers", href: "/#transfers" },
+  { key: "reviews", href: "/#reviews" },
+] as const;
+
 function SocialIcon({
   name,
   href,
@@ -51,7 +60,7 @@ export default async function Footer() {
           className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-36 -translate-x-1/2 -translate-y-1/2 opacity-70 sm:w-44 lg:w-52"
         />
 
-        <div className="relative z-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
+        <div className="relative z-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <div className="space-y-3">
             <p className="font-afacad text-lg font-semibold sm:text-xl">
               {business.name}
@@ -61,11 +70,37 @@ export default async function Footer() {
             </p>
           </div>
 
-          <nav aria-label={t("tourNav")} className="md:px-2 lg:px-4">
+          <nav aria-label={t("siteNav")} className="lg:px-2">
+            <h2 className="mb-3 text-[15px] font-semibold uppercase tracking-wide text-black sm:text-[16px]">
+              {t("siteNav")}
+            </h2>
+            <ul className="space-y-2">
+              {siteLinks.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    className="text-[15px] text-black/80 transition-colors hover:text-brand sm:text-[16px]"
+                  >
+                    {tHeader(`nav.${item.key}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t("tourNav")} className="lg:px-2">
             <h2 className="mb-3 text-[15px] font-semibold uppercase tracking-wide text-black sm:text-[16px]">
               {t("tourNav")}
             </h2>
             <ul className="space-y-2">
+              <li>
+                <Link
+                  href="/tours"
+                  className="text-[15px] text-black/80 transition-colors hover:text-brand sm:text-[16px]"
+                >
+                  {tHeader("nav.tours")}
+                </Link>
+              </li>
               {tourLinks.map((item) => (
                 <li key={item.key}>
                   <Link
@@ -151,6 +186,10 @@ export default async function Footer() {
               </SocialIcon>
             </div>
           </div>
+        </div>
+
+        <div className="relative z-10 mt-8 border-t border-black/10 pt-5 text-center text-[13px] text-black/60">
+          {t("copyright", { year })}
         </div>
       </div>
     </footer>

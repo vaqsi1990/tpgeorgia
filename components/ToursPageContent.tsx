@@ -14,12 +14,16 @@ type ToursPageContentProps = {
   initialDestination?: TourDestination;
   initialTours: StoredTourRecord[];
   reviewStats?: ReviewStatsRecord;
+  cityFilterMode?: "link" | "state";
+  experienceHighlights?: Record<string, string>;
 };
 
 export default function ToursPageContent({
   initialDestination,
   initialTours,
   reviewStats,
+  cityFilterMode = "link",
+  experienceHighlights,
 }: ToursPageContentProps) {
   const baselineFilters = useMemo<TourFilters>(
     () => ({
@@ -43,6 +47,7 @@ export default function ToursPageContent({
             onChange={setFilters}
             catalog={initialTours}
             baselineFilters={baselineFilters}
+            cityFilterMode={cityFilterMode}
           />
           <Image
             src="/bgimages/church.png"
@@ -59,6 +64,7 @@ export default function ToursPageContent({
           initialTours={initialTours}
           filters={filters}
           reviewStats={reviewStats}
+          experienceHighlights={experienceHighlights}
         />
       </FadeUp>
     </div>

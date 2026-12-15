@@ -98,6 +98,7 @@
     "durationDays": "{days} days / {nights} nights",
     "price": "Price",
     "priceFrom": "From {price} GEL",
+    "priceFromEur": "From €{price}",
     "priceOnRequest": "Price on request",
     "popularBadge": "Top",
     "exclusiveBadge": "Exclusive",
@@ -546,6 +547,8 @@
       "label": "Photo gallery"
     },
     "imageAlt": "Georgia travel photo {number}",
+    "viewFullGallery": "View full gallery",
+    "morePhotos": "+{count} photos",
     "lightbox": {
       "close": "Close",
       "prev": "Previous image",
@@ -726,6 +729,17 @@
       "about": "About",
       "pages": "Pages",
       "destinations": "Destinations",
+      "experiences": "Experiences",
+      "experiencesDropdown": {
+        "horse-riding": "Horse Riding",
+        "cooking-masterclasses": "Cooking Masterclasses",
+        "wine-tasting": "Wine Tasting",
+        "tea-experiences": "Tea Experiences",
+        "traditional-crafts": "Traditional Crafts",
+        "local-family-experiences": "Local Family Experiences",
+        "jeep-adventures": "Jeep Adventures",
+        "boat-yacht-trips": "Boat & Yacht Trips"
+      },
       "tours": "Tours",
       "toursDropdown": {
         "batumi": "Batumi",
@@ -738,6 +752,50 @@
       "schoolExcursions": "School Excursions",
       "blogs": "Blogs",
       "contact": "Contact"
+    }
+  },
+  "Experiences": {
+    "title": "Experiences",
+    "description": "Handpicked ways to experience Georgia and the South Caucasus — from horseback trails and family kitchens to qvevri cellars, mountain jeeps, and coastal yacht trips.",
+    "backToAll": "All experiences",
+    "allExperiences": "All experiences",
+    "explore": "Explore tours",
+    "tourCount": "{count, plural, one {# tour} other {# tours}}",
+    "emptyCategory": "No tours are currently listed under this experience.",
+    "browseAllTours": "Browse all tours",
+    "items": {
+      "horse-riding": {
+        "title": "Horse Riding",
+        "description": "Ride along forested mountain trails in Adjara and untouched alpine valleys in hidden Racha with experienced local guides."
+      },
+      "cooking-masterclasses": {
+        "title": "Cooking Masterclasses",
+        "description": "Roll up your sleeves for hands-on workshops — stretch Megrelian elarji, craft Georgian sweets, or prepare regional dishes with local hosts."
+      },
+      "wine-tasting": {
+        "title": "Wine Tasting",
+        "description": "Discover 8,000 years of qvevri winemaking in family cellars across Adjara, Kakheti, and beyond with traditional Georgian hospitality."
+      },
+      "tea-experiences": {
+        "title": "Tea Experiences",
+        "description": "Visit western Georgia's historic tea plantations, explore centuries-old cultivation traditions, and taste five distinct local tea varieties."
+      },
+      "traditional-crafts": {
+        "title": "Traditional Crafts",
+        "description": "Step inside artisan workshops — from Machakhela's historic gunsmith heritage and woodcarving to colourful Sheki shebeke stained glass."
+      },
+      "local-family-experiences": {
+        "title": "Local Family Experiences",
+        "description": "Share authentic homemade lunches, stories, and warm family hospitality in traditional village homes and ethno houses."
+      },
+      "jeep-adventures": {
+        "title": "Jeep Adventures",
+        "description": "Venture off the beaten track in 4×4 vehicles to remote mountain passes, alpine lakes, highland Adjara villages, and Gergeti."
+      },
+      "boat-yacht-trips": {
+        "title": "Boat & Yacht Trips",
+        "description": "Cruise Batumi Bay along the Black Sea coast at sunset or glide by boat through the emerald waters of Martvili Canyon."
+      }
     }
   }
 }

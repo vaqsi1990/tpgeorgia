@@ -98,6 +98,7 @@
     "durationDays": "{days} 天 / {nights} 晚",
     "price": "价格",
     "priceFrom": "{price} 拉里起",
+    "priceFromEur": "€{price} 起",
     "priceOnRequest": "价格面议",
     "popularBadge": "精选",
     "exclusiveBadge": "独家",
@@ -546,6 +547,8 @@
       "label": "照片画廊"
     },
     "imageAlt": "格鲁吉亚旅行照片 {number}",
+    "viewFullGallery": "查看完整画廊",
+    "morePhotos": "+{count} 张照片",
     "lightbox": {
       "close": "关闭",
       "prev": "上一张",
@@ -726,6 +729,17 @@
       "about": "关于我们",
       "pages": "页面",
       "destinations": "目的地",
+      "experiences": "特色体验",
+      "experiencesDropdown": {
+        "horse-riding": "骑马体验",
+        "cooking-masterclasses": "烹饪大师课",
+        "wine-tasting": "葡萄酒品鉴",
+        "tea-experiences": "茶文化体验",
+        "traditional-crafts": "传统手工艺",
+        "local-family-experiences": "当地家庭体验",
+        "jeep-adventures": "吉普车探险",
+        "boat-yacht-trips": "游船与游艇之旅"
+      },
       "tours": "旅游",
       "toursDropdown": {
         "batumi": "巴统",
@@ -738,6 +752,50 @@
       "schoolExcursions": "学校游学",
       "blogs": "博客",
       "contact": "联系我们"
+    }
+  },
+  "Experiences": {
+    "title": "特色体验",
+    "description": "以地道方式感受格鲁吉亚与南高加索——从山林骑马与家庭烹饪工坊，到陶罐葡萄酒庄、越野吉普探险与海上游艇巡游。",
+    "backToAll": "全部体验",
+    "allExperiences": "全部体验",
+    "explore": "探索行程",
+    "tourCount": "{count} 条行程",
+    "emptyCategory": "该体验分类下暂无行程。",
+    "browseAllTours": "浏览全部行程",
+    "items": {
+      "horse-riding": {
+        "title": "骑马体验",
+        "description": "在经验丰富的当地向导带领下，骑马穿越阿贾拉森林小径与拉查原始高山草甸。"
+      },
+      "cooking-masterclasses": {
+        "title": "烹饪大师课",
+        "description": "亲手参与当地美食工坊——制作明格列尔拉丝玉米糕 Elarji、传统格鲁吉亚甜点与地方风味佳肴。"
+      },
+      "wine-tasting": {
+        "title": "葡萄酒品鉴",
+        "description": "走进阿贾拉与卡赫季的家庭酒庄，了解拥有 8000 年历史的 qvevri 陶罐酿酒传统并品尝美酒。"
+      },
+      "tea-experiences": {
+        "title": "茶文化体验",
+        "description": "探访西格鲁吉亚茶园，了解百年制茶传统，并品鉴五种不同风味的当地茶叶。"
+      },
+      "traditional-crafts": {
+        "title": "传统手工艺",
+        "description": "拜访当地匠人工坊——从马查赫拉古枪匠作坊、木雕艺术到舍基绚丽的 shebeke 彩绘木格窗。"
+      },
+      "local-family-experiences": {
+        "title": "当地家庭体验",
+        "description": "走进传统民居与民俗农舍，与当地家庭围桌共享家常午餐，感受热情好客的格鲁吉亚生活。"
+      },
+      "jeep-adventures": {
+        "title": "吉普车探险",
+        "description": "乘坐 4×4 越野车深入阿贾拉高山村落、高原湖泊、高加索山口及卡兹别吉格尔盖蒂教堂。"
+      },
+      "boat-yacht-trips": {
+        "title": "游船与游艇之旅",
+        "description": "傍晚乘游艇巡游巴统海湾欣赏灯火海岸线，或乘小船游览马尔特维利峡谷的翡翠碧水。"
+      }
     }
   }
 }

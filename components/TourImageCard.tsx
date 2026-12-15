@@ -2,7 +2,7 @@
 
 import CatalogCardHeroImage from "@/components/CatalogCardHeroImage";
 import type { TourContent } from "@/data/tour-content";
-import type { TourMeta } from "@/data/tours";
+import { isEurTour, type TourMeta } from "@/data/tours";
 import type { ItemReviewStats } from "@/lib/review-stats-types";
 import { Link } from "@/i18n/navigation";
 import StarRating from "@/components/StarRating";
@@ -17,6 +17,7 @@ type TourImageCardProps = {
   href: string;
   reviewStats?: ItemReviewStats;
   showTopBadge?: boolean;
+  experienceHighlight?: string;
 };
 
 export default function TourImageCard({
@@ -28,12 +29,15 @@ export default function TourImageCard({
   href,
   reviewStats,
   showTopBadge = tour.popular,
+  experienceHighlight,
 }: TourImageCardProps) {
   const t = useTranslations("Tours");
 
   const priceLabel =
     tour.priceFrom > 0
-      ? t("priceFrom", { price: tour.priceFrom })
+      ? t(isEurTour(tour.id) ? "priceFromEur" : "priceFrom", {
+          price: tour.priceFrom,
+        })
       : t("priceOnRequest");
 
   const durationLabel =
@@ -90,6 +94,16 @@ export default function TourImageCard({
       <div
         className={`flex flex-col px-4 py-4 sm:px-5 sm:py-5 ${stretchCard ? "flex-1" : ""}`}
       >
+        {experienceHighlight ? (
+          <p className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-[#DC2626]/20 bg-[#DC2626]/[0.06] px-3 py-1 text-[13px] font-medium leading-snug text-[#991B1B]">
+            <span
+              className="size-1.5 shrink-0 rounded-full bg-[#DC2626]"
+              aria-hidden
+            />
+            <span>{experienceHighlight}</span>
+          </p>
+        ) : null}
+
         {content.subtitle ? (
           <p className="mb-3 line-clamp-2 text-[15px] text-black/70 md:text-[16px]">
             {content.subtitle}

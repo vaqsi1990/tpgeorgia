@@ -38,6 +38,6 @@ export const toursByDestination: Record<TourDestination, TourId[]> = {
     "adjara-must-see-5n",
     "adjara-forest-horseback",
   ],
-  tbilisi: ["vardzia", "svaneti12day"],
+  tbilisi: ["vardzia", "svaneti12day", "caucasus-odyssey-12day"],
   kutaisi: ["imereti"],
 };

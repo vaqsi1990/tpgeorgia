@@ -21,6 +21,7 @@ type ToursFilterProps = {
   onChange: Dispatch<SetStateAction<TourFilters>>;
   catalog?: StoredTourRecord[];
   baselineFilters?: TourFilters;
+  cityFilterMode?: "link" | "state";
 };
 
 const optionClass = (isActive: boolean) =>
@@ -68,6 +69,7 @@ export default function ToursFilter({
   onChange,
   catalog,
   baselineFilters = defaultTourFilters,
+  cityFilterMode = "link",
 }: ToursFilterProps) {
   const t = useTranslations("Tours");
   const tHeader = useTranslations("Header");
@@ -98,6 +100,16 @@ export default function ToursFilter({
     "longDay",
     "multiDay",
   ];
+
+  const availableDestinations = useMemo(
+    () =>
+      cityFilterMode === "state" && catalog
+        ? tourDestinationIds.filter((dest) =>
+            catalog.some((tour) => tour.destinations.includes(dest)),
+          )
+        : [...tourDestinationIds],
+    [cityFilterMode, catalog],
+  );
 
   return (
     <aside
@@ -232,30 +244,65 @@ export default function ToursFilter({
           </p>
         </FilterGroup>
 
-        <FilterGroup label={t("filterCity")}>
-          <div className="flex flex-col gap-2">
-            <Link
-              href="/tours"
-              className={optionClass(filters.destination === "all")}
-            >
-              {t("filterAll")}
-            </Link>
-            {tourDestinationIds.map((destination) => (
-              <Link
-                key={destination}
-                href={`/tours/${destination}`}
-                className={optionClass(filters.destination === destination)}
-              >
-                {tHeader(
-                  `nav.toursDropdown.${destination}` as
-                    | "nav.toursDropdown.batumi"
-                    | "nav.toursDropdown.tbilisi"
-                    | "nav.toursDropdown.kutaisi",
-                )}
-              </Link>
-            ))}
-          </div>
-        </FilterGroup>
+        {cityFilterMode !== "state" || availableDestinations.length > 1 ? (
+          <FilterGroup label={t("filterCity")}>
+            <div className="flex flex-col gap-2">
+              {cityFilterMode === "state" ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChange((prev) => ({ ...prev, destination: "all" }))
+                    }
+                    className={optionClass(filters.destination === "all")}
+                  >
+                    {t("filterAll")}
+                  </button>
+                  {availableDestinations.map((destination) => (
+                    <button
+                      key={destination}
+                      type="button"
+                      onClick={() =>
+                        onChange((prev) => ({ ...prev, destination }))
+                      }
+                      className={optionClass(filters.destination === destination)}
+                    >
+                      {tHeader(
+                        `nav.toursDropdown.${destination}` as
+                          | "nav.toursDropdown.batumi"
+                          | "nav.toursDropdown.tbilisi"
+                          | "nav.toursDropdown.kutaisi",
+                      )}
+                    </button>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/tours"
+                    className={optionClass(filters.destination === "all")}
+                  >
+                    {t("filterAll")}
+                  </Link>
+                  {tourDestinationIds.map((destination) => (
+                    <Link
+                      key={destination}
+                      href={`/tours/${destination}`}
+                      className={optionClass(filters.destination === destination)}
+                    >
+                      {tHeader(
+                        `nav.toursDropdown.${destination}` as
+                          | "nav.toursDropdown.batumi"
+                          | "nav.toursDropdown.tbilisi"
+                          | "nav.toursDropdown.kutaisi",
+                      )}
+                    </Link>
+                  ))}
+                </>
+              )}
+            </div>
+          </FilterGroup>
+        ) : null}
 
         <FilterGroup label={t("filterDuration")}>
           <div className="flex flex-col gap-2">

@@ -1,6 +1,7 @@
 import Blog from "@/components/Blog";
 import Contact from "@/components/Contact";
 import Excursions from "@/components/Excursions";
+import GalleryPreview from "@/components/GalleryPreview";
 import GoogleReviews from "@/components/GoogleReviews";
 import Hero from "@/components/Hero";
 import Tours from "@/components/Tours";
@@ -53,6 +54,7 @@ export default async function HomePage({ params }: Props) {
       <Excursions excursions={excursions} reviewStats={reviewStats} />
       <Transfers />
       <GoogleReviews locale={locale as AppLocale} />
+      <GalleryPreview />
       <Blog posts={blogPosts} />
       <Contact tours={tours} excursions={excursions} />
       

@@ -2,6 +2,7 @@ import CatalogDetailPage from "@/components/CatalogDetailPage";
 import ParallaxSection from "@/components/ParallaxSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import TourDetailPanel from "@/components/TourDetailPanel";
+import { isEurTour } from "@/data/tours";
 import type { AppLocale } from "@/i18n/routing";
 import type { StoredTourRecord } from "@/lib/admin-types";
 import { listPublishedReviewsForItem } from "@/lib/review-db";
@@ -32,7 +33,9 @@ export default async function TourDetailPage({
 
   const priceLabel =
     meta.priceFrom > 0
-      ? t("priceFrom", { price: meta.priceFrom })
+      ? t(isEurTour(tour.id) ? "priceFromEur" : "priceFrom", {
+          price: meta.priceFrom,
+        })
       : t("priceOnRequest");
 
   const detailMeta = [

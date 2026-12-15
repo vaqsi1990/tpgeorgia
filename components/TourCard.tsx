@@ -1,7 +1,7 @@
 "use client";
 
 import type { TourContent } from "@/data/tour-content";
-import type { TourMeta } from "@/data/tours";
+import { isEurTour, type TourMeta } from "@/data/tours";
 import { useTranslations } from "next-intl";
 
 type Props = {
@@ -23,7 +23,9 @@ export default function TourCard({
 
   const priceLabel =
     tour.priceFrom > 0
-      ? t("priceFrom", { price: tour.priceFrom })
+      ? t(isEurTour(tour.id) ? "priceFromEur" : "priceFrom", {
+          price: tour.priceFrom,
+        })
       : t("priceOnRequest");
 
   const durationLabel =
