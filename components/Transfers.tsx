@@ -1,5 +1,6 @@
 import ParallaxSection from "@/components/ParallaxSection";
 import SectionHeader from "@/components/SectionHeader";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -46,6 +47,14 @@ export default async function Transfers() {
           className="mb-4 sm:mb-6"
         />
         <TransfersList />
+        <div className="mt-6 flex justify-center">
+          <Link
+            href="/transfers"
+            className="rounded-xl border border-black/20 bg-white px-7 py-2.5 text-[15px] font-medium text-black shadow-[0_4px_24px_rgba(15,79,79,0.06)] transition-colors hover:bg-brand/5 md:text-[18px]"
+          >
+            {t("viewAll")}
+          </Link>
+        </div>
       </div>
     </ParallaxSection>
   );

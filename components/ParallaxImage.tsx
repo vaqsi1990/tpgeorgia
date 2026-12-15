@@ -12,11 +12,12 @@ import { useRef } from "react";
 type ParallaxImageProps = {
   className?: string;
   wrapperClassName?: string;
-} & Pick<ImageProps, "src" | "alt" | "width" | "height" | "sizes" | "priority">;
+} & Pick<ImageProps, "src" | "alt" | "width" | "height" | "sizes" | "preload">;
 
 export default function ParallaxImage({
   className = "",
   wrapperClassName = "",
+  alt,
   ...imageProps
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,7 +31,7 @@ export default function ParallaxImage({
   return (
     <div ref={ref} className={`overflow-hidden ${wrapperClassName}`}>
       <motion.div style={{ y: reducedMotion ? 0 : y }}>
-        <Image {...imageProps} className={className} />
+        <Image {...imageProps} alt={alt} className={className} />
       </motion.div>
     </div>
   );

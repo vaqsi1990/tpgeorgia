@@ -11,7 +11,7 @@ type Props = {
   params: Promise<{ locale: string; place: string; attraction: string }>;
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return placeIds.flatMap((place) =>

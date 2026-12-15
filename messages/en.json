@@ -578,7 +578,9 @@
       "prev": "Previous image",
       "next": "Next image",
       "counter": "{current} / {total}"
-    }
+    },
+    "loadMore": "Load more photos ({remaining})",
+    "showingCount": "Showing {shown} of {total} photos"
   },
   "Booking": {
     "bookButton": "Book now",
@@ -613,7 +615,15 @@
     "messageOptionalHint": " (optional)",
     "bookingReferenceLabel": "Booking reference",
     "whatsappFollowUp": "Message us on WhatsApp",
-    "whatsappFollowUpMessage": "Hi, I just submitted booking #{bookingId} for \"{program}\"."
+    "whatsappFollowUpMessage": "Hi, I just submitted booking #{bookingId} for \"{program}\".",
+    "trustItems": [
+      "12+ years of trusted local experience",
+      "Certified local guides & safe transport",
+      "Direct booking with fast confirmation"
+    ],
+    "winterFormTitle": "Request this winter tour online",
+    "winterFormSubtitle": "Submit your preferred dates and group size and our team will confirm availability shortly.",
+    "bookOnlineCta": "Book online"
   },
   "Contact": {
     "title": "Contact Us",
@@ -696,8 +706,8 @@
   },
   "Transfers": {
     "metadata": {
-      "title": "Transfers",
-      "description": "Airport transfers to Batumi, Kutaisi, Kobuleti, Ureki and Tbilisi. Sedan, minivan and Sprinter options."
+      "title": "Georgia Airport Transfers — Batumi & Kutaisi Airports",
+      "description": "Fixed-price private airport transfers from Batumi and Kutaisi Airports to Batumi, Kobuleti, Ureki, and Tbilisi. Sedan, minivan, and Sprinter options."
     },
     "title": "Transfers",
     "description": "Comfortable airport transfers to all major destinations in Georgia. Choose your vehicle type and contact us to book.",
@@ -741,7 +751,10 @@
       "kutaisiAirportKobuleti": "Kutaisi Airport → Kobuleti",
       "kutaisiAirportBatumi": "Kutaisi Airport → Batumi",
       "kutaisiAirportTbilisi": "Kutaisi Airport → Tbilisi"
-    }
+    },
+    "viewAll": "View all transfers & booking",
+    "bookingTitle": "Request an airport transfer",
+    "bookingSubtitle": "Select your route and send us your flight details and group size."
   },
   "Footer": {
     "description": "Unforgettable tours and school excursions across Georgia authentic routes, certified guides, and reliable organization.",
@@ -849,5 +862,10 @@
     "browseTours": "Browse tours",
     "browseExcursions": "School excursions",
     "browsePlaces": "Destinations"
+  },
+  "Currency": {
+    "label": "Currency",
+    "native": "Original",
+    "approxNote": "Approximate rate"
   }
 }

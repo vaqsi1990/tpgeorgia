@@ -578,7 +578,9 @@
       "prev": "上一张",
       "next": "下一张",
       "counter": "{current} / {total}"
-    }
+    },
+    "loadMore": "加载更多照片（剩余 {remaining} 张）",
+    "showingCount": "已显示 {shown} / {total} 张照片"
   },
   "Booking": {
     "bookButton": "立即预订",
@@ -613,7 +615,15 @@
     "messageOptionalHint": "（选填）",
     "bookingReferenceLabel": "预订编号",
     "whatsappFollowUp": "通过 WhatsApp 联系我们",
-    "whatsappFollowUpMessage": "您好，我已提交「{program}」的预订请求，编号 #{bookingId}。"
+    "whatsappFollowUpMessage": "您好，我已提交「{program}」的预订请求，编号 #{bookingId}。",
+    "trustItems": [
+      "12 年以上格鲁吉亚本地服务经验",
+      "持证导游与舒适安全车辆",
+      "官方直订，快速确认行程"
+    ],
+    "winterFormTitle": "在线预订冬季之旅",
+    "winterFormSubtitle": "填写您的出行日期与人数，我们的团队将尽快与您确认。",
+    "bookOnlineCta": "在线预订"
   },
   "Contact": {
     "title": "联系我们",
@@ -696,8 +706,8 @@
   },
   "Transfers": {
     "metadata": {
-      "title": "接送服务",
-      "description": "机场接送至巴统、库塔伊西、科布列季、乌雷基和第比利斯。轿车、商务车和 Sprinter。"
+      "title": "格鲁吉亚机场接送 — 巴统机场与库塔伊西机场",
+      "description": "巴统机场和库塔伊西机场至巴统、科布列季、乌雷基和第比利斯的固定价格专车接送服务，提供轿车、商务车和 Sprinter。"
     },
     "title": "接送服务",
     "description": "舒适的机场接送服务，覆盖格鲁吉亚所有主要目的地。选择车型后联系我们预订。",
@@ -741,7 +751,10 @@
       "kutaisiAirportKobuleti": "库塔伊西机场 → 科布列季",
       "kutaisiAirportBatumi": "库塔伊西机场 → 巴统",
       "kutaisiAirportTbilisi": "库塔伊西机场 → 第比利斯"
-    }
+    },
+    "viewAll": "查看全部接送与预订",
+    "bookingTitle": "在线预订机场接送",
+    "bookingSubtitle": "选择您的接送路线并填写航班信息与乘车人数。"
   },
   "Footer": {
     "description": "格鲁吉亚难忘之旅与学校研学--地道路线、持证导游与可靠组织服务。",
@@ -849,5 +862,10 @@
     "browseTours": "浏览旅游",
     "browseExcursions": "学校研学",
     "browsePlaces": "目的地指南"
+  },
+  "Currency": {
+    "label": "显示货币",
+    "native": "原价",
+    "approxNote": "约合汇率"
   }
 }

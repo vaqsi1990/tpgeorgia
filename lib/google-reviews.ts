@@ -108,7 +108,15 @@ export async function getGooglePlaceReviews(
 
   const reviews = [...collected.values()]
     .sort((a, b) => b.publishTime.localeCompare(a.publishTime))
-    .map(({ publishTime: _publishTime, ...review }) => review);
+    .map((item) => ({
+      id: item.id,
+      authorName: item.authorName,
+      authorUrl: item.authorUrl,
+      photoUrl: item.photoUrl,
+      rating: item.rating,
+      text: item.text,
+      relativeTime: item.relativeTime,
+    }));
 
   if (reviews.length === 0) return null;
 

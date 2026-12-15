@@ -3,12 +3,17 @@
 import FadeUp from "@/components/FadeUp";
 import ToursFilter from "@/components/ToursFilter";
 import ToursList from "@/components/ToursList";
-import type { TourDestination } from "@/data/tour-destinations";
-import { defaultTourFilters, type TourFilters } from "@/data/tour-filters";
+import { isTourDestination, type TourDestination } from "@/data/tour-destinations";
+import {
+  defaultTourFilters,
+  type TourDurationFilter,
+  type TourFilters,
+  type TourSortOption,
+} from "@/data/tour-filters";
 import type { StoredTourRecord } from "@/lib/admin-types";
 import type { ReviewStatsRecord } from "@/lib/review-stats-types";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useSyncExternalStore, type SetStateAction } from "react";
 
 type ToursPageContentProps = {
   initialDestination?: TourDestination;
@@ -18,6 +23,57 @@ type ToursPageContentProps = {
   experienceHighlights?: Record<string, string>;
   headingLevel?: "h2" | "h3";
 };
+
+const FILTER_URL_EVENT = "tpgeorgia-tours-filter-url";
+const validDurations = new Set<TourDurationFilter>(["all", "short", "longDay", "multiDay"]);
+const validSorts = new Set<TourSortOption>(["default", "popular", "priceAsc", "priceDesc"]);
+
+function parsePositiveInt(value: string | null): number | null {
+  if (!value || value.trim() === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+}
+
+function parseFiltersFromSearch(
+  search: string,
+  baseline: TourFilters,
+  cityFilterMode: "link" | "state",
+): TourFilters {
+  if (!search) return baseline;
+  const params = new URLSearchParams(search);
+  const durationRaw = params.get("duration") as TourDurationFilter | null;
+  const sortRaw = params.get("sort") as TourSortOption | null;
+  const cityRaw = params.get("city");
+
+  return {
+    destination:
+      cityFilterMode === "state" && cityRaw && isTourDestination(cityRaw)
+        ? cityRaw
+        : baseline.destination,
+    duration: durationRaw && validDurations.has(durationRaw) ? durationRaw : baseline.duration,
+    priceMin: parsePositiveInt(params.get("min")),
+    priceMax: parsePositiveInt(params.get("max")),
+    query: params.get("q") ?? "",
+    sort: sortRaw && validSorts.has(sortRaw) ? sortRaw : baseline.sort,
+  };
+}
+
+function subscribeUrlSearch(callback: () => void): () => void {
+  window.addEventListener("popstate", callback);
+  window.addEventListener(FILTER_URL_EVENT, callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(FILTER_URL_EVENT, callback);
+  };
+}
+
+function getSearchSnapshot(): string {
+  return window.location.search;
+}
+
+function getServerSearchSnapshot(): string {
+  return "";
+}
 
 export default function ToursPageContent({
   initialDestination,
@@ -34,11 +90,51 @@ export default function ToursPageContent({
     }),
     [initialDestination],
   );
-  const [filters, setFilters] = useState<TourFilters>(baselineFilters);
 
-  useEffect(() => {
-    setFilters(baselineFilters);
-  }, [baselineFilters]);
+  const searchString = useSyncExternalStore(
+    subscribeUrlSearch,
+    getSearchSnapshot,
+    getServerSearchSnapshot,
+  );
+
+  const filters = useMemo(
+    () => parseFiltersFromSearch(searchString, baselineFilters, cityFilterMode),
+    [searchString, baselineFilters, cityFilterMode],
+  );
+
+  const setFilters = useCallback(
+    (updater: SetStateAction<TourFilters>) => {
+      const current = parseFiltersFromSearch(
+        window.location.search,
+        baselineFilters,
+        cityFilterMode,
+      );
+      const next = typeof updater === "function" ? updater(current) : updater;
+      const params = new URLSearchParams();
+
+      if (next.query.trim()) params.set("q", next.query);
+      if (next.sort !== baselineFilters.sort) params.set("sort", next.sort);
+      if (next.duration !== baselineFilters.duration) {
+        params.set("duration", next.duration);
+      }
+      if (next.priceMin !== null) params.set("min", String(next.priceMin));
+      if (next.priceMax !== null) params.set("max", String(next.priceMax));
+      if (
+        cityFilterMode === "state" &&
+        next.destination !== baselineFilters.destination
+      ) {
+        params.set("city", next.destination);
+      }
+
+      const qs = params.toString();
+      const nextUrl = qs
+        ? `${window.location.pathname}?${qs}${window.location.hash}`
+        : `${window.location.pathname}${window.location.hash}`;
+      window.history.replaceState(null, "", nextUrl);
+      window.dispatchEvent(new Event(FILTER_URL_EVENT));
+    },
+    [baselineFilters, cityFilterMode],
+  );
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(240px,280px)_1fr] lg:items-start lg:gap-8 xl:gap-10">

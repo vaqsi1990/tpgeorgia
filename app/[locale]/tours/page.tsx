@@ -5,7 +5,7 @@ import { listTours } from "@/lib/catalog-db";
 import { buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 type Props = {
   params: Promise<{ locale: string }>;

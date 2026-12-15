@@ -72,12 +72,12 @@ function StarIcon({
 export default function StarRating(props: StarRatingProps) {
   const t = useTranslations("Reviews");
   const labelId = useId();
+  const [hoverValue, setHoverValue] = useState<number | null>(null);
   const size = props.size ?? "md";
   const starClass = sizeClasses(size);
 
   if (props.mode === "input") {
     const { value, onChange } = props;
-    const [hoverValue, setHoverValue] = useState<number | null>(null);
     const activeValue = hoverValue ?? value;
 
     return (

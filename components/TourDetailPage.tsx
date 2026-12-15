@@ -1,4 +1,5 @@
 import CatalogDetailPage from "@/components/CatalogDetailPage";
+import FormattedPrice from "@/components/FormattedPrice";
 import ParallaxSection from "@/components/ParallaxSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import TourDetailPanel from "@/components/TourDetailPanel";
@@ -39,19 +40,27 @@ export default async function TourDetailPage({
       ? t("durationDays", { days: 12, nights: 11 })
       : t(`durations.${meta.durationKey}` as const);
 
-  const priceLabel =
+  const nativePriceLabel =
     meta.priceFrom > 0
       ? t(isEurTour(tour.id) ? "priceFromEur" : "priceFrom", {
           price: meta.priceFrom,
         })
       : t("priceOnRequest");
 
+  const priceNode = (
+    <FormattedPrice
+      amount={meta.priceFrom}
+      baseCurrency={isEurTour(tour.id) ? "EUR" : "GEL"}
+      nativeText={nativePriceLabel}
+    />
+  );
+
   const detailMeta = [
     ...(meta.startTime
       ? [{ label: t("startTime"), value: meta.startTime }]
       : []),
     { label: t("duration"), value: durationLabel },
-    { label: t("price"), value: priceLabel },
+    { label: t("price"), value: priceNode, isPrice: true },
     ...(meta.minPeople > 0
       ? [
           {
@@ -89,6 +98,7 @@ export default async function TourDetailPage({
         isPopular={meta.popular}
         exclusiveLabel={t("exclusiveBadge")}
         isExclusive={meta.exclusive}
+        priceLabel={priceNode}
         meta={detailMeta}
         images={tour.images}
         imageAlt={content.title}

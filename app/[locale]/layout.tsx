@@ -1,4 +1,5 @@
 import type { Viewport } from "next";
+
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SiteJsonLd from "@/components/seo/SiteJsonLd";
@@ -64,11 +65,13 @@ export default async function LocaleLayout({ children, params }: Props) {
           messages={messages}
           timeZone={GEORGIA_IANA_TIME_ZONE}
         >
-          <div className="relative flex min-h-screen flex-col bg-white">
-            <Header />
-            <div className="flex-1">{children}</div>
-            <Footer />
-          </div>
+       
+            <div className="relative flex min-h-screen flex-col bg-white">
+              <Header />
+              <div className="flex-1">{children}</div>
+              <Footer />
+            </div>
+        
         </NextIntlClientProvider>
         <Analytics />
       </body>

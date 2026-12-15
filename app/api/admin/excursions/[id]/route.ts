@@ -6,6 +6,7 @@ import {
   updateExcursion,
 } from "@/lib/catalog-db";
 import { isValidExcursionInput } from "@/lib/catalog-validators";
+import { revalidateExcursions } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -49,6 +50,7 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const excursion = await updateExcursion(id, { ...body, id });
+    revalidateExcursions();
     return NextResponse.json({ excursion });
   } catch (error) {
     const message =
@@ -79,6 +81,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       );
     }
 
+    revalidateExcursions();
     return NextResponse.json({ excursion });
   } catch (error) {
     const message =
@@ -98,5 +101,6 @@ export async function DELETE(_request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Excursion not found." }, { status: 404 });
   }
 
+  revalidateExcursions();
   return NextResponse.json({ ok: true });
 }

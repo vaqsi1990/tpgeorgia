@@ -1,6 +1,7 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { deleteTour, getTourById, patchTourFlags, updateTour } from "@/lib/catalog-db";
 import { isValidTourInput } from "@/lib/catalog-validators";
+import { revalidateTours } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -43,6 +44,7 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const tour = await updateTour(id, { ...body, id });
+    revalidateTours();
     return NextResponse.json({ tour });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to update tour.";
@@ -74,6 +76,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       return NextResponse.json({ error: "Tour not found." }, { status: 404 });
     }
 
+    revalidateTours();
     return NextResponse.json({ tour });
   } catch (error) {
     const message =
@@ -93,5 +96,6 @@ export async function DELETE(_request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Tour not found." }, { status: 404 });
   }
 
+  revalidateTours();
   return NextResponse.json({ ok: true });
 }

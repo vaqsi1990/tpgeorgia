@@ -18,7 +18,7 @@ const siteLinks = [
   { key: "gallery", href: "/gallery" },
   { key: "blog", href: "/blog" },
   { key: "about", href: "/about" },
-  { key: "transfers", href: "/#transfers" },
+  { key: "transfers", href: "/transfers" },
   { key: "reviews", href: "/#reviews" },
 ] as const;
 

@@ -1,6 +1,7 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createPlace, listPlaces } from "@/lib/places-db";
 import { isValidPlaceInput } from "@/lib/place-validators";
+import { revalidatePlaces } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
     }
 
     const place = await createPlace(body);
+    revalidatePlaces();
     return NextResponse.json({ place }, { status: 201 });
   } catch (error) {
     const message = error instanceof Error ? error.message : "ადგილის შენახვა ვერ მოხერხდა.";

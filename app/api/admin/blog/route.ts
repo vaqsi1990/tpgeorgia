@@ -1,6 +1,7 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createBlogPost, listBlogPosts } from "@/lib/blog-db";
 import { isValidBlogInput } from "@/lib/blog-validators";
+import { revalidateBlog } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
     }
 
     const post = await createBlogPost(body);
+    revalidateBlog();
     return NextResponse.json({ post }, { status: 201 });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to save blog post.";

@@ -59,6 +59,7 @@ export const publicPaths = [
   "/experiences/jeep-adventures",
   "/experiences/boat-yacht-trips",
   "/excursions",
+  "/transfers",
 ] as const;
 
 export type PublicPath = (typeof publicPaths)[number];

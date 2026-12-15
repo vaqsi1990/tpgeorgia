@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
 
 const inputClass =
@@ -19,16 +20,51 @@ type ContactFormProps = {
   tours: ContactCatalogOption[];
   excursions: ContactCatalogOption[];
   transfers: ContactCatalogOption[];
+  initialInquiryType?: InquiryType;
+  initialItemId?: string;
 };
 
-export default function ContactForm({ tours, excursions, transfers }: ContactFormProps) {
+function parseInquiryType(value: string | null): InquiryType {
+  if (value === "tour" || value === "excursion" || value === "transfer") {
+    return value;
+  }
+  return "";
+}
+
+export default function ContactForm({
+  tours,
+  excursions,
+  transfers,
+  initialInquiryType = "",
+  initialItemId = "",
+}: ContactFormProps) {
   const t = useTranslations("Contact");
+  const searchParams = useSearchParams();
+  const topicParam = searchParams.get("topic");
+  const itemParam = searchParams.get("item");
+  const urlKey = `${topicParam ?? ""}:${itemParam ?? ""}`;
+
+  const urlInquiryType = parseInquiryType(topicParam) || initialInquiryType;
+  const urlItemId = itemParam?.trim() || initialItemId;
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [inquiryType, setInquiryType] = useState<InquiryType>("");
-  const [selectedItemId, setSelectedItemId] = useState("");
+  const [selection, setSelection] = useState<{
+    key: string;
+    inquiryType: InquiryType;
+    itemId: string;
+  }>(() => ({
+    key: urlKey,
+    inquiryType: urlInquiryType,
+    itemId: urlItemId,
+  }));
   const [message, setMessage] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+
+  const inquiryType =
+    selection.key === urlKey ? selection.inquiryType : urlInquiryType;
+  const selectedItemId =
+    selection.key === urlKey ? selection.itemId : urlItemId;
 
   const catalogItems = useMemo(() => {
     if (inquiryType === "tour") return tours;
@@ -40,8 +76,7 @@ export default function ContactForm({ tours, excursions, transfers }: ContactFor
   const selectedItem = catalogItems.find((item) => item.id === selectedItemId);
 
   const handleInquiryTypeChange = (value: InquiryType) => {
-    setInquiryType(value);
-    setSelectedItemId("");
+    setSelection({ key: urlKey, inquiryType: value, itemId: "" });
     setSubmitState("idle");
   };
 
@@ -106,8 +141,7 @@ export default function ContactForm({ tours, excursions, transfers }: ContactFor
 
       setName("");
       setEmail("");
-      setInquiryType("");
-      setSelectedItemId("");
+      setSelection({ key: urlKey, inquiryType: initialInquiryType, itemId: "" });
       setMessage("");
       setSubmitState("success");
     } catch {
@@ -214,7 +248,11 @@ export default function ContactForm({ tours, excursions, transfers }: ContactFor
             disabled={!inquiryType || isSubmitting}
             value={selectedItemId}
             onChange={(e) => {
-              setSelectedItemId(e.target.value);
+              setSelection({
+                key: urlKey,
+                inquiryType,
+                itemId: e.target.value,
+              });
               setSubmitState("idle");
             }}
             className={`${inputClass} disabled:cursor-not-allowed disabled:border-black/5 disabled:bg-white disabled:text-black/40 disabled:shadow-[0_2px_12px_rgba(15,79,79,0.04)]`}

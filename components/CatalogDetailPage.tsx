@@ -2,10 +2,12 @@ import CatalogDetailGallery from "@/components/CatalogDetailGallery";
 import WhatsAppBookButton from "@/components/WhatsAppBookButton";
 import { getTourCoverImage } from "@/lib/catalog-images";
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 type MetaItem = {
   label: string;
-  value: string;
+  value: React.ReactNode;
+  isPrice?: boolean;
 };
 
 type CatalogDetailPageProps = {
@@ -17,6 +19,7 @@ type CatalogDetailPageProps = {
   isPopular?: boolean;
   exclusiveLabel?: string;
   isExclusive?: boolean;
+  priceLabel?: React.ReactNode;
   meta: MetaItem[];
   images: string[];
   imageAlt: string;
@@ -35,6 +38,7 @@ export default function CatalogDetailPage({
   isPopular = false,
   exclusiveLabel,
   isExclusive = false,
+  priceLabel,
   meta,
   images,
   imageAlt,
@@ -43,14 +47,16 @@ export default function CatalogDetailPage({
   bookingType,
   children,
 }: CatalogDetailPageProps) {
+  const tBooking = useTranslations("Booking");
+  const trustItems = tBooking.raw("trustItems") as string[];
+
   const galleryImages =
     images.filter((url) => url && url.trim() !== "").length > 0
       ? images.filter((url) => url && url.trim() !== "")
       : [getTourCoverImage([], 0)];
 
-  const priceItem = meta.find((item) =>
-    /₾|GEL|request|მოთხოვნ/i.test(item.value),
-  );
+  const priceItem = meta.find((item) => item.isPrice);
+  const resolvedPrice = priceLabel ?? priceItem?.value;
   const sidebarMeta = priceItem
     ? meta.filter((item) => item !== priceItem)
     : meta;
@@ -113,9 +119,9 @@ export default function CatalogDetailPage({
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="overflow-hidden rounded-[1.75rem] border border-[#38ab8a]/20 bg-gradient-to-br from-white via-white to-[#38ab8a]/[0.06] shadow-[0_12px_48px_rgba(15,79,79,0.1)]">
             <div className="border-b border-[#991B1B] bg-[#DC2626] px-5 py-4 sm:px-6">
-              {priceItem ? (
+              {resolvedPrice ? (
                 <p className="font-afacad text-2xl font-semibold text-white sm:text-[28px]">
-                  {priceItem.value}
+                  {resolvedPrice}
                 </p>
               ) : null}
             </div>
@@ -157,6 +163,18 @@ export default function CatalogDetailPage({
                 itemTitle={title}
                 bookingType={bookingType}
               />
+              {Array.isArray(trustItems) && trustItems.length > 0 ? (
+                <ul className="space-y-1.5 border-t border-black/8 pt-3 text-[13px] text-black/75 sm:text-[14px]">
+                  {trustItems.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="font-semibold text-[#0f4f4f]" aria-hidden>
+                        ✓
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </div>
         </aside>

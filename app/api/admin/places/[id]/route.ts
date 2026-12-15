@@ -6,6 +6,7 @@ import {
   updatePlace,
 } from "@/lib/places-db";
 import { isValidPlaceInput } from "@/lib/place-validators";
+import { revalidatePlaces } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +46,7 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const place = await updatePlace(id, { ...body, id });
+    revalidatePlaces();
     return NextResponse.json({ place });
   } catch (error) {
     const message = error instanceof Error ? error.message : "ადგილის შენახვა ვერ მოხერხდა.";
@@ -77,6 +79,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       );
     }
 
+    revalidatePlaces();
     return NextResponse.json({ place });
   } catch (error) {
     const message =
@@ -97,6 +100,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
     if (!deleted) {
       return NextResponse.json({ error: "ადგილი ვერ მოიძებნა." }, { status: 404 });
     }
+    revalidatePlaces();
     return NextResponse.json({ ok: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : "ადგილის წაშლა ვერ მოხერხდა.";

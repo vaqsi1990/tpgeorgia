@@ -1,8 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+
+const emptySubscribe = () => () => {};
 
 type MetaItem = {
   label: string;
@@ -38,7 +40,11 @@ export default function CatalogDetailModal({
   onBook,
   children,
 }: CatalogDetailModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
@@ -46,10 +52,6 @@ export default function CatalogDetailModal({
     },
     [onClose],
   );
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!isOpen) return;

@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { hreflangMapForPath, localizedUrlForPath, type PagePath } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 type SitemapTarget = {
   pathname: PagePath;
@@ -33,6 +33,7 @@ const staticCoreRoutes: SitemapTarget[] = [
     changeFrequency: "monthly" as const,
   })),
   { pathname: "/places", priority: 0.85, changeFrequency: "weekly" },
+  { pathname: "/transfers", priority: 0.85, changeFrequency: "monthly" },
   { pathname: "/winter", priority: 0.85, changeFrequency: "monthly" },
   { pathname: "/about", priority: 0.7, changeFrequency: "monthly" },
   { pathname: "/gallery", priority: 0.7, changeFrequency: "monthly" },

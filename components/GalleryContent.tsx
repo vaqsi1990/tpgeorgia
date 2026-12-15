@@ -3,6 +3,9 @@
 import { GalleryLightbox } from "@/components/GalleryLightbox";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+const GALLERY_PAGE_SIZE = 20;
 
 type GalleryImage = {
   id: number;
@@ -135,7 +138,10 @@ function GalleryTile({
 
 export default function GalleryContent({ images }: GalleryContentProps) {
   const t = useTranslations("Gallery");
-  const sections = buildGallerySections(images);
+  const [visibleCount, setVisibleCount] = useState(GALLERY_PAGE_SIZE);
+  const visibleImages = images.slice(0, visibleCount);
+  const remaining = Math.max(0, images.length - visibleImages.length);
+  const sections = buildGallerySections(visibleImages);
 
   return (
     <GalleryLightbox
@@ -185,6 +191,12 @@ export default function GalleryContent({ images }: GalleryContentProps) {
                 </button>
               ))}
             </div>
+            <p className="mt-2 font-figtree text-[14px] text-black/60">
+              {t("showingCount", {
+                shown: visibleImages.length,
+                total: images.length,
+              })}
+            </p>
           </aside>
 
           <section aria-label={t("grid.label")} className="space-y-4 sm:space-y-5">
@@ -305,6 +317,21 @@ export default function GalleryContent({ images }: GalleryContentProps) {
                 </div>
               );
             })}
+            {remaining > 0 ? (
+              <div className="pt-4 text-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleCount((count) =>
+                      Math.min(images.length, count + GALLERY_PAGE_SIZE),
+                    )
+                  }
+                  className="inline-flex items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+                >
+                  {t("loadMore", { remaining })}
+                </button>
+              </div>
+            ) : null}
           </section>
         </div>
       )}

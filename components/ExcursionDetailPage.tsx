@@ -1,5 +1,6 @@
 import CatalogDetailPage from "@/components/CatalogDetailPage";
 import ExcursionDetailPanel from "@/components/ExcursionDetailPanel";
+import FormattedPrice from "@/components/FormattedPrice";
 import ParallaxSection from "@/components/ParallaxSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -33,10 +34,18 @@ export default async function ExcursionDetailPage({
   const meta = { id: excursion.id, ...excursion.meta };
 
   const durationLabel = t(`durations.${meta.durationKey}` as const);
-  const priceLabel =
+  const nativePriceLabel =
     meta.priceFrom > 0
       ? t("priceFrom", { price: meta.priceFrom })
       : t("priceOnRequest");
+
+  const priceNode = (
+    <FormattedPrice
+      amount={meta.priceFrom}
+      baseCurrency="GEL"
+      nativeText={nativePriceLabel}
+    />
+  );
 
   const detailMeta = [
     { label: t("duration"), value: durationLabel },
@@ -44,7 +53,7 @@ export default async function ExcursionDetailPage({
       label: t("type"),
       value: `${meta.grades} ${t("grade")} · ${t("cultural")}`,
     },
-    { label: t("price"), value: priceLabel },
+    { label: t("price"), value: priceNode, isPrice: true },
   ];
 
   return (
@@ -72,6 +81,7 @@ export default async function ExcursionDetailPage({
         subtitle={content.highlights[0]}
         popularLabel={t("popularBadge")}
         isPopular={meta.popular}
+        priceLabel={priceNode}
         meta={detailMeta}
         images={excursion.images}
         imageAlt={content.title}

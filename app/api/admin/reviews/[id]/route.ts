@@ -1,5 +1,6 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { deleteReview, updateReview } from "@/lib/review-db";
+import { revalidateReviews } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -67,6 +68,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Review not found." }, { status: 404 });
   }
 
+  revalidateReviews();
   return NextResponse.json({ review });
 }
 
@@ -81,5 +83,6 @@ export async function DELETE(_request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Review not found." }, { status: 404 });
   }
 
+  revalidateReviews();
   return NextResponse.json({ ok: true });
 }

@@ -6,6 +6,7 @@ import {
   updateBlogPost,
 } from "@/lib/blog-db";
 import { isValidBlogInput } from "@/lib/blog-validators";
+import { revalidateBlog } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +49,7 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const post = await updateBlogPost(id, { ...body, id });
+    revalidateBlog();
     return NextResponse.json({ post });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to update blog post.";
@@ -77,6 +79,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       );
     }
 
+    revalidateBlog();
     return NextResponse.json({ post });
   } catch (error) {
     const message =
@@ -96,5 +99,6 @@ export async function DELETE(_request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Blog post not found." }, { status: 404 });
   }
 
+  revalidateBlog();
   return NextResponse.json({ ok: true });
 }

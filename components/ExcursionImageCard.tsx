@@ -1,6 +1,7 @@
 "use client";
 
 import CatalogCardHeroImage from "@/components/CatalogCardHeroImage";
+import FormattedPrice from "@/components/FormattedPrice";
 import type { ItemReviewStats } from "@/lib/review-stats-types";
 import type { ExcursionContent } from "@/data/excursion-content/ka";
 import type { ExcursionMeta } from "@/data/excursions";
@@ -99,7 +100,11 @@ export default function ExcursionImageCard({
             {excursion.grades} {t("grade")} · {t("cultural")}
           </span>
           <span className="shrink-0 whitespace-nowrap text-right font-semibold text-black">
-            {priceLabel}
+            <FormattedPrice
+              amount={excursion.priceFrom}
+              baseCurrency="GEL"
+              nativeText={priceLabel}
+            />
           </span>
         </div>
 

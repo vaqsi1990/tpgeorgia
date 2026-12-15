@@ -1,12 +1,13 @@
 "use client";
 
+import FormattedPrice from "@/components/FormattedPrice";
 import type { TransferRoute } from "@/data/transfers";
 import {
   transferVehicleImages,
   transferVehicles,
   type TransferVehicle,
 } from "@/data/transfers";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { MdFlightLand, MdLocationOn } from "react-icons/md";
@@ -25,7 +26,7 @@ function TransferVehicleTile({
   labels: {
     name: string;
     seats: string;
-    price: string;
+    price: React.ReactNode;
   };
 }) {
   return (
@@ -63,7 +64,11 @@ function TransferVehicleTile({
 
 export default function TransferRouteCard({ route }: TransferRouteCardProps) {
   const t = useTranslations("Transfers");
+  const pathname = usePathname();
   const minPrice = Math.min(...transferVehicles.map((v) => route.prices[v]));
+  const bookHref = pathname.startsWith("/transfers")
+    ? `/transfers?topic=transfer&item=${route.id}#transfer-booking`
+    : `/?topic=transfer&item=${route.id}#contact`;
 
   return (
     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_4px_24px_rgba(15,79,79,0.06)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(15,79,79,0.14)]">
@@ -102,7 +107,11 @@ export default function TransferRouteCard({ route }: TransferRouteCardProps) {
               {t("fromPrice")}
             </span>
             <span className="font-afacad text-base font-bold leading-none sm:text-xl">
-              {t("price", { price: minPrice })}
+              <FormattedPrice
+                amount={minPrice}
+                baseCurrency="GEL"
+                nativeText={t("price", { price: minPrice })}
+              />
             </span>
           </div>
         </div>
@@ -121,14 +130,21 @@ export default function TransferRouteCard({ route }: TransferRouteCardProps) {
               labels={{
                 name: t(`vehicles.${vehicle}`),
                 seats: t(`vehicleSeats.${vehicle}`),
-                price: t("price", { price: route.prices[vehicle] }),
+                price: (
+                  <FormattedPrice
+                    amount={route.prices[vehicle]}
+                    baseCurrency="GEL"
+                    nativeText={t("price", { price: route.prices[vehicle] })}
+                  />
+                ),
               }}
             />
           ))}
         </div>
 
         <Link
-          href="/#contact"
+          href={bookHref}
+          aria-label={`${t(`routes.${route.routeKey}`)} — ${t("bookCta")}`}
           className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]"
         >
           {t("bookCta")}

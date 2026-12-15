@@ -20,7 +20,9 @@ import {
 } from "@/lib/review-stats-types";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 type ExcursionsListProps = {
   initialExcursions?: StoredExcursionRecord[];
@@ -43,11 +45,11 @@ export default function ExcursionsList({
 }: ExcursionsListProps = {}) {
   const t = useTranslations("Excursions");
   const locale = useLocale();
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    setIsReady(true);
-  }, []);
+  const isReady = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   const items = useMemo(() => {
     const appLocale = locale as AppLocale;

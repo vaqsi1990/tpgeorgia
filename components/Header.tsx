@@ -1,5 +1,6 @@
 "use client";
 
+
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { tourExperienceIds } from "@/data/tour-experiences";
 
@@ -314,25 +315,37 @@ export default function Header() {
     getDesktopMediaQuerySnapshot,
     getDesktopMediaQueryServerSnapshot,
   );
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMenuState, setMobileMenuState] = useState<{
+    open: boolean;
+    path: string;
+  }>({ open: false, path: pathname });
   const [mobileToursOpen, setMobileToursOpen] = useState(false);
   const [mobileExperiencesOpen, setMobileExperiencesOpen] = useState(false);
   const [mobileExcursionsOpen, setMobileExcursionsOpen] = useState(false);
   const [heroHeight, setHeroHeight] = useState(0);
   const maxTopPadding = 10;
 
+  const mobileOpen = !isDesktop && mobileMenuState.open && mobileMenuState.path === pathname;
+  const effectiveHeroHeight = isHome ? heroHeight : 0;
+  const closeMobileMenu = () => setMobileMenuState({ open: false, path: pathname });
+  const toggleMobileMenu = () =>
+    setMobileMenuState((prev) => ({
+      open: !(prev.open && prev.path === pathname),
+      path: pathname,
+    }));
+
   const { scrollY } = useScroll();
 
   const paddingTop = useTransform(
     scrollY,
-    isHome && heroHeight > 0 ? [0, heroHeight] : [0, 1],
-    isHome && heroHeight > 0
+    isHome && effectiveHeroHeight > 0 ? [0, effectiveHeroHeight] : [0, 1],
+    isHome && effectiveHeroHeight > 0
       ? [maxTopPadding, 0]
       : [maxTopPadding, maxTopPadding],
   );
 
   const strengthenEnd =
-    isHome && heroHeight > 0 ? Math.min(heroHeight * 0.35, 120) : 60;
+    isHome && effectiveHeroHeight > 0 ? Math.min(effectiveHeroHeight * 0.35, 120) : 60;
 
   const headerBackground = useTransform(
     scrollY,
@@ -379,10 +392,7 @@ export default function Header() {
   );
 
   useEffect(() => {
-    if (!isHome) {
-      setHeroHeight(0);
-      return;
-    }
+    if (!isHome) return;
 
     const hero = document.getElementById("hero");
     if (!hero) return;
@@ -397,27 +407,13 @@ export default function Header() {
   }, [isHome, pathname]);
 
   useEffect(() => {
-    setMobileOpen(false);
-    setMobileToursOpen(false);
-    setMobileExperiencesOpen(false);
-    setMobileExcursionsOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (isDesktop) {
-      setMobileOpen(false);
-      setMobileToursOpen(false);
-      setMobileExperiencesOpen(false);
-      setMobileExcursionsOpen(false);
-    }
-  }, [isDesktop]);
-
-  useEffect(() => {
     if (!mobileOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMobileMenuState((prev) => ({ ...prev, open: false }));
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -429,6 +425,8 @@ export default function Header() {
   const isToursActive = pathname.startsWith("/tours");
   const isExperiencesActive = pathname.startsWith("/experiences");
   const isExcursionsActive = pathname.startsWith("/excursions");
+  const isPlacesActive = pathname.startsWith("/places");
+  const isTransfersActive = pathname.startsWith("/transfers");
   const isAboutActive = pathname.startsWith("/about");
 
   return (
@@ -458,7 +456,7 @@ export default function Header() {
             />
           </Link>
           <nav
-            className={`${isDesktop ? "flex" : "hidden"} shrink-0 items-center gap-5 xl:gap-7`}
+            className={`${isDesktop ? "flex" : "hidden"} shrink-0 items-center gap-4 xl:gap-6`}
             aria-label={t("mainNav")}
           >
             <DesktopHoverDropdown
@@ -521,7 +519,11 @@ export default function Header() {
               active={isExcursionsActive}
             />
 
-            <Link href="/#transfers" className={getNavLinkClass(false)}>
+            <Link href="/places" className={getNavLinkClass(isPlacesActive)}>
+              {t("nav.places")}
+            </Link>
+
+            <Link href="/transfers" className={getNavLinkClass(isTransfersActive)}>
               {t("nav.transfers")}
             </Link>
 
@@ -538,6 +540,7 @@ export default function Header() {
                 >
                   {t("nav.contact")}
                 </Link>
+              
                 <LocaleSwitcher variant="header" />
               </>
             ) : null}
@@ -545,7 +548,7 @@ export default function Header() {
             {!isDesktop ? (
             <IconButton
               label={mobileOpen ? t("closeMenu") : t("openMenu")}
-              onClick={() => setMobileOpen((open) => !open)}
+              onClick={toggleMobileMenu}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -571,14 +574,14 @@ export default function Header() {
         </div>
       </motion.div>
 
-      {!isDesktop && mobileOpen
+      {mobileOpen
         ? createPortal(
             <>
               <button
                 type="button"
                 aria-label={t("closeMenu")}
                 className="fixed inset-0 z-[60] bg-brand/20 transition-opacity duration-300"
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMobileMenu}
               />
 
               <aside
@@ -586,7 +589,7 @@ export default function Header() {
                 className="fixed top-0 right-0 z-[70] flex h-svh w-full max-w-sm translate-x-0 flex-col bg-white shadow-[-8px_0_32px_rgba(15,79,79,0.15)] transition-transform duration-300 ease-out"
               >
                 <div className="flex items-center justify-between border-b border-brand/10 px-5 py-3.5">
-                  <Link href="/" onClick={() => setMobileOpen(false)}>
+                  <Link href="/" onClick={closeMobileMenu}>
                     <Image
                       src="/images/logo.png"
                       alt={t("logoAlt")}
@@ -597,7 +600,7 @@ export default function Header() {
                   </Link>
                   <IconButton
                     label={t("closeMenu")}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={closeMobileMenu}
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -620,7 +623,7 @@ export default function Header() {
                     <div className="flex items-center rounded-lg transition-colors hover:bg-brand/5">
                       <Link
                         href="/tours"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex-1 rounded-lg px-3 py-3 text-[15px] font-medium text-black"
                       >
                         {t("nav.tours")}
@@ -653,7 +656,7 @@ export default function Header() {
                             <Link
                               href={item.href}
                               onClick={() => {
-                                setMobileOpen(false);
+                                closeMobileMenu();
                                 setMobileToursOpen(false);
                               }}
                               className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
@@ -675,7 +678,7 @@ export default function Header() {
                     <div className="flex items-center rounded-lg transition-colors hover:bg-brand/5">
                       <Link
                         href="/experiences"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex-1 rounded-lg px-3 py-3 text-[15px] font-medium text-black"
                       >
                         {t("nav.experiences")}
@@ -710,7 +713,7 @@ export default function Header() {
                             <Link
                               href={item.href}
                               onClick={() => {
-                                setMobileOpen(false);
+                                closeMobileMenu();
                                 setMobileExperiencesOpen(false);
                               }}
                               className="block rounded-lg px-3 py-2.5 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
@@ -729,22 +732,38 @@ export default function Header() {
                     expanded={mobileExcursionsOpen}
                     onToggle={() => setMobileExcursionsOpen((open) => !open)}
                     onNavigate={() => {
-                      setMobileOpen(false);
+                      closeMobileMenu();
                       setMobileExcursionsOpen(false);
                     }}
                   />
 
                   <Link
-                    href="/#transfers"
-                    onClick={() => setMobileOpen(false)}
+                    href="/places"
+                    onClick={closeMobileMenu}
+                    className="rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
+                  >
+                    {t("nav.places")}
+                  </Link>
+
+                  <Link
+                    href="/transfers"
+                    onClick={closeMobileMenu}
                     className="rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
                   >
                     {t("nav.transfers")}
                   </Link>
 
                   <Link
+                    href="/blog"
+                    onClick={closeMobileMenu}
+                    className="rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
+                  >
+                    {t("nav.blog")}
+                  </Link>
+
+                  <Link
                     href="/about"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={closeMobileMenu}
                     className="rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
                   >
                     {t("nav.about")}
@@ -752,7 +771,7 @@ export default function Header() {
 
                   <Link
                     href="/gallery"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={closeMobileMenu}
                     className="rounded-lg px-3 py-3 text-[15px] font-medium text-black transition-colors hover:bg-brand/5"
                   >
                     {t("nav.gallery")}
@@ -761,7 +780,7 @@ export default function Header() {
                   <div className="pt-3">
                     <Link
                       href="/#contact"
-                      onClick={() => setMobileOpen(false)}
+                      onClick={closeMobileMenu}
                       className="block w-full rounded-xl bg-[#DC2626] px-4 py-3 text-center text-[15px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
                     >
                       {t("nav.contact")}
@@ -771,6 +790,7 @@ export default function Header() {
 
                 <div className="border-t border-black/10 px-5 py-5">
                   <div className="flex flex-col gap-4">
+                
                     <LocaleSwitcher variant="mobile" />
                     <a
                       href={`tel:${business.phone}`}

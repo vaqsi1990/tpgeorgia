@@ -10,7 +10,6 @@ import {
   placeLocales,
   toPublicPlace,
   toPublicPlaceCard,
-  type AttractionContent,
   type AttractionLocaleContentMap,
   type PlaceLocale,
   type PlaceLocaleContentMap,
@@ -202,7 +201,7 @@ function prepareAttractions(attractions: StoredAttractionInput[]): StoredAttract
       attraction.parentId = null;
     }
 
-    let base =
+    const base =
       attraction.slug || slugFromTitles(titlesFromAttraction(attraction.content)) || "attraction";
     let slug = base;
     let suffix = 2;

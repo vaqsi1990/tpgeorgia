@@ -1,6 +1,7 @@
 import { getBookingById } from "@/lib/booking-db";
 import { createReview, getReviewByBookingId } from "@/lib/review-db";
 import { verifyReviewToken } from "@/lib/review-token";
+import { revalidateReviews } from "@/lib/revalidate";
 import type { AppLocale } from "@/i18n/routing";
 import { NextResponse } from "next/server";
 
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
       locale: (locale ?? booking.locale) as AppLocale | null,
     });
 
+    revalidateReviews();
     return NextResponse.json({ ok: true, id: review.id });
   } catch (error) {
     console.error("Review submit error:", error);

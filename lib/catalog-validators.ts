@@ -1,6 +1,6 @@
 import type { StoredExcursionInput, StoredTourInput } from "@/lib/admin-types";
 import { excursionDurationKeys, tourDurationKeys } from "@/lib/admin-types";
-import { isTourDestination, isTourDestinationList } from "@/data/tour-destinations";
+import { isTourDestinationList } from "@/data/tour-destinations";
 import { routing } from "@/i18n/routing";
 
 const kebabSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

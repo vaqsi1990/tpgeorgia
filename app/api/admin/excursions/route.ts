@@ -1,6 +1,7 @@
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createExcursion, listExcursions } from "@/lib/catalog-db";
 import { isValidExcursionInput } from "@/lib/catalog-validators";
+import { revalidateExcursions } from "@/lib/revalidate";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
     }
 
     const excursion = await createExcursion(body);
+    revalidateExcursions();
     return NextResponse.json({ excursion }, { status: 201 });
   } catch (error) {
     const message =

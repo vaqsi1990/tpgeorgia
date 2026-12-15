@@ -1,6 +1,7 @@
 "use client";
 
 import CatalogCardHeroImage from "@/components/CatalogCardHeroImage";
+import FormattedPrice from "@/components/FormattedPrice";
 import type { TourContent } from "@/data/tour-content";
 import { isEurTour, type TourMeta } from "@/data/tours";
 import type { ItemReviewStats } from "@/lib/review-stats-types";
@@ -139,7 +140,11 @@ export default function TourImageCard({
             <span />
           )}
           <span className="shrink-0 whitespace-nowrap text-right font-semibold text-black">
-            {priceLabel}
+            <FormattedPrice
+              amount={tour.priceFrom}
+              baseCurrency={isEurTour(tour.id) ? "EUR" : "GEL"}
+              nativeText={priceLabel}
+            />
           </span>
         </div>
 

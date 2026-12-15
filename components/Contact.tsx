@@ -6,6 +6,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { StoredExcursionRecord, StoredTourRecord } from "@/lib/admin-types";
 import { business } from "@/lib/site";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 
 function mapCatalogOptions(
   records: { id: string; content: Record<AppLocale, { title: string }> }[],
@@ -108,11 +109,13 @@ export default async function Contact({ tours, excursions }: ContactProps) {
           </aside>
 
           <div className="rounded-2xl border border-black/10 bg-brand/[0.02] p-5 sm:p-6 lg:p-8">
-            <ContactForm
-              tours={mapCatalogOptions(tours, locale)}
-              excursions={mapCatalogOptions(excursions, locale)}
-              transfers={transferOptions}
-            />
+            <Suspense fallback={<div className="h-[420px]" aria-hidden />}>
+              <ContactForm
+                tours={mapCatalogOptions(tours, locale)}
+                excursions={mapCatalogOptions(excursions, locale)}
+                transfers={transferOptions}
+              />
+            </Suspense>
           </div>
         </div>
       </div>

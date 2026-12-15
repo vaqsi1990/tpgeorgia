@@ -1,3 +1,5 @@
+import BookingForm from "@/components/BookingForm";
+import FormattedPrice from "@/components/FormattedPrice";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { winterDayImages, winterTour } from "@/data/winter-tour";
 import type { AppLocale } from "@/i18n/routing";
@@ -9,9 +11,10 @@ const buttonClass =
   "inline-flex items-center justify-center rounded-xl border border-[#991B1B] bg-[#DC2626] px-5 py-2.5 text-[16px] font-medium text-white transition-colors hover:bg-[#B91C1C] hover:shadow-[0_4px_16px_rgba(220,38,38,0.35)] md:text-[18px]";
 
 export default async function WinterPage() {
-  const [locale, tBreadcrumbs] = await Promise.all([
+  const [locale, tBreadcrumbs, tBooking] = await Promise.all([
     getLocale(),
     getTranslations("Breadcrumbs"),
+    getTranslations("Booking"),
   ]);
   const appLocale = locale as AppLocale;
   const copy = winterTour[appLocale] ?? winterTour.ka;
@@ -77,17 +80,26 @@ export default async function WinterPage() {
           <p className="text-[16px] md:text-[18px]">
             <span className="text-black/60">{copy.priceLabel}: </span>
             <span className="font-afacad text-2xl font-semibold">
-              {copy.price}
+              <FormattedPrice
+                amount={1083}
+                baseCurrency="EUR"
+                nativeText={copy.price}
+              />
             </span>
           </p>
-          <a
-            href={business.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClass}
-          >
-            {copy.cta}
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a href="#winter-booking" className={buttonClass}>
+              {tBooking("bookOnlineCta")}
+            </a>
+            <a
+              href={business.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl border border-black/15 bg-white px-5 py-2.5 text-[16px] font-medium text-black transition-colors hover:bg-brand/5 md:text-[18px]"
+            >
+              {copy.cta}
+            </a>
+          </div>
         </div>
 
         <h2 className="font-afacad mt-8 mb-2 text-2xl font-semibold sm:mt-12 sm:text-3xl">
@@ -200,14 +212,34 @@ export default async function WinterPage() {
           </div>
         </section>
 
-        <a
-          href={business.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${buttonClass} mt-10`}
+        <section
+          id="winter-booking"
+          className="mt-12 rounded-[1.75rem] border border-black/10 bg-[#fafcfb] p-5 shadow-[0_8px_40px_rgba(15,79,79,0.06)] sm:p-8"
         >
-          {copy.cta}
-        </a>
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-afacad text-2xl font-semibold sm:text-3xl">
+                {tBooking("winterFormTitle")}
+              </h2>
+              <p className="mt-1 text-[15px] leading-relaxed text-black/75 md:text-[17px]">
+                {tBooking("winterFormSubtitle")}
+              </p>
+            </div>
+            <a
+              href={business.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClass}
+            >
+              {copy.cta}
+            </a>
+          </div>
+          <BookingForm
+            bookingType="tour"
+            itemId="winter-goderdzi-batumi"
+            itemTitle={copy.title}
+          />
+        </section>
       </div>
     </main>
   );

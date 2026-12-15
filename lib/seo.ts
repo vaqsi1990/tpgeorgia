@@ -581,3 +581,48 @@ export function aboutPageJsonLd(
     },
   };
 }
+
+export function transfersServiceJsonLd(
+  locale: AppLocale,
+  {
+    name,
+    description,
+    routes,
+  }: {
+    name: string;
+    description: string;
+    routes: Array<{ name: string; minPriceGel: number }>;
+  },
+) {
+  const pageUrl = localizedUrlForPath(locale, "/transfers");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description: truncateDescription(description, 260),
+    url: pageUrl,
+    serviceType: "Airport Transfer",
+    provider: {
+      "@id": `${getSiteUrl()}/#organization`,
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "Georgia",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name,
+      itemListElement: routes.map((route) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: route.name,
+        },
+        price: route.minPriceGel,
+        priceCurrency: "GEL",
+        availability: "https://schema.org/InStock",
+        url: pageUrl,
+      })),
+    },
+  };
+}

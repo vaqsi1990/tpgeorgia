@@ -15,7 +15,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Destinations from "@/components/Destinations";
 import WinterSpecial from "@/components/WinterSpecial";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 type Props = {
   params: Promise<{ locale: string }>;
